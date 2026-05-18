@@ -47,7 +47,7 @@ export default async function run() {
     const usage = call.response["usageMetadata"] as Record<string, number> | undefined;
     expect(usage).toBeDefined();
     expect(usage!["promptTokenCount"]).toBeGreaterThan(0);
-  }, 30_000);
+  }, 90_000);
 
   test("captures generateContentStream call (streaming)", async () => {
     const file = join(tmpDir, "ex-stream.ts");
@@ -83,7 +83,7 @@ export default async function run() {
     const userReturn = result.userReturn as { text: string };
     expect(typeof userReturn.text).toBe("string");
     expect(userReturn.text.length).toBeGreaterThan(0);
-  }, 30_000);
+  }, 90_000);
 
   test("captures embedContent call", async () => {
     const file = join(tmpDir, "ex-embed.ts");
@@ -109,7 +109,7 @@ export default async function run() {
     const embeddings = call.response["embeddings"] as Array<{ values: number[] }>;
     expect(Array.isArray(embeddings)).toBe(true);
     expect(embeddings[0]!.values.length).toBeGreaterThan(100);
-  }, 30_000);
+  }, 90_000);
 
   test("original prototype methods are restored after run", async () => {
     // Run something, then confirm the SDK still works normally.
@@ -135,7 +135,7 @@ export default async function run() {
       contents: "say hi",
     });
     expect(r.text).toBeDefined();
-  }, 30_000);
+  }, 90_000);
 });
 
 describe.if(!hasKey)("harness-gemini (skipped — no GEMINI_API_KEY)", () => {
