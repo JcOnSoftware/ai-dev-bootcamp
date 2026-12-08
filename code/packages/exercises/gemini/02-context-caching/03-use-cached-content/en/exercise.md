@@ -8,7 +8,7 @@ The mechanism is just one field in `config`:
 
 ```ts
 await ai.models.generateContent({
-  model: "gemini-2.5-flash",
+  model: "gemini-3.5-flash-lite",
   contents: "your short question",
   config: { cachedContent: cache.name },
 });
@@ -24,17 +24,19 @@ When the server sees `cachedContent`, it looks up the stored content, treats it 
 
 The architectural move this enables: keep your 50k-token knowledge base behind a cache, reference it by name, and only pay full rate for the short variable question in each request. That's how Gemini becomes cost-effective at scale for RAG-shaped workloads.
 
+> **SDK v3 note:** `@google/genai` v3 defaults to the stable `v1` API, which does not serve `caches`. Create your client with `new GoogleGenAI({ apiKey, apiVersion: "v1beta" })` (the solution does this).
+
 ## Docs & references
 
-1. [Explicit caching guide — using a cache](https://ai.google.dev/gemini-api/docs/caching#generate-content) — the `cachedContent` pattern
-2. [`GenerationConfig.cachedContent`](https://ai.google.dev/api/generate-content#generationconfig) — field reference
-3. [`CachedContent`](https://ai.google.dev/api/caching#CachedContent) — the resource you pass by name
+1. [Explicit caching guide — using a cache](https://aistudio.google.com/docs/caching#generate-content) — the `cachedContent` pattern
+2. [`GenerationConfig.cachedContent`](https://aistudio.google.com/api-reference/generate-content#generationconfig) — field reference
+3. [`CachedContent`](https://aistudio.google.com/api-reference/caching#CachedContent) — the resource you pass by name
 
 ## Your task
 
 1. Create a cache for `longDoc` (same shape as exercise 02) — use `ttl: "120s"`.
 2. Call `generateContent` with:
-   - `model: "gemini-2.5-flash"` (MUST match the cache's model)
+   - `model: "gemini-3.5-flash-lite"` (MUST match the cache's model)
    - `contents: "Write one clear sentence about the topic of the cached document."`
    - `config: { cachedContent: cache.name, maxOutputTokens: 80 }`
 3. Read `response.text` and `response.usageMetadata`.
@@ -66,6 +68,6 @@ Tests check:
 
 ## Extra concept (optional)
 
-The model in your `generateContent` call **must be the same model the cache was created for**. A cache created for `gemini-2.5-flash` cannot be used on `gemini-2.5-pro`. Caches also cannot be shared across Google Cloud projects — they live with the API key that created them.
+The model in your `generateContent` call **must be the same model the cache was created for**. A cache created for `gemini-3.5-flash-lite` cannot be used on `gemini-3.6-flash`. Caches also cannot be shared across Google Cloud projects — they live with the API key that created them.
 
 What about `systemInstruction`? If you set one when creating the cache, **do not set it again** on the generateContent call — the cached one is in effect. Overriding it is usually an error: you either get a mismatch rejection or the new instruction wins and the cache value is wasted.

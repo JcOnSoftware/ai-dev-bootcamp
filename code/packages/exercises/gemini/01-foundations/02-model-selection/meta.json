@@ -2,8 +2,8 @@
   "id": "02-model-selection",
   "track": "01-foundations",
   "title": "Choosing the right Gemini model",
-  "version": "1.0.0",
-  "valid_until": "2026-10-17",
+  "version": "1.1.0",
+  "valid_until": "2027-06-30",
   "concepts": [
     "model-selection",
     "cost-tradeoffs",
@@ -11,7 +11,7 @@
   ],
   "estimated_minutes": 12,
   "requires": ["01-first-generate"],
-  "model_cost_hint": "~$0.0002 per verify run (flash-lite + flash)",
+  "model_cost_hint": "~$0.0002 per verify run (3.5-flash-lite + 3.6-flash)",
   "locales": [
     "es",
     "en"

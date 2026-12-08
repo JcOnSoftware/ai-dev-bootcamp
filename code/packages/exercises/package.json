@@ -9,7 +9,7 @@
   "dependencies": {
     "@aidev/runner": "workspace:*",
     "@anthropic-ai/sdk": "^1.18.0",
-    "@google/genai": "^1.48.0",
+    "@google/genai": "^3.8.0",
     "openai": "^7.71.0"
   }
 }

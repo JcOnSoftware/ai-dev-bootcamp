@@ -1,7 +1,7 @@
 // Docs:
-//   Function calling guide : https://ai.google.dev/gemini-api/docs/function-calling
-//   Multi-turn format      : https://ai.google.dev/gemini-api/docs/function-calling#multi-turn
-//   Content roles          : https://ai.google.dev/api/caching#Content
+//   Function calling guide : https://aistudio.google.com/docs/function-calling
+//   Multi-turn format      : https://aistudio.google.com/docs/function-calling#multi-turn
+//   Content roles          : https://aistudio.google.com/api-reference/caching#Content
 
 import { GoogleGenAI, Type } from "@google/genai";
 
@@ -44,7 +44,7 @@ export function getCurrentWeather(args: { location: string }): {
  *   The turn-2 contents array looks like:
  *     [
  *       { role: "user",  parts: [{ text: "What's the weather in Tokyo?" }] },
- *       { role: "model", parts: [{ functionCall: { name, args } }] },
+ *       first.candidates![0]!.content!,  // Gemini 3: echo the model turn verbatim (thought signatures)
  *       { role: "user",  parts: [{ functionResponse: { name, response: result } }] },
  *     ]
  *

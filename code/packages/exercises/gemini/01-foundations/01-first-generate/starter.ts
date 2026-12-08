@@ -1,7 +1,7 @@
 // Docs:
 //   SDK README  : https://github.com/googleapis/js-genai
-//   API ref     : https://ai.google.dev/api/generate-content
-//   Model IDs   : https://ai.google.dev/gemini-api/docs/models
+//   API ref     : https://aistudio.google.com/api-reference/generate-content
+//   Model IDs   : https://aistudio.google.com/docs/models
 
 import { GoogleGenAI } from "@google/genai";
 import type { GenerateContentResponse } from "@google/genai";
@@ -10,7 +10,7 @@ import type { GenerateContentResponse } from "@google/genai";
  * TODO:
  *   1. Create a GoogleGenAI client — pass { apiKey: process.env.GEMINI_API_KEY }.
  *   2. Call ai.models.generateContent with:
- *        - model: "gemini-2.5-flash-lite" (cheapest tier)
+ *        - model: "gemini-3.5-flash-lite" (cheapest tier)
  *        - contents: "Say hello briefly in Spanish, one short sentence."
  *        - config: { maxOutputTokens: 128 }
  *   3. Return the response object.

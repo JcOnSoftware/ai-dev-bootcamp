@@ -26,18 +26,18 @@ Vas a construir el loop contra una tool stub simple `multiply(a, b)`. El user di
 
 ## Docs & referencias
 
-1. [Guía de function calling](https://ai.google.dev/gemini-api/docs/function-calling) — el lifecycle completo
-2. [Multi-turn tool loop](https://ai.google.dev/gemini-api/docs/function-calling#multi-turn) — el shape de `contents` a través de turns
-3. [Recurso `Content`](https://ai.google.dev/api/caching#Content) — estructura role + parts
+1. [Guía de function calling](https://aistudio.google.com/docs/function-calling) — el lifecycle completo
+2. [Multi-turn tool loop](https://aistudio.google.com/docs/function-calling#multi-turn) — el shape de `contents` a través de turns
+3. [Recurso `Content`](https://aistudio.google.com/api-reference/caching#Content) — estructura role + parts
 
 ## Tu tarea
 
 1. Construí un array inicial `contents` con el mensaje del user (`"What is 37 times 42? Use the multiply tool."`).
 2. Loopeá hasta `MAX_TURNS` (usá 6):
-   - Llamá `generateContent` con `model: "gemini-2.5-flash"`, `contents`, y `config.tools: [{ functionDeclarations: [MULTIPLY_DECL] }]`.
+   - Llamá `generateContent` con `model: "gemini-3.5-flash-lite"`, `contents`, y `config.tools: [{ functionDeclarations: [MULTIPLY_DECL] }]`.
    - Si `response.functionCalls` está vacío → retorná `{ turnCount, toolCalls, answer: response.text }`.
    - Si no, agregá DOS mensajes a `contents`:
-     - `{ role: "model", parts: [{ functionCall }] }` — la call anunciada del modelo
+     - `response.candidates[0].content` — la call anunciada del modelo, devuelta tal cual (Gemini 3 necesita la thought signature que contiene; reconstruir `{ role: "model", parts: [{ functionCall }] }` a mano falla con un 400)
      - `{ role: "user", parts: [{ functionResponse: { name, response: multiply(args) } }] }` — tu resultado
    - Registrá cada nombre de call en `toolCalls`.
 3. Si el loop pega `MAX_TURNS`, lanzá — el agente se colgó.

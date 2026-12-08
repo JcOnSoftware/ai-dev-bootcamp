@@ -87,7 +87,7 @@ async function wetSpike() {
   try {
     // --- Call 1: generateContent (non-streaming) ---
     const r1 = await ai.models.generateContent({
-      model: "gemini-2.5-flash-lite",
+      model: "gemini-3.5-flash-lite",
       contents: "Reply with exactly the word PONG.",
     });
     const text1 = r1.text ?? "";
@@ -96,7 +96,7 @@ async function wetSpike() {
 
     // --- Call 2: generateContentStream (streaming) ---
     const stream = await ai.models.generateContentStream({
-      model: "gemini-2.5-flash-lite",
+      model: "gemini-3.5-flash-lite",
       contents: "Count from 1 to 3, one number per line.",
     });
     let streamText = "";

@@ -2,8 +2,8 @@
   "id": "04-agent-memory",
   "track": "05-agents",
   "title": "Carry conversation memory across user turns",
-  "version": "1.0.0",
-  "valid_until": "2026-10-17",
+  "version": "1.1.0",
+  "valid_until": "2027-06-30",
   "concepts": [
     "conversation-memory",
     "contents-history",

@@ -1,6 +1,6 @@
 // Docs:
-//   Function calling guide : https://ai.google.dev/gemini-api/docs/function-calling
-//   FunctionDeclaration    : https://ai.google.dev/api/caching#FunctionDeclaration
+//   Function calling guide : https://aistudio.google.com/docs/function-calling
+//   FunctionDeclaration    : https://aistudio.google.com/api-reference/caching#FunctionDeclaration
 
 import { GoogleGenAI, Type } from "@google/genai";
 
@@ -16,7 +16,7 @@ export interface RouterResult {
  *     - get_news_headlines(topic: string, max?: integer) — recent headlines
  *
  *   Call generateContent with:
- *     model: "gemini-2.5-flash-lite"
+ *     model: "gemini-3.5-flash-lite"
  *     contents: "Give me three recent headlines about AI research."
  *     config.tools: [{ functionDeclarations: [weatherDecl, newsDecl] }]
  *     config.maxOutputTokens: 256

@@ -25,8 +25,8 @@ You'll verify the core intuition of embeddings: a dog-related sentence and a cat
 
 ## Docs & references
 
-1. [Embeddings guide](https://ai.google.dev/gemini-api/docs/embeddings) — recap from exercise 01
-2. [`embedContent` reference](https://ai.google.dev/api/embeddings) — array `contents` returns an ordered array of embeddings
+1. [Embeddings guide](https://aistudio.google.com/docs/embeddings) — recap from exercise 01
+2. [`embedContent` reference](https://aistudio.google.com/api-reference/embeddings) — array `contents` returns an ordered array of embeddings
 3. [Cosine similarity on Wikipedia](https://en.wikipedia.org/wiki/Cosine_similarity) — the math
 
 ## Your task

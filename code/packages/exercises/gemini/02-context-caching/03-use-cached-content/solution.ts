@@ -1,7 +1,7 @@
 // Docs:
-//   Explicit caching guide       : https://ai.google.dev/gemini-api/docs/caching#explicit-caching
-//   generateContent w/ cache ref : https://ai.google.dev/gemini-api/docs/caching#generate-content
-//   cachedContent config field   : https://ai.google.dev/api/generate-content#generationconfig
+//   Explicit caching guide       : https://aistudio.google.com/docs/caching#explicit-caching
+//   generateContent w/ cache ref : https://aistudio.google.com/docs/caching#generate-content
+//   cachedContent config field   : https://aistudio.google.com/api-reference/generate-content#generationconfig
 
 import { GoogleGenAI } from "@google/genai";
 
@@ -17,10 +17,10 @@ export const longDoc = Array.from({ length: 200 }, (_, i) =>
 ).join("\n");
 
 export default async function run(): Promise<CachedAnswer> {
-  const ai = new GoogleGenAI({ apiKey: process.env["GEMINI_API_KEY"] });
+  const ai = new GoogleGenAI({ apiKey: process.env["GEMINI_API_KEY"], apiVersion: "v1beta" });
 
   const cache = await ai.caches.create({
-    model: "gemini-2.5-flash",
+    model: "gemini-3.5-flash-lite",
     config: {
       contents: [{ role: "user", parts: [{ text: longDoc }] }],
       systemInstruction: "You answer based only on the provided document.",
@@ -30,7 +30,7 @@ export default async function run(): Promise<CachedAnswer> {
 
   try {
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       contents: "Write one clear sentence about the topic of the cached document.",
       config: {
         cachedContent: cache.name,

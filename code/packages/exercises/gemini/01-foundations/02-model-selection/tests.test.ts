@@ -38,6 +38,14 @@ describe("02-model-selection", () => {
     expect(new Set(prompts).size).toBe(1);
   });
 
+  test("both calls set a thinking level so thinking tokens don't eat the output cap", () => {
+    for (const call of calls) {
+      const config = call.request["config"] as { thinkingConfig?: { thinkingLevel?: string; thinkingBudget?: number } } | undefined;
+      const tc = config?.thinkingConfig;
+      expect(tc?.thinkingLevel !== undefined || tc?.thinkingBudget !== undefined).toBe(true);
+    }
+  });
+
   test("both responses have candidates with text", () => {
     for (const call of calls) {
       const candidates = call.response["candidates"] as Array<{ content: { parts: Array<{ text?: string }> } }> | undefined;

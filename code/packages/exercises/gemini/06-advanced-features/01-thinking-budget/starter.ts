@@ -1,9 +1,9 @@
 // Docs:
-//   Thinking guide       : https://ai.google.dev/gemini-api/docs/thinking
-//   thinkingConfig field : https://ai.google.dev/api/generate-content#ThinkingConfig
-//   UsageMetadata fields : https://ai.google.dev/api/generate-content#UsageMetadata
+//   Thinking guide       : https://aistudio.google.com/docs/thinking
+//   thinkingConfig field : https://aistudio.google.com/api-reference/generate-content#ThinkingConfig
+//   UsageMetadata fields : https://aistudio.google.com/api-reference/generate-content#UsageMetadata
 
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 
 export interface ThinkingReport {
   /** Tokens the model spent reasoning internally before answering. */
@@ -16,19 +16,21 @@ export interface ThinkingReport {
 
 /**
  * TODO:
- *   Gemini 2.5 models can "think" before answering — invisible reasoning
+ *   Gemini 3 models can "think" before answering — invisible reasoning
  *   tokens that improve answer quality on hard problems. You control the
- *   budget via config.thinkingConfig.thinkingBudget.
+ *   effort via config.thinkingConfig.thinkingLevel (ThinkingLevel enum).
  *
- *   Budget semantics:
- *     0            = thinking OFF (fastest, cheapest)
- *     -1           = dynamic (model picks)
- *     1..24576     = fixed ceiling on thinking tokens (2.5-flash default: 8192)
+ *   Level semantics (gemini-3.5-flash-lite supports all four; its default is MINIMAL):
+ *     MINIMAL  = near-off thinking (fastest, cheapest)
+ *     LOW      = light reasoning
+ *     MEDIUM   = balanced
+ *     HIGH     = deepest reasoning (slowest, most thinking tokens)
+ *   (The numeric thinkingBudget is the Gemini 2.5 control; prefer thinkingLevel on Gemini 3.)
  *
  *   1. Call ai.models.generateContent({
- *        model: "gemini-2.5-flash",
+ *        model: "gemini-3.5-flash-lite",
  *        contents: "A train leaves NYC at 8:00 AM traveling 60 mph. Another leaves Boston at 9:00 AM traveling 70 mph toward NYC. The cities are 215 miles apart. At what time do they meet?",
- *        config: { thinkingConfig: { thinkingBudget: 1024 }, maxOutputTokens: 400 },
+ *        config: { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW }, maxOutputTokens: 2048 },
  *      })
  *   2. Read usage.thoughtsTokenCount + usage.candidatesTokenCount from
  *      response.usageMetadata.

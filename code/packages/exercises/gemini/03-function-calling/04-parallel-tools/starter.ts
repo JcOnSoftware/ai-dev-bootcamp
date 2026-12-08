@@ -1,7 +1,7 @@
 // Docs:
-//   Function calling guide   : https://ai.google.dev/gemini-api/docs/function-calling
-//   Parallel tool calling    : https://ai.google.dev/gemini-api/docs/function-calling#parallel
-//   response.functionCalls   : https://ai.google.dev/api/generate-content#GenerateContentResponse
+//   Function calling guide   : https://aistudio.google.com/docs/function-calling
+//   Parallel tool calling    : https://aistudio.google.com/docs/function-calling#parallel
+//   response.functionCalls   : https://aistudio.google.com/api-reference/generate-content#GenerateContentResponse
 
 import { GoogleGenAI, Type } from "@google/genai";
 
@@ -22,7 +22,7 @@ export interface ParallelResult {
  *   For this exercise, prove the parallel call happened:
  *     1. Declare get_weather(location: string).
  *     2. Prompt: "What's the weather in Tokyo, Buenos Aires, and Berlin?"
- *     3. Use model: "gemini-2.5-flash-lite", config.tools: [{ functionDeclarations }],
+ *     3. Use model: "gemini-3.5-flash-lite", config.tools: [{ functionDeclarations }],
  *        config.maxOutputTokens: 256.
  *     4. Inspect response.functionCalls — it should have 3 entries (one per city).
  *     5. Extract names + locations and return them.

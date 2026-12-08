@@ -20,9 +20,9 @@ This exercise is the \"hello world\" — you embed one sentence and inspect the 
 
 ## Docs & references
 
-1. [Embeddings guide](https://ai.google.dev/gemini-api/docs/embeddings) — models, dimensions, taskType options
-2. [`embedContent` reference](https://ai.google.dev/api/embeddings) — request/response schema
-3. [`gemini-embedding-001` model card](https://ai.google.dev/gemini-api/docs/models#gemini-embedding-001) — capabilities
+1. [Embeddings guide](https://aistudio.google.com/docs/embeddings) — models, dimensions, taskType options
+2. [`embedContent` reference](https://aistudio.google.com/api-reference/embeddings) — request/response schema
+3. [`gemini-embedding-001` model card](https://aistudio.google.com/docs/models#gemini-embedding-001) — capabilities
 
 ## Your task
 

@@ -1,6 +1,6 @@
 // Docs:
-//   Embeddings guide      : https://ai.google.dev/gemini-api/docs/embeddings
-//   embedContent reference: https://ai.google.dev/api/embeddings
+//   Embeddings guide      : https://aistudio.google.com/docs/embeddings
+//   embedContent reference: https://aistudio.google.com/api-reference/embeddings
 //   Cosine similarity 101 : https://en.wikipedia.org/wiki/Cosine_similarity
 
 import { GoogleGenAI } from "@google/genai";

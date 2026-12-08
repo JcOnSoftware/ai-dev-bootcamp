@@ -4,26 +4,28 @@
 
 Venís construyendo hacia esto: el punto entero de explicit caching es **costo a escala**. Viste cómo crear un cache (02), usarlo (03), y mantenerlo vivo (04). Ahora cuantificás lo que realmente está ahorrando.
 
-Para `gemini-2.5-flash` (tier pago, 2026-04):
+Para `gemini-3.5-flash-lite` (tier pago, 2026-12):
 
 | Tipo de token | Tarifa (por 1M tokens) |
 |---|---|
 | Input estándar | **$0.30** |
-| Cache read | **$0.075** (25% del input — 75% de descuento) |
+| Cache read | **$0.03** (10% del input — 90% de descuento) |
 | Output | $2.50 |
 
 Para una sola call la fórmula es:
 
 - **Sin cache**: `(cachedTokens + freshInputTokens) × $0.30/M + outputTokens × $2.50/M`
-- **Con cache**: `cachedTokens × $0.075/M + freshInputTokens × $0.30/M + outputTokens × $2.50/M`
+- **Con cache**: `cachedTokens × $0.03/M + freshInputTokens × $0.30/M + outputTokens × $2.50/M`
 
 Los ahorros per-call son chicos — usualmente fracciones de centavo — porque un cache del tamaño del bootcamp es solo ~5k tokens. Pero si multiplicás por 100k calls por día (un chatbot de support con tráfico real, un pipeline de indexing, un agente de analytics), los ahorros se vuelven plata de verdad. Eso es lo que vas a medir acá.
 
+> **Nota del SDK v3:** `@google/genai` v3 usa por defecto la API estable `v1`, que no expone `caches`. Crea tu cliente con `new GoogleGenAI({ apiKey, apiVersion: "v1beta" })` (la solución lo hace así).
+
 ## Docs & referencias
 
-1. [Página de pricing de Gemini](https://ai.google.dev/pricing) — tarifas input / cache-read / output al día por modelo
-2. [Guía de explicit caching](https://ai.google.dev/gemini-api/docs/caching#explicit-caching) — cuándo el caching vale el costo de storage
-3. [`UsageMetadata`](https://ai.google.dev/api/generate-content#UsageMetadata) — `cachedContentTokenCount`, `promptTokenCount`, `candidatesTokenCount`
+1. [Página de pricing de Gemini](https://aistudio.google.com/docs/pricing) — tarifas input / cache-read / output al día por modelo
+2. [Guía de explicit caching](https://aistudio.google.com/docs/caching#explicit-caching) — cuándo el caching vale el costo de storage
+3. [`UsageMetadata`](https://aistudio.google.com/api-reference/generate-content#UsageMetadata) — `cachedContentTokenCount`, `promptTokenCount`, `candidatesTokenCount`
 
 ## Tu tarea
 

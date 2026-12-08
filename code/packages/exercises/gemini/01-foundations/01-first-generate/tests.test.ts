@@ -27,12 +27,12 @@ describe("01-first-generate", () => {
     expect(lastCall?.streamed).toBe(false);
   });
 
-  test("uses a Gemini model (gemini-2.5-flash-lite preferred)", () => {
+  test("uses a Gemini model (gemini-3.5-flash-lite preferred)", () => {
     const model = (lastCall?.request["model"] as string | undefined) ?? "";
     expect(model).toMatch(/^gemini-/);
     if (!model.includes("flash-lite")) {
       console.warn(
-        `[hint] You used '${model}'. gemini-2.5-flash-lite is cheapest for this exercise — try it next time.`,
+        `[hint] You used '${model}'. gemini-3.5-flash-lite is cheapest for this exercise — try it next time.`,
       );
     }
   });

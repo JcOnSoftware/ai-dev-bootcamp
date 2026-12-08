@@ -1,7 +1,7 @@
 // Docs:
-//   Embeddings guide : https://ai.google.dev/gemini-api/docs/embeddings
-//   RAG pattern      : https://ai.google.dev/gemini-api/docs/embeddings#retrieval-augmented-generation
-//   Prompting tips   : https://ai.google.dev/gemini-api/docs/prompting-strategies
+//   Embeddings guide : https://aistudio.google.com/docs/embeddings
+//   RAG pattern      : https://aistudio.google.com/docs/embeddings#retrieval-augmented-generation
+//   Prompting tips   : https://aistudio.google.com/docs/prompting-strategies
 
 import { GoogleGenAI } from "@google/genai";
 
@@ -51,7 +51,7 @@ export interface RagAnswer {
  *
  *        Question: <query>
  *
- *     5. Call generateContent({ model: "gemini-2.5-flash-lite", contents: prompt,
+ *     5. Call generateContent({ model: "gemini-3.5-flash-lite", contents: prompt,
  *        config: { maxOutputTokens: 200 } }).
  *     6. Return { usedChunkIds, answer: response.text }.
  */

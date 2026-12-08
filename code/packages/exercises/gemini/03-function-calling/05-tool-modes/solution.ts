@@ -1,7 +1,7 @@
 // Docs:
-//   Function calling modes : https://ai.google.dev/gemini-api/docs/function-calling#modes
-//   ToolConfig reference   : https://ai.google.dev/api/caching#ToolConfig
-//   FunctionCallingConfig  : https://ai.google.dev/api/caching#FunctionCallingConfig
+//   Function calling modes : https://aistudio.google.com/docs/function-calling#modes
+//   ToolConfig reference   : https://aistudio.google.com/api-reference/caching#ToolConfig
+//   FunctionCallingConfig  : https://aistudio.google.com/api-reference/caching#FunctionCallingConfig
 
 import { GoogleGenAI, Type, FunctionCallingConfigMode } from "@google/genai";
 
@@ -29,7 +29,7 @@ export default async function run(): Promise<ModesResult> {
 
   // --- Call 1: AUTO — model decides (should NOT call the tool) -------------
   const autoResponse = await ai.models.generateContent({
-    model: "gemini-2.5-flash-lite",
+    model: "gemini-3.5-flash-lite",
     contents: "Tell me a joke.",
     config: {
       tools,
@@ -43,7 +43,7 @@ export default async function run(): Promise<ModesResult> {
 
   // --- Call 2: ANY — force the model to call SOME function ------------------
   const anyResponse = await ai.models.generateContent({
-    model: "gemini-2.5-flash-lite",
+    model: "gemini-3.5-flash-lite",
     contents: "Tell me a joke.",
     config: {
       tools,

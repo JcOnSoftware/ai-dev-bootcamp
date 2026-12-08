@@ -1,6 +1,6 @@
 // Docs:
-//   Embeddings guide      : https://ai.google.dev/gemini-api/docs/embeddings
-//   Chunking best practices: https://ai.google.dev/gemini-api/docs/embeddings#tips-for-quality-search
+//   Embeddings guide      : https://aistudio.google.com/docs/embeddings
+//   Chunking best practices: https://aistudio.google.com/docs/embeddings#tips-for-quality-search
 
 import { GoogleGenAI } from "@google/genai";
 

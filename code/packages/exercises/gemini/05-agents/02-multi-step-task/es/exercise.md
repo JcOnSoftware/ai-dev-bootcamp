@@ -15,9 +15,9 @@ El modelo razona sobre esta secuencia. Tu trabajo como autor del agente NO es en
 
 ## Docs & referencias
 
-1. [Guía de function calling](https://ai.google.dev/gemini-api/docs/function-calling) — semántica multi-turn
-2. [Shape del multi-turn loop](https://ai.google.dev/gemini-api/docs/function-calling#multi-turn) — recordatorio
-3. [Prompting para chained reasoning](https://ai.google.dev/gemini-api/docs/prompting-strategies) — tips de Google
+1. [Guía de function calling](https://aistudio.google.com/docs/function-calling) — semántica multi-turn
+2. [Shape del multi-turn loop](https://aistudio.google.com/docs/function-calling#multi-turn) — recordatorio
+3. [Prompting para chained reasoning](https://aistudio.google.com/docs/prompting-strategies) — tips de Google
 
 ## Tu tarea
 

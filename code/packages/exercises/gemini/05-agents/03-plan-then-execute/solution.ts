@@ -1,7 +1,7 @@
 // Docs:
-//   Function calling guide : https://ai.google.dev/gemini-api/docs/function-calling
-//   System instructions    : https://ai.google.dev/gemini-api/docs/text-generation#system-instructions
-//   Response parts         : https://ai.google.dev/api/caching#Part
+//   Function calling guide : https://aistudio.google.com/docs/function-calling
+//   System instructions    : https://aistudio.google.com/docs/text-generation#system-instructions
+//   Response parts         : https://aistudio.google.com/api-reference/caching#Part
 
 import { GoogleGenAI, Type } from "@google/genai";
 import type { Content } from "@google/genai";
@@ -65,7 +65,7 @@ export default async function run(): Promise<PlanExecuteResult> {
   while (turnCount < MAX_TURNS) {
     turnCount += 1;
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       contents,
       config: {
         tools,
@@ -83,10 +83,9 @@ export default async function run(): Promise<PlanExecuteResult> {
       return { firstTurnText, toolCalls, answer: response.text ?? "" };
     }
 
-    contents.push({
-      role: "model",
-      parts: fc.map((c) => ({ functionCall: { name: c.name ?? "", args: c.args ?? {} } })),
-    });
+    // Gemini 3 requires thought signatures on replayed function calls, so echo the
+    // model's own content back verbatim instead of rebuilding the functionCall parts.
+    contents.push(response.candidates![0]!.content!);
     contents.push({
       role: "user",
       parts: fc.map((c) => {

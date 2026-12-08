@@ -2,8 +2,8 @@
   "id": "04-parallel-tools",
   "track": "03-function-calling",
   "title": "Parallel tool calls in a single response",
-  "version": "1.0.0",
-  "valid_until": "2026-10-17",
+  "version": "1.1.0",
+  "valid_until": "2027-06-30",
   "concepts": [
     "parallel-tool-calls",
     "function-calls-array",

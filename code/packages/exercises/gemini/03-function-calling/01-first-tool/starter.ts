@@ -1,7 +1,7 @@
 // Docs:
-//   Function calling guide : https://ai.google.dev/gemini-api/docs/function-calling
-//   FunctionDeclaration    : https://ai.google.dev/api/caching#FunctionDeclaration
-//   Schema type enum       : https://ai.google.dev/api/caching#Schema
+//   Function calling guide : https://aistudio.google.com/docs/function-calling
+//   FunctionDeclaration    : https://aistudio.google.com/api-reference/caching#FunctionDeclaration
+//   Schema type enum       : https://aistudio.google.com/api-reference/caching#Schema
 
 import { GoogleGenAI, Type } from "@google/genai";
 
@@ -19,7 +19,7 @@ export interface FirstToolResult {
  *   2. Pass the declaration via config.tools:
  *        tools: [{ functionDeclarations: [yourDecl] }]
  *   3. Call generateContent with:
- *        model: "gemini-2.5-flash-lite"
+ *        model: "gemini-3.5-flash-lite"
  *        contents: "What's the weather in Tokyo right now?"
  *        config: { tools: [...], maxOutputTokens: 256 }
  *   4. Read the FIRST item in response.functionCalls (the SDK convenience

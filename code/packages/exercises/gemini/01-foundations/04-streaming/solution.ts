@@ -1,7 +1,7 @@
 // Docs:
 //   SDK README : https://github.com/googleapis/js-genai
-//   Streaming  : https://ai.google.dev/gemini-api/docs/text-generation#generate-a-text-stream
-//   API ref    : https://ai.google.dev/api/generate-content
+//   Streaming  : https://aistudio.google.com/docs/text-generation#generate-a-text-stream
+//   API ref    : https://aistudio.google.com/api-reference/generate-content
 
 import { GoogleGenAI } from "@google/genai";
 
@@ -14,7 +14,7 @@ export default async function run(): Promise<StreamReport> {
   const ai = new GoogleGenAI({ apiKey: process.env["GEMINI_API_KEY"] });
 
   const stream = await ai.models.generateContentStream({
-    model: "gemini-2.5-flash-lite",
+    model: "gemini-3.5-flash-lite",
     contents: "List three unusual hobbies, each on its own line.",
     config: { maxOutputTokens: 128 },
   });

@@ -14,9 +14,9 @@ Podés nudgear esto con un **hint en la description**: `"... si el lookup retorn
 
 ## Docs & referencias
 
-1. [Guía de function calling](https://ai.google.dev/gemini-api/docs/function-calling) — incluyendo convenciones de error-handling
-2. [Shape de `FunctionResponse`](https://ai.google.dev/api/caching#FunctionResponse) — `response` es un objeto free-form, usá el shape que quieras
-3. [Prompting strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies) — cómo las descriptions guían el comportamiento del modelo
+1. [Guía de function calling](https://aistudio.google.com/docs/function-calling) — incluyendo convenciones de error-handling
+2. [Shape de `FunctionResponse`](https://aistudio.google.com/api-reference/caching#FunctionResponse) — `response` es un objeto free-form, usá el shape que quieras
+3. [Prompting strategies](https://aistudio.google.com/docs/prompting-strategies) — cómo las descriptions guían el comportamiento del modelo
 
 ## Tu tarea
 

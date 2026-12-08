@@ -1,9 +1,12 @@
 // Docs:
-//   Explicit caching guide : https://ai.google.dev/gemini-api/docs/caching#explicit-caching
-//   caches.create reference: https://ai.google.dev/api/caching#method:-cachedcontents.create
-//   CachedContent resource : https://ai.google.dev/api/caching#CachedContent
+//   Explicit caching guide : https://aistudio.google.com/docs/caching#explicit-caching
+//   caches.create reference: https://aistudio.google.com/api-reference/caching#method:-cachedcontents.create
+//   CachedContent resource : https://aistudio.google.com/api-reference/caching#CachedContent
 
 import { GoogleGenAI } from "@google/genai";
+
+// NOTE (SDK v3): `caches` is only served on the v1beta API, so instantiate with
+//   new GoogleGenAI({ apiKey: process.env["GEMINI_API_KEY"], apiVersion: "v1beta" })
 
 export interface CacheCreated {
   name: string;
@@ -22,7 +25,7 @@ export interface CacheCreated {
  *
  *   1. Instantiate GoogleGenAI.
  *   2. Call ai.caches.create({
- *        model: "gemini-2.5-flash",
+ *        model: "gemini-3.5-flash-lite",
  *        config: {
  *          contents: [{ role: "user", parts: [{ text: longDoc }] }],
  *          systemInstruction: "You answer based only on the provided document.",

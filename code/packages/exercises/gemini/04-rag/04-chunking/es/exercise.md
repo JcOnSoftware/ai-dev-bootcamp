@@ -20,9 +20,9 @@ Para este ejercicio usamos split por párrafo (uno párrafo = un chunk) porque e
 
 ## Docs & referencias
 
-1. [Tips de embeddings para quality search](https://ai.google.dev/gemini-api/docs/embeddings#tips-for-quality-search) — chunk size, overlap, task types
-2. [`embedContent` batched](https://ai.google.dev/api/embeddings) — `contents: string[]` retorna un embedding por chunk
-3. [Overview de RAG](https://ai.google.dev/gemini-api/docs/embeddings#retrieval-augmented-generation) — por qué retrieval a nivel chunk le gana a nivel doc
+1. [Tips de embeddings para quality search](https://aistudio.google.com/docs/embeddings#tips-for-quality-search) — chunk size, overlap, task types
+2. [`embedContent` batched](https://aistudio.google.com/api-reference/embeddings) — `contents: string[]` retorna un embedding por chunk
+3. [Overview de RAG](https://aistudio.google.com/docs/embeddings#retrieval-augmented-generation) — por qué retrieval a nivel chunk le gana a nivel doc
 
 ## Tu tarea
 

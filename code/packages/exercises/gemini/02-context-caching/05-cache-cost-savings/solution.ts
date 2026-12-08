@@ -1,12 +1,12 @@
 // Docs:
-//   Gemini pricing           : https://ai.google.dev/pricing
-//   Explicit caching guide   : https://ai.google.dev/gemini-api/docs/caching#explicit-caching
-//   Usage metadata           : https://ai.google.dev/api/generate-content#UsageMetadata
+//   Gemini pricing           : https://aistudio.google.com/docs/pricing
+//   Explicit caching guide   : https://aistudio.google.com/docs/caching#explicit-caching
+//   Usage metadata           : https://aistudio.google.com/api-reference/generate-content#UsageMetadata
 
 import { GoogleGenAI } from "@google/genai";
 
 export const FLASH_INPUT_PRICE_PER_M = 0.30;
-export const FLASH_CACHE_READ_PRICE_PER_M = 0.075;
+export const FLASH_CACHE_READ_PRICE_PER_M = 0.03;
 export const FLASH_OUTPUT_PRICE_PER_M = 2.50;
 
 export interface CallCost {
@@ -54,10 +54,10 @@ function scoreCall(usage: Record<string, number | undefined>): CallCost {
 }
 
 export default async function run(): Promise<SavingsReport> {
-  const ai = new GoogleGenAI({ apiKey: process.env["GEMINI_API_KEY"] });
+  const ai = new GoogleGenAI({ apiKey: process.env["GEMINI_API_KEY"], apiVersion: "v1beta" });
 
   const cache = await ai.caches.create({
-    model: "gemini-2.5-flash",
+    model: "gemini-3.5-flash-lite",
     config: {
       contents: [{ role: "user", parts: [{ text: longDoc }] }],
       systemInstruction: "You answer based only on the provided document.",
@@ -69,7 +69,7 @@ export default async function run(): Promise<SavingsReport> {
     const calls: CallCost[] = [];
     for (const question of QUESTIONS) {
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
+        model: "gemini-3.5-flash-lite",
         contents: question,
         config: { cachedContent: cache.name, maxOutputTokens: 80 },
       });

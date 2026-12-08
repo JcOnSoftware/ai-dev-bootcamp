@@ -44,7 +44,7 @@ describe("02-create-explicit-cache", () => {
 
   test("reports the model the cache was created for", () => {
     expect(typeof userReturn!.model).toBe("string");
-    // The SDK returns the fully-qualified name, e.g. "models/gemini-2.5-flash".
+    // The SDK returns the fully-qualified name, e.g. "models/gemini-3.5-flash-lite".
     expect(userReturn!.model).toMatch(/gemini-/);
   });
 

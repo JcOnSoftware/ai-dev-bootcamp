@@ -1,7 +1,7 @@
 // Docs:
 //   SDK README        : https://github.com/googleapis/js-genai
-//   Structured output : https://ai.google.dev/gemini-api/docs/structured-output
-//   Schema type enum  : https://ai.google.dev/api/caching#Schema
+//   Structured output : https://aistudio.google.com/docs/structured-output
+//   Schema type enum  : https://aistudio.google.com/api-reference/caching#Schema
 
 import { GoogleGenAI, Type } from "@google/genai";
 
@@ -16,7 +16,7 @@ export default async function run(): Promise<SentimentResult> {
   const ai = new GoogleGenAI({ apiKey: process.env["GEMINI_API_KEY"] });
 
   const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash-lite",
+    model: "gemini-3.5-flash-lite",
     contents:
       'Analyze the sentiment of this text and return JSON:\n"This new CLI tool is a lifesaver — saved me hours on the demo."',
     config: {

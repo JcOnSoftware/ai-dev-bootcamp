@@ -16,9 +16,9 @@ A `FunctionDeclaration` uses the same `Type` enum you saw in exercise 05 of Foun
 
 ## Docs & references
 
-1. [Function calling guide](https://ai.google.dev/gemini-api/docs/function-calling) — the full lifecycle (declaration → model call → execution → feedback)
-2. [`FunctionDeclaration` schema](https://ai.google.dev/api/caching#FunctionDeclaration) — fields: `name`, `description`, `parameters`
-3. [`Schema` type reference](https://ai.google.dev/api/caching#Schema) — recap of `Type.OBJECT`, `Type.STRING`, required fields
+1. [Function calling guide](https://aistudio.google.com/docs/function-calling) — the full lifecycle (declaration → model call → execution → feedback)
+2. [`FunctionDeclaration` schema](https://aistudio.google.com/api-reference/caching#FunctionDeclaration) — fields: `name`, `description`, `parameters`
+3. [`Schema` type reference](https://aistudio.google.com/api-reference/caching#Schema) — recap of `Type.OBJECT`, `Type.STRING`, required fields
 
 ## Your task
 
@@ -29,7 +29,7 @@ A `FunctionDeclaration` uses the same `Type` enum you saw in exercise 05 of Foun
      - `properties.location`: `{ type: Type.STRING, description: "City and country, e.g. 'Tokyo, Japan'" }`
      - `required`: `["location"]`
 2. Call `ai.models.generateContent({ ... })` with:
-   - `model`: `"gemini-2.5-flash-lite"`
+   - `model`: `"gemini-3.5-flash-lite"`
    - `contents`: `"What's the weather in Tokyo right now?"`
    - `config.tools`: `[{ functionDeclarations: [yourDecl] }]`
    - `config.maxOutputTokens`: `256`

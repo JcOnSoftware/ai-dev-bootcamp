@@ -22,14 +22,14 @@ Your code walks the parts array and separates them. You typically get ONE execut
 
 ## Docs & references
 
-1. [Code execution guide](https://ai.google.dev/gemini-api/docs/code-execution) — when/why it helps, sandbox limits
-2. [Built-in tools](https://ai.google.dev/gemini-api/docs/function-calling#built-in-tools) — other built-ins
-3. [Part shape](https://ai.google.dev/api/caching#Part) — text / executableCode / codeExecutionResult / functionCall
+1. [Code execution guide](https://aistudio.google.com/docs/code-execution) — when/why it helps, sandbox limits
+2. [Built-in tools](https://aistudio.google.com/docs/function-calling#built-in-tools) — other built-ins
+3. [Part shape](https://aistudio.google.com/api-reference/caching#Part) — text / executableCode / codeExecutionResult / functionCall
 
 ## Your task
 
 1. Call `generateContent` with:
-   - `model`: `"gemini-2.5-flash"`
+   - `model`: `"gemini-3.5-flash-lite"`
    - `contents`: `"Compute 17 * 23 and the sum of the first 100 integers. Show the Python you ran."`
    - `config.tools`: `[{ codeExecution: {} }]`
    - `config.maxOutputTokens`: `600`

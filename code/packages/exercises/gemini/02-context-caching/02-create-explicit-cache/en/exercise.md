@@ -18,17 +18,19 @@ Explicit caching requires a **billing-enabled Gemini key** — free tier has `To
 
 This exercise focuses ONLY on **creating** a cache and reading back its metadata. Exercise 03 covers using the cache for generation.
 
+> **SDK v3 note:** `@google/genai` v3 defaults to the stable `v1` API, which does not serve `caches`. Create your client with `new GoogleGenAI({ apiKey, apiVersion: "v1beta" })` (the solution does this).
+
 ## Docs & references
 
-1. [Explicit caching guide](https://ai.google.dev/gemini-api/docs/caching#explicit-caching) — `ai.caches.create` shape + lifecycle
-2. [`CachedContent` resource](https://ai.google.dev/api/caching#CachedContent) — fields returned (`name`, `displayName`, `expireTime`, `usageMetadata`)
-3. [`caches.create` method](https://ai.google.dev/api/caching#method:-cachedcontents.create) — parameters and defaults
+1. [Explicit caching guide](https://aistudio.google.com/docs/caching#explicit-caching) — `ai.caches.create` shape + lifecycle
+2. [`CachedContent` resource](https://aistudio.google.com/api-reference/caching#CachedContent) — fields returned (`name`, `displayName`, `expireTime`, `usageMetadata`)
+3. [`caches.create` method](https://aistudio.google.com/api-reference/caching#method:-cachedcontents.create) — parameters and defaults
 
 ## Your task
 
 1. Instantiate `GoogleGenAI` with your API key.
 2. Call `ai.caches.create({ ... })` with:
-   - `model: "gemini-2.5-flash"`
+   - `model: "gemini-3.5-flash-lite"`
    - `config.contents`: a single user message with the `longDoc` constant from `starter.ts`
    - `config.systemInstruction`: `"You answer based only on the provided document."`
    - `config.ttl`: `"300s"` (5 minutes)

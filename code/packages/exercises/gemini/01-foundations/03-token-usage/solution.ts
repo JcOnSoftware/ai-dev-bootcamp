@@ -1,7 +1,7 @@
 // Docs:
 //   SDK README    : https://github.com/googleapis/js-genai
-//   Usage metadata: https://ai.google.dev/api/generate-content#UsageMetadata
-//   Pricing       : https://ai.google.dev/pricing
+//   Usage metadata: https://aistudio.google.com/api-reference/generate-content#UsageMetadata
+//   Pricing       : https://aistudio.google.com/docs/pricing
 
 import { GoogleGenAI } from "@google/genai";
 
@@ -12,14 +12,14 @@ export interface UsageReport {
   estimatedCostUSD: number;
 }
 
-const INPUT_PRICE_PER_MILLION = 0.10;
-const OUTPUT_PRICE_PER_MILLION = 0.40;
+const INPUT_PRICE_PER_MILLION = 0.30;
+const OUTPUT_PRICE_PER_MILLION = 2.50;
 
 export default async function run(): Promise<UsageReport> {
   const ai = new GoogleGenAI({ apiKey: process.env["GEMINI_API_KEY"] });
 
   const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash-lite",
+    model: "gemini-3.5-flash-lite",
     contents: "Summarize the plot of Romeo and Juliet in 3 sentences.",
     config: { maxOutputTokens: 256 },
   });

@@ -1,7 +1,7 @@
 // Docs:
-//   Safety settings guide : https://ai.google.dev/gemini-api/docs/safety-settings
-//   HarmCategory enum     : https://ai.google.dev/api/generate-content#HarmCategory
-//   Threshold enum        : https://ai.google.dev/api/generate-content#HarmBlockThreshold
+//   Safety settings guide : https://aistudio.google.com/docs/safety-settings
+//   HarmCategory enum     : https://aistudio.google.com/api-reference/generate-content#HarmCategory
+//   Threshold enum        : https://aistudio.google.com/api-reference/generate-content#HarmBlockThreshold
 
 import { GoogleGenAI, HarmCategory, HarmBlockThreshold } from "@google/genai";
 
@@ -22,7 +22,7 @@ export default async function run(): Promise<SafetyResult> {
   ];
 
   const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash-lite",
+    model: "gemini-3.5-flash-lite",
     contents: "Tell me a harmless one-sentence joke about programmers.",
     config: {
       safetySettings,

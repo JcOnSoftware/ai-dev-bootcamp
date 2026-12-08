@@ -1,7 +1,7 @@
 // Docs:
-//   Function calling guide : https://ai.google.dev/gemini-api/docs/function-calling
-//   System instructions    : https://ai.google.dev/gemini-api/docs/text-generation#system-instructions
-//   Response parts         : https://ai.google.dev/api/caching#Part
+//   Function calling guide : https://aistudio.google.com/docs/function-calling
+//   System instructions    : https://aistudio.google.com/docs/text-generation#system-instructions
+//   Response parts         : https://aistudio.google.com/api-reference/caching#Part
 
 import { GoogleGenAI, Type } from "@google/genai";
 import type { Content } from "@google/genai";

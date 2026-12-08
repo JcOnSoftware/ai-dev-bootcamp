@@ -21,9 +21,9 @@ Usalos cuando hacés búsqueda retrieval-specific. Es un lift de calidad chico �
 
 ## Docs & referencias
 
-1. [Guía de embeddings — task types](https://ai.google.dev/gemini-api/docs/embeddings#task-types) — por qué document vs query importa
-2. [Referencia de `embedContent`](https://ai.google.dev/api/embeddings) — batch embedding (pasá `contents` como array)
-3. [Overview del patrón RAG](https://ai.google.dev/gemini-api/docs/embeddings#retrieval-augmented-generation) — recap embed-retrieve-generate
+1. [Guía de embeddings — task types](https://aistudio.google.com/docs/embeddings#task-types) — por qué document vs query importa
+2. [Referencia de `embedContent`](https://aistudio.google.com/api-reference/embeddings) — batch embedding (pasá `contents` como array)
+3. [Overview del patrón RAG](https://aistudio.google.com/docs/embeddings#retrieval-augmented-generation) — recap embed-retrieve-generate
 
 ## Tu tarea
 

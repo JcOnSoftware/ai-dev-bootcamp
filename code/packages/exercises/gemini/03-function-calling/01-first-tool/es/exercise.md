@@ -16,9 +16,9 @@ Una `FunctionDeclaration` usa el mismo enum `Type` que viste en el ejercicio 05 
 
 ## Docs & referencias
 
-1. [Guía de function calling](https://ai.google.dev/gemini-api/docs/function-calling) — el lifecycle completo (declaración → call del modelo → ejecución → feedback)
-2. [Schema de `FunctionDeclaration`](https://ai.google.dev/api/caching#FunctionDeclaration) — campos: `name`, `description`, `parameters`
-3. [Referencia del tipo `Schema`](https://ai.google.dev/api/caching#Schema) — recap de `Type.OBJECT`, `Type.STRING`, campos required
+1. [Guía de function calling](https://aistudio.google.com/docs/function-calling) — el lifecycle completo (declaración → call del modelo → ejecución → feedback)
+2. [Schema de `FunctionDeclaration`](https://aistudio.google.com/api-reference/caching#FunctionDeclaration) — campos: `name`, `description`, `parameters`
+3. [Referencia del tipo `Schema`](https://aistudio.google.com/api-reference/caching#Schema) — recap de `Type.OBJECT`, `Type.STRING`, campos required
 
 ## Tu tarea
 
@@ -29,7 +29,7 @@ Una `FunctionDeclaration` usa el mismo enum `Type` que viste en el ejercicio 05 
      - `properties.location`: `{ type: Type.STRING, description: "City and country, e.g. 'Tokyo, Japan'" }`
      - `required`: `["location"]`
 2. Llamá a `ai.models.generateContent({ ... })` con:
-   - `model`: `"gemini-2.5-flash-lite"`
+   - `model`: `"gemini-3.5-flash-lite"`
    - `contents`: `"What's the weather in Tokyo right now?"`
    - `config.tools`: `[{ functionDeclarations: [yourDecl] }]`
    - `config.maxOutputTokens`: `256`

@@ -1,9 +1,12 @@
 // Docs:
-//   Explicit caching guide       : https://ai.google.dev/gemini-api/docs/caching#explicit-caching
-//   generateContent w/ cache ref : https://ai.google.dev/gemini-api/docs/caching#generate-content
-//   cachedContent config field   : https://ai.google.dev/api/generate-content#generationconfig
+//   Explicit caching guide       : https://aistudio.google.com/docs/caching#explicit-caching
+//   generateContent w/ cache ref : https://aistudio.google.com/docs/caching#generate-content
+//   cachedContent config field   : https://aistudio.google.com/api-reference/generate-content#generationconfig
 
 import { GoogleGenAI } from "@google/genai";
+
+// NOTE (SDK v3): `caches` is only served on the v1beta API, so instantiate with
+//   new GoogleGenAI({ apiKey: process.env["GEMINI_API_KEY"], apiVersion: "v1beta" })
 
 export interface CachedAnswer {
   cacheName: string;
@@ -15,12 +18,12 @@ export interface CachedAnswer {
 /**
  * TODO:
  *   1. Create a cache with ai.caches.create (same shape as exercise 02):
- *        model: "gemini-2.5-flash"
+ *        model: "gemini-3.5-flash-lite"
  *        config.contents: [{ role: "user", parts: [{ text: longDoc }] }]
  *        config.systemInstruction: "You answer based only on the provided document."
  *        config.ttl: "120s"
  *   2. Call ai.models.generateContent({
- *        model: "gemini-2.5-flash",
+ *        model: "gemini-3.5-flash-lite",
  *        contents: "Write one clear sentence about the topic of the cached document.",
  *        config: { cachedContent: cache.name, maxOutputTokens: 80 },
  *      })

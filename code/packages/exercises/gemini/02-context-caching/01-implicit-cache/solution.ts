@@ -1,7 +1,7 @@
 // Docs:
-//   Context caching guide : https://ai.google.dev/gemini-api/docs/caching
-//   Usage metadata        : https://ai.google.dev/api/generate-content#UsageMetadata
-//   Implicit caching notes: https://ai.google.dev/gemini-api/docs/caching#implicit-caching
+//   Context caching guide : https://aistudio.google.com/docs/caching
+//   Usage metadata        : https://aistudio.google.com/api-reference/generate-content#UsageMetadata
+//   Implicit caching notes: https://aistudio.google.com/docs/caching#implicit-caching
 
 import { GoogleGenAI } from "@google/genai";
 
@@ -19,7 +19,7 @@ export default async function run(): Promise<ImplicitCacheResult> {
 
   async function ask(question: string) {
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       contents: `${longDoc}\n\nQuestion: ${question}`,
       config: { maxOutputTokens: 64 },
     });

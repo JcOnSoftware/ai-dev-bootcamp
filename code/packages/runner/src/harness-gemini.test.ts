@@ -28,7 +28,7 @@ import { GoogleGenAI } from "@google/genai";
 export default async function run() {
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
   return ai.models.generateContent({
-    model: "gemini-2.5-flash-lite",
+    model: "gemini-3.5-flash-lite",
     contents: "Reply with exactly: PING",
   });
 }
@@ -40,7 +40,7 @@ export default async function run() {
     const call = result.calls[0]!;
     expect(call.method).toBe("generateContent");
     expect(call.streamed).toBe(false);
-    expect(call.request["model"]).toBe("gemini-2.5-flash-lite");
+    expect(call.request["model"]).toBe("gemini-3.5-flash-lite");
     // Gemini responses have `candidates` array.
     expect(Array.isArray(call.response["candidates"])).toBe(true);
     // Usage should be populated
@@ -58,7 +58,7 @@ import { GoogleGenAI } from "@google/genai";
 export default async function run() {
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
   const stream = await ai.models.generateContentStream({
-    model: "gemini-2.5-flash-lite",
+    model: "gemini-3.5-flash-lite",
     contents: "Count 1 2 3",
   });
   let text = "";
@@ -120,7 +120,7 @@ export default async function run() {
 import { GoogleGenAI } from "@google/genai";
 export default async function run() {
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-  return ai.models.generateContent({ model: "gemini-2.5-flash-lite", contents: "hi" });
+  return ai.models.generateContent({ model: "gemini-3.5-flash-lite", contents: "hi" });
 }
 `,
       "utf-8",
@@ -131,7 +131,7 @@ export default async function run() {
     const { GoogleGenAI } = await import("@google/genai");
     const ai = new GoogleGenAI({ apiKey: process.env["GEMINI_API_KEY"]! });
     const r = await ai.models.generateContent({
-      model: "gemini-2.5-flash-lite",
+      model: "gemini-3.5-flash-lite",
       contents: "say hi",
     });
     expect(r.text).toBeDefined();

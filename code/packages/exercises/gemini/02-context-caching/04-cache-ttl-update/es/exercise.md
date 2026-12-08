@@ -20,11 +20,13 @@ El string `ttl` es **relativo al momento del update call**, no acumulativo. Mand
 
 En producción típicamente corrés un background job que vigila `expireTime` y llama `update` cuando quedan ~30s de expiración. Mantiene el cache "siempre caliente" mientras es útil, sin pagar storage por el tail.
 
+> **Nota del SDK v3:** `@google/genai` v3 usa por defecto la API estable `v1`, que no expone `caches`. Crea tu cliente con `new GoogleGenAI({ apiKey, apiVersion: "v1beta" })` (la solución lo hace así).
+
 ## Docs & referencias
 
-1. [Referencia de `caches.update`](https://ai.google.dev/api/caching#method:-cachedcontents.patch) — campos aceptados y semántica
-2. [Lifecycle de explicit caching](https://ai.google.dev/gemini-api/docs/caching#explicit-caching) — create / update / get / delete
-3. [`CachedContent.expireTime`](https://ai.google.dev/api/caching#CachedContent) — formato (ISO-8601 string de Google)
+1. [Referencia de `caches.update`](https://aistudio.google.com/api-reference/caching#method:-cachedcontents.patch) — campos aceptados y semántica
+2. [Lifecycle de explicit caching](https://aistudio.google.com/docs/caching#explicit-caching) — create / update / get / delete
+3. [`CachedContent.expireTime`](https://aistudio.google.com/api-reference/caching#CachedContent) — formato (ISO-8601 string de Google)
 
 ## Tu tarea
 

@@ -74,10 +74,10 @@ async function spike() {
   console.log("[spike] ✓ *Internal patches installed.");
 
   try {
-    const r1 = await ai.models.generateContent({ model: "gemini-2.5-flash-lite", contents: "hi" });
+    const r1 = await ai.models.generateContent({ model: "gemini-3.5-flash-lite", contents: "hi" });
     console.log("[spike] generateContent returned:", JSON.stringify(r1).slice(0, 120), "...");
 
-    const stream = await ai.models.generateContentStream({ model: "gemini-2.5-flash-lite", contents: "hi" });
+    const stream = await ai.models.generateContentStream({ model: "gemini-3.5-flash-lite", contents: "hi" });
     const chunks: unknown[] = [];
     for await (const chunk of stream) {
       chunks.push(chunk);

@@ -1,7 +1,7 @@
 // Docs:
-//   Function calling guide  : https://ai.google.dev/gemini-api/docs/function-calling
-//   functionResponse shape  : https://ai.google.dev/api/caching#FunctionResponse
-//   Error handling prompting: https://ai.google.dev/gemini-api/docs/prompting-strategies
+//   Function calling guide  : https://aistudio.google.com/docs/function-calling
+//   functionResponse shape  : https://aistudio.google.com/api-reference/caching#FunctionResponse
+//   Error handling prompting: https://aistudio.google.com/docs/prompting-strategies
 
 import { GoogleGenAI, Type } from "@google/genai";
 import type { Content } from "@google/genai";

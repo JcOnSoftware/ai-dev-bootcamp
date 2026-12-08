@@ -20,9 +20,9 @@ Bajo `ANY` podés restringir aún más cuáles funciones están permitidas con `
 
 ## Docs & referencias
 
-1. [Modes de function calling](https://ai.google.dev/gemini-api/docs/function-calling#modes) — semántica de AUTO / ANY / NONE
-2. [`ToolConfig`](https://ai.google.dev/api/caching#ToolConfig) — el nesting de config
-3. [`FunctionCallingConfig`](https://ai.google.dev/api/caching#FunctionCallingConfig) — `mode`, `allowedFunctionNames`
+1. [Modes de function calling](https://aistudio.google.com/docs/function-calling#modes) — semántica de AUTO / ANY / NONE
+2. [`ToolConfig`](https://aistudio.google.com/api-reference/caching#ToolConfig) — el nesting de config
+3. [`FunctionCallingConfig`](https://aistudio.google.com/api-reference/caching#FunctionCallingConfig) — `mode`, `allowedFunctionNames`
 
 ## Tu tarea
 

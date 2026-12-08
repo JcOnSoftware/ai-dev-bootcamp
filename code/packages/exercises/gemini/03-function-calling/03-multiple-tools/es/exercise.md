@@ -14,9 +14,9 @@ La calidad del routing depende casi enteramente de **los campos description**. "
 
 ## Docs & referencias
 
-1. [Guía de function calling](https://ai.google.dev/gemini-api/docs/function-calling) — overview completo
-2. [Schema de FunctionDeclaration](https://ai.google.dev/api/caching#FunctionDeclaration) — cada declaration necesita `name`, `description`, `parameters`
-3. [Prompting para tool routing](https://ai.google.dev/gemini-api/docs/function-calling#best-practices) — tips de Google
+1. [Guía de function calling](https://aistudio.google.com/docs/function-calling) — overview completo
+2. [Schema de FunctionDeclaration](https://aistudio.google.com/api-reference/caching#FunctionDeclaration) — cada declaration necesita `name`, `description`, `parameters`
+3. [Prompting para tool routing](https://aistudio.google.com/docs/function-calling#best-practices) — tips de Google
 
 ## Tu tarea
 
@@ -26,7 +26,7 @@ La calidad del routing depende casi enteramente de **los campos description**. "
      - `topic` (string, required)
      - `max` (integer, opcional)
 2. Llamá `generateContent` con:
-   - `model`: `"gemini-2.5-flash-lite"`
+   - `model`: `"gemini-3.5-flash-lite"`
    - `contents`: `"Give me three recent headlines about AI research."`
    - `config.tools`: `[{ functionDeclarations: [weather, news] }]`
    - `config.maxOutputTokens`: `256`

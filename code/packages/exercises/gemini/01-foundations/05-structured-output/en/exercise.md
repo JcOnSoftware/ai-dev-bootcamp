@@ -15,8 +15,8 @@ The `Type` enum values you'll use most: `Type.OBJECT`, `Type.STRING`, `Type.NUMB
 
 ## Docs & references
 
-1. [Structured output guide](https://ai.google.dev/gemini-api/docs/structured-output) — responseMimeType + responseSchema patterns with examples
-2. [`Schema` type reference](https://ai.google.dev/api/caching#Schema) — all fields (`type`, `properties`, `required`, `enum`, `items`, `description`)
+1. [Structured output guide](https://aistudio.google.com/docs/structured-output) — responseMimeType + responseSchema patterns with examples
+2. [`Schema` type reference](https://aistudio.google.com/api-reference/caching#Schema) — all fields (`type`, `properties`, `required`, `enum`, `items`, `description`)
 3. [`@google/genai` SDK README](https://github.com/googleapis/js-genai) — includes the `Type` enum import
 
 ## Your task
@@ -26,7 +26,7 @@ Analyze this input text:
 > `"This new CLI tool is a lifesaver — saved me hours on the demo."`
 
 1. Import `Type` from `@google/genai` alongside `GoogleGenAI`.
-2. Call `generateContent` with `model: "gemini-2.5-flash-lite"`, `maxOutputTokens: 128`, and a `contents` prompt asking the model to analyze the sentiment.
+2. Call `generateContent` with `model: "gemini-3.5-flash-lite"`, `maxOutputTokens: 128`, and a `contents` prompt asking the model to analyze the sentiment.
 3. Set `config.responseMimeType: "application/json"`.
 4. Set `config.responseSchema` to describe an object with:
    - `sentiment`: string, one of `"positive" | "negative" | "neutral"` (use `enum`)
