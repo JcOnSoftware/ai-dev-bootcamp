@@ -170,7 +170,9 @@ Tests and exercise code read `process.env.*` directly. They don't care which of 
 
 ## Persistence references
 
-Engram is the memory backend. Key topics for this project (`project: "new-tool"`):
+Engram is the memory backend. All memories for this repo live under `project: "ai-dev-bootcamp"`. The former `new-tool` project was merged into it on 2026-12-08 and soft-deleted; topic keys that still say `new-tool` (e.g. `sdd-init/new-tool`) are historical names, kept so lookups don't break.
+
+Key topics for this project:
 
 | Topic key | Content |
 |---|---|
@@ -190,8 +192,9 @@ Engram is the memory backend. Key topics for this project (`project: "new-tool"`
 | `ai-dev-bootcamp/roadmap-v3` | Decision: Gemini next, LangChain deferred to post-v3 `07-frameworks` track |
 | `ai-dev-bootcamp/gemini-free-tier-quotas` | Quota caps: 20 requests/day flash-lite, cached-content storage=0 on free tier |
 | `ai-dev-bootcamp/gemini-track-01-foundations` | Shipping notes for track 01 (deps added to @aidev/exercises package) |
+| `ai-dev-bootcamp/refresh-2026-12` | 2026-12 refresh: current models/SDKs per provider, gotchas, pending work |
 
-Retrieve full content with `mem_search(query: "<topic>", project: "new-tool")` → `mem_get_observation(id)`.
+Retrieve full content with `mem_search(query: "<topic>", project: "ai-dev-bootcamp")` → `mem_get_observation(id)`.
 
 ## When in doubt
 
