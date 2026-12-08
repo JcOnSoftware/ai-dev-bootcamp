@@ -30,17 +30,17 @@ describe("01-thinking-budget", () => {
     expect(calls.filter((c) => c.method === "generateContent")).toHaveLength(1);
   });
 
-  test("request config sets thinkingConfig.thinkingBudget", () => {
+  test("request config sets thinkingConfig.thinkingLevel above MINIMAL", () => {
     const config = lastCall?.request["config"] as Record<string, unknown> | undefined;
     const tc = config?.["thinkingConfig"] as Record<string, unknown> | undefined;
     expect(tc).toBeDefined();
-    expect(typeof tc?.["thinkingBudget"]).toBe("number");
-    expect((tc?.["thinkingBudget"] as number) > 0).toBe(true);
+    const level = String(tc?.["thinkingLevel"] ?? "").toUpperCase();
+    expect(["LOW", "MEDIUM", "HIGH"]).toContain(level);
   });
 
-  test("uses a 2.5 model (thinking requires 2.5+)", () => {
+  test("uses a Gemini 3 model (thinkingLevel is the Gemini 3 control)", () => {
     const model = String(lastCall?.request["model"] ?? "");
-    expect(model).toMatch(/gemini-2\.5/);
+    expect(model).toMatch(/gemini-3\./);
   });
 
   test("returns { thoughtsTokenCount, candidatesTokenCount, answer }", () => {

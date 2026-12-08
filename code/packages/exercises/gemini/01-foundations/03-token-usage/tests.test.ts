@@ -44,7 +44,7 @@ describe("03-token-usage", () => {
 
   test("totalTokens roughly equals inputTokens + outputTokens", () => {
     // SDK may report a totalTokenCount that slightly exceeds input+output (e.g. thinking
-    // tokens for 2.5-pro). For flash-lite they should match within a small tolerance.
+    // tokens on models that think by default, e.g. gemini-3.6-flash). For flash-lite (default thinking: minimal) they should match within a small tolerance.
     const sum = userReturn!.inputTokens + userReturn!.outputTokens;
     expect(userReturn!.totalTokens).toBeGreaterThanOrEqual(sum);
     expect(userReturn!.totalTokens - sum).toBeLessThanOrEqual(10);
@@ -56,10 +56,10 @@ describe("03-token-usage", () => {
     expect(userReturn!.estimatedCostUSD).toBeLessThan(0.01);
   });
 
-  test("estimatedCostUSD uses flash-lite rates (0.10 in / 0.40 out per 1M)", () => {
+  test("estimatedCostUSD uses flash-lite rates (0.30 in / 2.50 out per 1M)", () => {
     const expected =
-      (userReturn!.inputTokens / 1_000_000) * 0.10 +
-      (userReturn!.outputTokens / 1_000_000) * 0.40;
+      (userReturn!.inputTokens / 1_000_000) * 0.30 +
+      (userReturn!.outputTokens / 1_000_000) * 2.50;
     // Allow tiny floating-point tolerance.
     expect(Math.abs(userReturn!.estimatedCostUSD - expected)).toBeLessThan(1e-9);
   });

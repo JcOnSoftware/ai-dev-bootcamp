@@ -1,7 +1,7 @@
 // Docs:
 //   SDK README            : https://github.com/googleapis/js-genai
-//   Embeddings guide      : https://ai.google.dev/gemini-api/docs/embeddings
-//   embedContent reference: https://ai.google.dev/api/embeddings
+//   Embeddings guide      : https://aistudio.google.com/docs/embeddings
+//   embedContent reference: https://aistudio.google.com/api-reference/embeddings
 
 import { GoogleGenAI } from "@google/genai";
 

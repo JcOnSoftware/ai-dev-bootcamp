@@ -1,6 +1,6 @@
 // Docs:
-//   Embeddings guide : https://ai.google.dev/gemini-api/docs/embeddings
-//   Task types       : https://ai.google.dev/gemini-api/docs/embeddings#task-types
+//   Embeddings guide : https://aistudio.google.com/docs/embeddings
+//   Task types       : https://aistudio.google.com/docs/embeddings#task-types
 
 import { GoogleGenAI } from "@google/genai";
 

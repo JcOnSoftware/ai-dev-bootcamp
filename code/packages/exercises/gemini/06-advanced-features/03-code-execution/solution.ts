@@ -1,7 +1,7 @@
 // Docs:
-//   Code execution guide : https://ai.google.dev/gemini-api/docs/code-execution
-//   Built-in tools       : https://ai.google.dev/gemini-api/docs/function-calling#built-in-tools
-//   Part shape           : https://ai.google.dev/api/caching#Part
+//   Code execution guide : https://aistudio.google.com/docs/code-execution
+//   Built-in tools       : https://aistudio.google.com/docs/function-calling#built-in-tools
+//   Part shape           : https://aistudio.google.com/api-reference/caching#Part
 
 import { GoogleGenAI } from "@google/genai";
 
@@ -15,7 +15,7 @@ export default async function run(): Promise<CodeExecResult> {
   const ai = new GoogleGenAI({ apiKey: process.env["GEMINI_API_KEY"] });
 
   const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash",
+    model: "gemini-3.5-flash-lite",
     contents:
       "Compute 17 * 23 and the sum of the first 100 integers. Show the Python you ran.",
     config: {

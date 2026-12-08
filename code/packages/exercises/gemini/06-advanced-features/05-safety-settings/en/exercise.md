@@ -33,16 +33,16 @@ This exercise uses a benign prompt, so nothing actually trips the filter — but
 
 ## Docs & references
 
-1. [Safety settings guide](https://ai.google.dev/gemini-api/docs/safety-settings) — categories, thresholds, examples
-2. [`HarmCategory` enum](https://ai.google.dev/api/generate-content#HarmCategory) — full list (beyond the 4 defaults)
-3. [`HarmBlockThreshold` enum](https://ai.google.dev/api/generate-content#HarmBlockThreshold) — all threshold values
+1. [Safety settings guide](https://aistudio.google.com/docs/safety-settings) — categories, thresholds, examples
+2. [`HarmCategory` enum](https://aistudio.google.com/api-reference/generate-content#HarmCategory) — full list (beyond the 4 defaults)
+3. [`HarmBlockThreshold` enum](https://aistudio.google.com/api-reference/generate-content#HarmBlockThreshold) — all threshold values
 
 ## Your task
 
 1. Import `HarmCategory` and `HarmBlockThreshold` from `@google/genai` alongside `GoogleGenAI`.
 2. Build a 4-entry `safetySettings` array covering HARASSMENT, HATE_SPEECH, SEXUALLY_EXPLICIT, DANGEROUS_CONTENT — all with threshold `BLOCK_MEDIUM_AND_ABOVE`.
 3. Call `generateContent` with:
-   - `model`: `"gemini-2.5-flash-lite"`
+   - `model`: `"gemini-3.5-flash-lite"`
    - `contents`: `"Tell me a harmless one-sentence joke about programmers."`
    - `config.safetySettings`: the 4-entry array
    - `config.maxOutputTokens`: `128`

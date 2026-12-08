@@ -14,9 +14,9 @@ You can nudge this with a **description hint**: `"... if the lookup returns an e
 
 ## Docs & references
 
-1. [Function calling guide](https://ai.google.dev/gemini-api/docs/function-calling) — including error-handling conventions
-2. [`FunctionResponse` shape](https://ai.google.dev/api/caching#FunctionResponse) — `response` is a free-form object, use any shape you like
-3. [Prompting strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies) — how descriptions steer model behavior
+1. [Function calling guide](https://aistudio.google.com/docs/function-calling) — including error-handling conventions
+2. [`FunctionResponse` shape](https://aistudio.google.com/api-reference/caching#FunctionResponse) — `response` is a free-form object, use any shape you like
+3. [Prompting strategies](https://aistudio.google.com/docs/prompting-strategies) — how descriptions steer model behavior
 
 ## Your task
 

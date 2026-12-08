@@ -1,9 +1,12 @@
 // Docs:
-//   Explicit caching guide : https://ai.google.dev/gemini-api/docs/caching#explicit-caching
-//   caches.update reference: https://ai.google.dev/api/caching#method:-cachedcontents.patch
-//   CachedContent resource : https://ai.google.dev/api/caching#CachedContent
+//   Explicit caching guide : https://aistudio.google.com/docs/caching#explicit-caching
+//   caches.update reference: https://aistudio.google.com/api-reference/caching#method:-cachedcontents.patch
+//   CachedContent resource : https://aistudio.google.com/api-reference/caching#CachedContent
 
 import { GoogleGenAI } from "@google/genai";
+
+// NOTE (SDK v3): `caches` is only served on the v1beta API, so instantiate with
+//   new GoogleGenAI({ apiKey: process.env["GEMINI_API_KEY"], apiVersion: "v1beta" })
 
 export interface TtlReport {
   cacheName: string;

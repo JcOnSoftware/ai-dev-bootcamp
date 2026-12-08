@@ -25,8 +25,8 @@ Vas a verificar la intuición core de los embeddings: una oración de perros y u
 
 ## Docs & referencias
 
-1. [Guía de embeddings](https://ai.google.dev/gemini-api/docs/embeddings) — recap del ejercicio 01
-2. [Referencia de `embedContent`](https://ai.google.dev/api/embeddings) — `contents` array retorna un array ordenado de embeddings
+1. [Guía de embeddings](https://aistudio.google.com/docs/embeddings) — recap del ejercicio 01
+2. [Referencia de `embedContent`](https://aistudio.google.com/api-reference/embeddings) — `contents` array retorna un array ordenado de embeddings
 3. [Cosine similarity en Wikipedia](https://en.wikipedia.org/wiki/Cosine_similarity) — la matemática
 
 ## Tu tarea

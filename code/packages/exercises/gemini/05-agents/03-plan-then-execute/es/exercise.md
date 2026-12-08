@@ -18,9 +18,9 @@ Los system instructions persisten a través de turns, así que cada response del
 
 ## Docs & referencias
 
-1. [System instructions](https://ai.google.dev/gemini-api/docs/text-generation#system-instructions) — cuándo y cómo usarlos
-2. [Guía de function calling](https://ai.google.dev/gemini-api/docs/function-calling) — responses mixtos text + tool-call
-3. [Referencia de `Part`](https://ai.google.dev/api/caching#Part) — parts text, functionCall, functionResponse
+1. [System instructions](https://aistudio.google.com/docs/text-generation#system-instructions) — cuándo y cómo usarlos
+2. [Guía de function calling](https://aistudio.google.com/docs/function-calling) — responses mixtos text + tool-call
+3. [Referencia de `Part`](https://aistudio.google.com/api-reference/caching#Part) — parts text, functionCall, functionResponse
 
 ## Tu tarea
 

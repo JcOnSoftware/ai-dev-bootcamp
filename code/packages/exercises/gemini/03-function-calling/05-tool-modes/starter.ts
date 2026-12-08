@@ -1,7 +1,7 @@
 // Docs:
-//   Function calling modes : https://ai.google.dev/gemini-api/docs/function-calling#modes
-//   ToolConfig reference   : https://ai.google.dev/api/caching#ToolConfig
-//   FunctionCallingConfig  : https://ai.google.dev/api/caching#FunctionCallingConfig
+//   Function calling modes : https://aistudio.google.com/docs/function-calling#modes
+//   ToolConfig reference   : https://aistudio.google.com/api-reference/caching#ToolConfig
+//   FunctionCallingConfig  : https://aistudio.google.com/api-reference/caching#FunctionCallingConfig
 
 import { GoogleGenAI, Type, FunctionCallingConfigMode } from "@google/genai";
 

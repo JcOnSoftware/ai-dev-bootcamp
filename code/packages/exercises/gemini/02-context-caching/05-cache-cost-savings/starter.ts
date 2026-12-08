@@ -1,13 +1,16 @@
 // Docs:
-//   Gemini pricing           : https://ai.google.dev/pricing
-//   Explicit caching guide   : https://ai.google.dev/gemini-api/docs/caching#explicit-caching
-//   Usage metadata           : https://ai.google.dev/api/generate-content#UsageMetadata
+//   Gemini pricing           : https://aistudio.google.com/docs/pricing
+//   Explicit caching guide   : https://aistudio.google.com/docs/caching#explicit-caching
+//   Usage metadata           : https://aistudio.google.com/api-reference/generate-content#UsageMetadata
 
 import { GoogleGenAI } from "@google/genai";
 
-/** Per-1M-token rates for gemini-2.5-flash (as of 2026-04, paid tier). */
+// NOTE (SDK v3): `caches` is only served on the v1beta API, so instantiate with
+//   new GoogleGenAI({ apiKey: process.env["GEMINI_API_KEY"], apiVersion: "v1beta" })
+
+/** Per-1M-token rates for gemini-3.5-flash-lite (as of 2026-12, paid tier). */
 export const FLASH_INPUT_PRICE_PER_M = 0.30;
-export const FLASH_CACHE_READ_PRICE_PER_M = 0.075; // 25% of input
+export const FLASH_CACHE_READ_PRICE_PER_M = 0.03; // 10% of input
 export const FLASH_OUTPUT_PRICE_PER_M = 2.50;
 
 export interface CallCost {
@@ -37,7 +40,7 @@ export interface SavingsReport {
  *        freshInputTokens = promptTokenCount - cachedContentTokenCount
  *        outputTokens     = candidatesTokenCount
  *      and compute:
- *        costWithCacheUSD    = cachedTokens * 0.075/M + freshInputTokens * 0.30/M + outputTokens * 2.50/M
+ *        costWithCacheUSD    = cachedTokens * 0.03/M + freshInputTokens * 0.30/M + outputTokens * 2.50/M
  *        costWithoutCacheUSD = (cachedTokens + freshInputTokens) * 0.30/M + outputTokens * 2.50/M
  *   4. Sum totals across the 3 calls.
  *   5. Delete the cache in a finally block.

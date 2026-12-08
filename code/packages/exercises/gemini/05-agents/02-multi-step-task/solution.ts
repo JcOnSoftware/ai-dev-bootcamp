@@ -1,6 +1,6 @@
 // Docs:
-//   Function calling guide : https://ai.google.dev/gemini-api/docs/function-calling
-//   Multi-turn loop        : https://ai.google.dev/gemini-api/docs/function-calling#multi-turn
+//   Function calling guide : https://aistudio.google.com/docs/function-calling
+//   Multi-turn loop        : https://aistudio.google.com/docs/function-calling#multi-turn
 
 import { GoogleGenAI, Type } from "@google/genai";
 import type { Content } from "@google/genai";
@@ -60,7 +60,7 @@ export default async function run(): Promise<MultiStepResult> {
   while (turnCount < MAX_TURNS) {
     turnCount += 1;
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       contents,
       config: { tools, maxOutputTokens: 256 },
     });
@@ -70,10 +70,9 @@ export default async function run(): Promise<MultiStepResult> {
       return { turnCount, toolCalls, answer: response.text ?? "" };
     }
 
-    contents.push({
-      role: "model",
-      parts: fc.map((c) => ({ functionCall: { name: c.name ?? "", args: c.args ?? {} } })),
-    });
+    // Gemini 3 requires thought signatures on replayed function calls, so echo the
+    // model's own content back verbatim instead of rebuilding the functionCall parts.
+    contents.push(response.candidates![0]!.content!);
     contents.push({
       role: "user",
       parts: fc.map((c) => {

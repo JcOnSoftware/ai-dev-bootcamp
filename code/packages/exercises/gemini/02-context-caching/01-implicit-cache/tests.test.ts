@@ -27,7 +27,7 @@ describe("01-implicit-cache", () => {
     const ai = new GoogleGenAI({ apiKey: process.env["GEMINI_API_KEY"] });
     const warmup = async (tag: string) => {
       await ai.models.generateContent({
-        model: "gemini-2.5-flash",
+        model: "gemini-3.5-flash-lite",
         contents: `${longDoc}\n\nQuestion: warmup ${tag}.`,
         config: { maxOutputTokens: 16 },
       });
@@ -58,7 +58,7 @@ describe("01-implicit-cache", () => {
     // Extract the prefix before "Question:" — they must match byte-for-byte.
     const prefixes = contents.map((s) => s.split("Question:")[0]);
     expect(prefixes[0]).toBe(prefixes[1]);
-    // Ensure the prefix is large enough to be cache-eligible (~1024+ tokens).
+    // Ensure the prefix is large enough to be cache-eligible (~4096+ tokens for Gemini 3).
     expect((prefixes[0] ?? "").length).toBeGreaterThan(4000);
   });
 

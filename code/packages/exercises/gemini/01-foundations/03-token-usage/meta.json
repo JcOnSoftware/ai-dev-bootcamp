@@ -2,8 +2,8 @@
   "id": "03-token-usage",
   "track": "01-foundations",
   "title": "Reading token usage and estimating cost",
-  "version": "1.0.0",
-  "valid_until": "2026-10-17",
+  "version": "1.1.0",
+  "valid_until": "2027-06-30",
   "concepts": [
     "usage-metadata",
     "token-counting",
@@ -11,7 +11,7 @@
   ],
   "estimated_minutes": 10,
   "requires": ["01-first-generate"],
-  "model_cost_hint": "~$0.0001 per verify run (gemini-2.5-flash-lite)",
+  "model_cost_hint": "~$0.0001 per verify run (gemini-3.5-flash-lite)",
   "locales": [
     "es",
     "en"

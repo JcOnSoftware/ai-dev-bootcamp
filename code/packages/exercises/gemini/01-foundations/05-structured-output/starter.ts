@@ -1,7 +1,7 @@
 // Docs:
 //   SDK README        : https://github.com/googleapis/js-genai
-//   Structured output : https://ai.google.dev/gemini-api/docs/structured-output
-//   Schema type enum  : https://ai.google.dev/api/caching#Schema
+//   Structured output : https://aistudio.google.com/docs/structured-output
+//   Schema type enum  : https://aistudio.google.com/api-reference/caching#Schema
 
 import { GoogleGenAI, Type } from "@google/genai";
 

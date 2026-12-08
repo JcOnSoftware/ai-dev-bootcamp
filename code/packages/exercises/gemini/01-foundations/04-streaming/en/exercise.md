@@ -10,14 +10,14 @@ Iterating with `for await` gives you one `GenerateContentResponse`-shaped chunk 
 
 ## Docs & references
 
-1. [Streaming text generation](https://ai.google.dev/gemini-api/docs/text-generation#generate-a-text-stream) — how streaming works + code samples
-2. [`generateContent` API reference](https://ai.google.dev/api/generate-content) — streaming shares the same request shape
+1. [Streaming text generation](https://aistudio.google.com/docs/text-generation#generate-a-text-stream) — how streaming works + code samples
+2. [`generateContent` API reference](https://aistudio.google.com/api-reference/generate-content) — streaming shares the same request shape
 3. [`@google/genai` SDK README](https://github.com/googleapis/js-genai) — client usage
 
 ## Your task
 
 1. Call `ai.models.generateContentStream()` with:
-   - `model`: `"gemini-2.5-flash-lite"`
+   - `model`: `"gemini-3.5-flash-lite"`
    - `contents`: `"List three unusual hobbies, each on its own line."`
    - `config`: `{ maxOutputTokens: 128 }`
 2. Iterate the returned async iterable with `for await`.

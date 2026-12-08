@@ -1,6 +1,6 @@
 // Docs:
-//   Function calling guide : https://ai.google.dev/gemini-api/docs/function-calling
-//   Multi-turn loop        : https://ai.google.dev/gemini-api/docs/function-calling#multi-turn
+//   Function calling guide : https://aistudio.google.com/docs/function-calling
+//   Multi-turn loop        : https://aistudio.google.com/docs/function-calling#multi-turn
 
 import { GoogleGenAI, Type } from "@google/genai";
 import type { Content } from "@google/genai";
@@ -57,7 +57,7 @@ export const TOOL_DECLS = [
  *       add,
  *     };
  *
- *   Loop pattern identical to exercise 01 — MAX_TURNS: 6, model: "gemini-2.5-flash".
+ *   Loop pattern identical to exercise 01 — MAX_TURNS: 6, model: "gemini-3.5-flash-lite".
  *   Use config.tools: [{ functionDeclarations: TOOL_DECLS }].
  *
  *   Return { turnCount, toolCalls, answer }.

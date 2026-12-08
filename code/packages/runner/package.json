@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.40.0",
-    "@google/genai": "^1.48.0",
+    "@google/genai": "^3.8.0",
     "openai": "^7.71.0"
   }
 }

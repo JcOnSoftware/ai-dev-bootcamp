@@ -15,9 +15,9 @@ The model reasons about this sequence. Your job as the agent author is NOT to te
 
 ## Docs & references
 
-1. [Function calling guide](https://ai.google.dev/gemini-api/docs/function-calling) — multi-turn semantics
-2. [Multi-turn loop shape](https://ai.google.dev/gemini-api/docs/function-calling#multi-turn) — reminder
-3. [Prompting for chained reasoning](https://ai.google.dev/gemini-api/docs/prompting-strategies) — Google's tips
+1. [Function calling guide](https://aistudio.google.com/docs/function-calling) — multi-turn semantics
+2. [Multi-turn loop shape](https://aistudio.google.com/docs/function-calling#multi-turn) — reminder
+3. [Prompting for chained reasoning](https://aistudio.google.com/docs/prompting-strategies) — Google's tips
 
 ## Your task
 

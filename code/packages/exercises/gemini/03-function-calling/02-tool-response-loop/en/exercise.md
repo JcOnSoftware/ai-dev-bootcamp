@@ -13,18 +13,20 @@ The shape of turn 2's `contents` is important. It's a THREE-item array:
 ```ts
 [
   { role: "user",  parts: [{ text: "<original question>" }] },
-  { role: "model", parts: [{ functionCall: { name, args } }] },      // what model said on turn 1
+  turn1Response.candidates[0].content,                                // what model said on turn 1, verbatim
   { role: "user",  parts: [{ functionResponse: { name, response } }] }, // your tool's result
 ]
 ```
+
+Gemini 3 models attach a **thought signature** to function-call parts. If you rebuild the model turn by hand (`{ role: "model", parts: [{ functionCall: { name, args } }] }`) the signature is lost and the API answers `400 Function call is missing a thought_signature`. Echo `response.candidates[0].content` back unchanged instead.
 
 Note the role of the function response: `"user"`, not `"tool"` (unlike some other SDKs). Gemini treats the tool result as part of the user side of the conversation.
 
 ## Docs & references
 
-1. [Function calling guide](https://ai.google.dev/gemini-api/docs/function-calling) — complete overview including multi-turn
-2. [Multi-turn tool loop](https://ai.google.dev/gemini-api/docs/function-calling#multi-turn) — the exact contents shape you need
-3. [`Content` resource](https://ai.google.dev/api/caching#Content) — roles and parts reference
+1. [Function calling guide](https://aistudio.google.com/docs/function-calling) — complete overview including multi-turn
+2. [Multi-turn tool loop](https://aistudio.google.com/docs/function-calling#multi-turn) — the exact contents shape you need
+3. [`Content` resource](https://aistudio.google.com/api-reference/caching#Content) — roles and parts reference
 
 ## Your task
 

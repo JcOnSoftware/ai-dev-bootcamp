@@ -8,7 +8,7 @@ El mecanismo es solo un campo en `config`:
 
 ```ts
 await ai.models.generateContent({
-  model: "gemini-2.5-flash",
+  model: "gemini-3.5-flash-lite",
   contents: "tu pregunta corta",
   config: { cachedContent: cache.name },
 });
@@ -24,17 +24,19 @@ Cuando el server ve `cachedContent`, busca el contenido guardado, lo trata como 
 
 El movimiento arquitectónico que esto habilita: mantené tu knowledge base de 50k tokens detrás de un cache, referencialo por nombre, y solo pagás full rate por la pregunta corta variable en cada request. Así es como Gemini se vuelve cost-effective a escala para workloads tipo RAG.
 
+> **Nota del SDK v3:** `@google/genai` v3 usa por defecto la API estable `v1`, que no expone `caches`. Crea tu cliente con `new GoogleGenAI({ apiKey, apiVersion: "v1beta" })` (la solución lo hace así).
+
 ## Docs & referencias
 
-1. [Guía de explicit caching — usando un cache](https://ai.google.dev/gemini-api/docs/caching#generate-content) — el patrón `cachedContent`
-2. [`GenerationConfig.cachedContent`](https://ai.google.dev/api/generate-content#generationconfig) — referencia del campo
-3. [`CachedContent`](https://ai.google.dev/api/caching#CachedContent) — el recurso que pasás por nombre
+1. [Guía de explicit caching — usando un cache](https://aistudio.google.com/docs/caching#generate-content) — el patrón `cachedContent`
+2. [`GenerationConfig.cachedContent`](https://aistudio.google.com/api-reference/generate-content#generationconfig) — referencia del campo
+3. [`CachedContent`](https://aistudio.google.com/api-reference/caching#CachedContent) — el recurso que pasás por nombre
 
 ## Tu tarea
 
 1. Creá un cache para `longDoc` (mismo shape que el ejercicio 02) — usá `ttl: "120s"`.
 2. Llamá a `generateContent` con:
-   - `model: "gemini-2.5-flash"` (TIENE que matchear el modelo del cache)
+   - `model: "gemini-3.5-flash-lite"` (TIENE que matchear el modelo del cache)
    - `contents: "Write one clear sentence about the topic of the cached document."`
    - `config: { cachedContent: cache.name, maxOutputTokens: 80 }`
 3. Leé `response.text` y `response.usageMetadata`.
@@ -66,6 +68,6 @@ Los tests verifican:
 
 ## Concepto extra (opcional)
 
-El modelo en tu llamada a `generateContent` **tiene que ser el mismo modelo con el que se creó el cache**. Un cache creado para `gemini-2.5-flash` no se puede usar en `gemini-2.5-pro`. Los caches tampoco se pueden compartir entre proyectos de Google Cloud — viven con la API key que los creó.
+El modelo en tu llamada a `generateContent` **tiene que ser el mismo modelo con el que se creó el cache**. Un cache creado para `gemini-3.5-flash-lite` no se puede usar en `gemini-3.6-flash`. Los caches tampoco se pueden compartir entre proyectos de Google Cloud — viven con la API key que los creó.
 
 ¿Qué hay del `systemInstruction`? Si lo seteaste al crear el cache, **no lo setees de nuevo** en el call de generateContent — el cached está en efecto. Overridearlo es usualmente error: o te rechaza por mismatch o la nueva instruction gana y el cache se desperdicia.

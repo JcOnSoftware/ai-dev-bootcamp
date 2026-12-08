@@ -19,9 +19,9 @@ Dos consecuencias prácticas:
 
 ## Docs & referencias
 
-1. [Guía de multi-turn conversation](https://ai.google.dev/gemini-api/docs/text-generation#multi-turn-conversations) — cómo funciona el history
-2. [Function calling multi-turn](https://ai.google.dev/gemini-api/docs/function-calling#multi-turn) — recap del shape de `contents`
-3. [Referencia `Content` + `Part`](https://ai.google.dev/api/caching#Content) — roles (user / model) y tipos de part
+1. [Guía de multi-turn conversation](https://aistudio.google.com/docs/text-generation#multi-turn-conversations) — cómo funciona el history
+2. [Function calling multi-turn](https://aistudio.google.com/docs/function-calling#multi-turn) — recap del shape de `contents`
+3. [Referencia `Content` + `Part`](https://aistudio.google.com/api-reference/caching#Content) — roles (user / model) y tipos de part
 
 ## Tu tarea
 

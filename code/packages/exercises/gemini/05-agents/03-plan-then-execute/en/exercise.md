@@ -18,9 +18,9 @@ System instructions persist across turns, so every model response follows the ru
 
 ## Docs & references
 
-1. [System instructions](https://ai.google.dev/gemini-api/docs/text-generation#system-instructions) — when and how to use them
-2. [Function calling guide](https://ai.google.dev/gemini-api/docs/function-calling) — mixed text + tool-call responses
-3. [`Part` reference](https://ai.google.dev/api/caching#Part) — text, functionCall, functionResponse parts
+1. [System instructions](https://aistudio.google.com/docs/text-generation#system-instructions) — when and how to use them
+2. [Function calling guide](https://aistudio.google.com/docs/function-calling) — mixed text + tool-call responses
+3. [`Part` reference](https://aistudio.google.com/api-reference/caching#Part) — text, functionCall, functionResponse parts
 
 ## Your task
 

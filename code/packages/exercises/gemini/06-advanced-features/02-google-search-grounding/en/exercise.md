@@ -15,19 +15,19 @@ Empty config object — Google provides the tool, you just opt in. The model dec
 Three important constraints:
 
 1. **Mutually exclusive with custom tools** in the current API: you can pass `googleSearch` OR your own `functionDeclarations` on a single request, not both.
-2. **Billed separately**: grounding requests have an additional fee on top of generation (see [pricing](https://ai.google.dev/pricing)).
+2. **Billed separately**: grounding requests have an additional fee on top of generation (see [pricing](https://aistudio.google.com/docs/pricing)).
 3. **Non-deterministic sources**: the same query can return different grounding chunks across runs. Your code should not assume a fixed source set.
 
 ## Docs & references
 
-1. [Grounding with Google Search](https://ai.google.dev/gemini-api/docs/grounding) — overview + pricing notes
-2. [Built-in tools in function calling](https://ai.google.dev/gemini-api/docs/function-calling#built-in-tools) — googleSearch, codeExecution, urlContext
-3. [`GroundingMetadata`](https://ai.google.dev/api/generate-content#GroundingMetadata) — shape of `groundingChunks`
+1. [Grounding with Google Search](https://aistudio.google.com/docs/google-search) — overview + pricing notes
+2. [Built-in tools in function calling](https://aistudio.google.com/docs/function-calling#built-in-tools) — googleSearch, codeExecution, urlContext
+3. [`GroundingMetadata`](https://aistudio.google.com/api-reference/generate-content#GroundingMetadata) — shape of `groundingChunks`
 
 ## Your task
 
 1. Call `generateContent` with:
-   - `model`: `"gemini-2.5-flash"`
+   - `model`: `"gemini-3.5-flash-lite"`
    - `contents`: `"Who won the Best Picture Oscar in 2024?"`
    - `config.tools`: `[{ googleSearch: {} }]`
    - `config.maxOutputTokens`: `400`

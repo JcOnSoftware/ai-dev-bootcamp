@@ -20,9 +20,9 @@ Este ejercicio es el "hello world" — embedeás una oración e inspeccionás el
 
 ## Docs & referencias
 
-1. [Guía de embeddings](https://ai.google.dev/gemini-api/docs/embeddings) — modelos, dimensiones, opciones de taskType
-2. [Referencia de `embedContent`](https://ai.google.dev/api/embeddings) — schema de request/response
-3. [Model card de `gemini-embedding-001`](https://ai.google.dev/gemini-api/docs/models#gemini-embedding-001) — capacidades
+1. [Guía de embeddings](https://aistudio.google.com/docs/embeddings) — modelos, dimensiones, opciones de taskType
+2. [Referencia de `embedContent`](https://aistudio.google.com/api-reference/embeddings) — schema de request/response
+3. [Model card de `gemini-embedding-001`](https://aistudio.google.com/docs/models#gemini-embedding-001) — capacidades
 
 ## Tu tarea
 

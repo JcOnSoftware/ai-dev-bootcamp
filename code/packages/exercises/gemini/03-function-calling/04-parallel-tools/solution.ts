@@ -1,7 +1,7 @@
 // Docs:
-//   Function calling guide   : https://ai.google.dev/gemini-api/docs/function-calling
-//   Parallel tool calling    : https://ai.google.dev/gemini-api/docs/function-calling#parallel
-//   response.functionCalls   : https://ai.google.dev/api/generate-content#GenerateContentResponse
+//   Function calling guide   : https://aistudio.google.com/docs/function-calling
+//   Parallel tool calling    : https://aistudio.google.com/docs/function-calling#parallel
+//   response.functionCalls   : https://aistudio.google.com/api-reference/generate-content#GenerateContentResponse
 
 import { GoogleGenAI, Type } from "@google/genai";
 
@@ -26,7 +26,7 @@ export default async function run(): Promise<ParallelResult> {
   };
 
   const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash-lite",
+    model: "gemini-3.5-flash-lite",
     contents: "What's the weather in Tokyo, Buenos Aires, and Berlin?",
     config: {
       tools: [{ functionDeclarations: [weatherDecl] }],

@@ -10,14 +10,14 @@ Iterando con `for await` te da un chunk por step con forma `GenerateContentRespo
 
 ## Docs & referencias
 
-1. [Streaming de generación de texto](https://ai.google.dev/gemini-api/docs/text-generation#generate-a-text-stream) — cómo funciona + samples
-2. [Referencia de la API `generateContent`](https://ai.google.dev/api/generate-content) — streaming comparte el mismo shape de request
+1. [Streaming de generación de texto](https://aistudio.google.com/docs/text-generation#generate-a-text-stream) — cómo funciona + samples
+2. [Referencia de la API `generateContent`](https://aistudio.google.com/api-reference/generate-content) — streaming comparte el mismo shape de request
 3. [SDK `@google/genai` (README)](https://github.com/googleapis/js-genai) — uso del cliente
 
 ## Tu tarea
 
 1. Llamá a `ai.models.generateContentStream()` con:
-   - `model`: `"gemini-2.5-flash-lite"`
+   - `model`: `"gemini-3.5-flash-lite"`
    - `contents`: `"List three unusual hobbies, each on its own line."`
    - `config`: `{ maxOutputTokens: 128 }`
 2. Iterá el async iterable con `for await`.

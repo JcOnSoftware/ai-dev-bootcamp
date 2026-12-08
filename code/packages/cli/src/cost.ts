@@ -47,6 +47,9 @@ export const MODEL_PRICES: { lastUpdated: string; families: ModelFamily[] } = {
     { match: /gpt-4\.1$/i,                input: 2.00,  output: 8.00  },
     { match: /gpt-4o$/i,                  input: 2.50,  output: 10.00 },
     // Google (Gemini)
+    // Gemini 3 (standard tier). 3.6/3.8 Flash: $0.75/$3.75 until 2026-12-31, then $1.50/$7.50 — the post-promo rate is used.
+    { match: /gemini-3\.5-flash-lite/i,   input: 0.30,  output: 2.50  },
+    { match: /gemini-3\.[68]-flash$/i,    input: 1.50,  output: 7.50  },
     { match: /gemini-2\.5-flash-lite/i,   input: 0.10,  output: 0.40  },
     { match: /gemini-2\.5-flash$/i,       input: 0.30,  output: 2.50  },
     { match: /gemini-2\.5-pro/i,          input: 1.25,  output: 10.00 },

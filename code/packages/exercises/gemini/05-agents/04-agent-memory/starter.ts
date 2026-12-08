@@ -1,7 +1,7 @@
 // Docs:
-//   Multi-turn conversation : https://ai.google.dev/gemini-api/docs/text-generation#multi-turn-conversations
-//   Function calling loop   : https://ai.google.dev/gemini-api/docs/function-calling#multi-turn
-//   Content + roles         : https://ai.google.dev/api/caching#Content
+//   Multi-turn conversation : https://aistudio.google.com/docs/text-generation#multi-turn-conversations
+//   Function calling loop   : https://aistudio.google.com/docs/function-calling#multi-turn
+//   Content + roles         : https://aistudio.google.com/api-reference/caching#Content
 
 import { GoogleGenAI, Type } from "@google/genai";
 import type { Content } from "@google/genai";

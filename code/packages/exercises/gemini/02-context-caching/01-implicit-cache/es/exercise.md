@@ -8,22 +8,22 @@ El **implicit caching** de Gemini lo detecta automáticamente. Cuando dos reques
 
 Dos reglas para que funcione:
 
-1. **El prefix tiene que ser suficientemente largo** (~1024+ tokens para `gemini-2.5-flash`; las páginas de pricing tienen el mínimo por modelo).
+1. **El prefix tiene que ser suficientemente largo** (~4096+ tokens para los modelos Gemini 3; la documentación de caching lista el mínimo por modelo).
 2. **El prefix tiene que ser BYTE-IDÉNTICO** entre requests. Cambiar un carácter al inicio invalida todo el cache. Variable al final, estable al inicio.
 
 No hay API de cache, no hay cleanup, no hay costo para activarlo. Solo... estructurás los prompts bien.
 
 ## Docs & referencias
 
-1. [Overview de context caching](https://ai.google.dev/gemini-api/docs/caching) — implicit vs explicit, cuándo aplica cada uno
-2. [Notas de implicit caching](https://ai.google.dev/gemini-api/docs/caching#implicit-caching) — reglas de prefix, tamaños mínimos, tarifas de descuento
-3. [`UsageMetadata.cachedContentTokenCount`](https://ai.google.dev/api/generate-content#UsageMetadata) — dónde aparece el cache hit
+1. [Overview de context caching](https://aistudio.google.com/docs/caching) — implicit vs explicit, cuándo aplica cada uno
+2. [Notas de implicit caching](https://aistudio.google.com/docs/caching#implicit-caching) — reglas de prefix, tamaños mínimos, tarifas de descuento
+3. [`UsageMetadata.cachedContentTokenCount`](https://aistudio.google.com/api-reference/generate-content#UsageMetadata) — dónde aparece el cache hit
 
 ## Tu tarea
 
 1. La constante `longDoc` en `starter.ts` es un prefix de ~4000 caracteres (suficiente para pasar el mínimo de tokens). Reusala tal cual.
 2. Escribí un helper que haga una llamada a `generateContent` con:
-   - `model`: `"gemini-2.5-flash"`
+   - `model`: `"gemini-3.5-flash-lite"`
    - `contents`: `` `${longDoc}\n\nQuestion: ${question}` `` (prefix primero, pregunta al final)
    - `config.maxOutputTokens`: `64`
 3. Llamá al helper DOS veces con preguntas distintas — por ejemplo:

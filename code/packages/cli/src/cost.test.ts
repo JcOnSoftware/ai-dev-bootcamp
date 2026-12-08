@@ -175,3 +175,27 @@ describe("MODEL_PRICES", () => {
     expect(names.some((n) => /opus/i.test(n))).toBe(true);
   });
 });
+
+describe("estimateCost — Gemini 3", () => {
+  it("prices gemini-3.5-flash-lite at $0.30 input / $2.50 output per 1M tokens", () => {
+    expect(
+      estimateCost("gemini-3.5-flash-lite", { input_tokens: 1_000_000, output_tokens: 1_000_000 }),
+    ).toBe("~$2.8000");
+  });
+
+  it("prices gemini-3.6-flash at the post-promo $1.50 input / $7.50 output per 1M tokens", () => {
+    expect(
+      estimateCost("gemini-3.6-flash", { input_tokens: 1_000_000, output_tokens: 1_000_000 }),
+    ).toBe("~$9.0000");
+  });
+
+  it("does not match gemini-3.5-flash-lite against the plain Flash family", () => {
+    const lite = estimateCost("gemini-3.5-flash-lite", { input_tokens: 1_000_000, output_tokens: 0 });
+    expect(lite).toBe("~$0.3000");
+  });
+
+  it("still resolves the Gemini 2.5 fallbacks and embeddings", () => {
+    expect(estimateCost("gemini-2.5-flash-lite", { input_tokens: 1_000_000, output_tokens: 0 })).toBe("~$0.1000");
+    expect(estimateCost("gemini-embedding-001", { input_tokens: 1_000_000, output_tokens: 0 })).toBe("~$0.1500");
+  });
+});

@@ -1,7 +1,7 @@
 // Docs:
-//   Multi-turn conversation : https://ai.google.dev/gemini-api/docs/text-generation#multi-turn-conversations
-//   Function calling loop   : https://ai.google.dev/gemini-api/docs/function-calling#multi-turn
-//   Content + roles         : https://ai.google.dev/api/caching#Content
+//   Multi-turn conversation : https://aistudio.google.com/docs/text-generation#multi-turn-conversations
+//   Function calling loop   : https://aistudio.google.com/docs/function-calling#multi-turn
+//   Content + roles         : https://aistudio.google.com/api-reference/caching#Content
 
 import { GoogleGenAI, Type } from "@google/genai";
 import type { Content } from "@google/genai";
@@ -59,7 +59,7 @@ async function runAgent(
   while (turnsRun < MAX_TURNS_PER_QUESTION) {
     turnsRun += 1;
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       contents,
       config: { tools, maxOutputTokens: 256 },
     });
@@ -71,10 +71,9 @@ async function runAgent(
       return { answer: response.text ?? "", turnsRun };
     }
 
-    contents.push({
-      role: "model",
-      parts: fc.map((c) => ({ functionCall: { name: c.name ?? "", args: c.args ?? {} } })),
-    });
+    // Gemini 3 requires thought signatures on replayed function calls, so echo the
+    // model's own content back verbatim instead of rebuilding the functionCall parts.
+    contents.push(response.candidates![0]!.content!);
     contents.push({
       role: "user",
       parts: fc.map((c) => {

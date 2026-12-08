@@ -1,7 +1,7 @@
 // Docs:
-//   Function calling guide : https://ai.google.dev/gemini-api/docs/function-calling
-//   Multi-turn format      : https://ai.google.dev/gemini-api/docs/function-calling#multi-turn
-//   Content roles          : https://ai.google.dev/api/caching#Content
+//   Function calling guide : https://aistudio.google.com/docs/function-calling
+//   Multi-turn format      : https://aistudio.google.com/docs/function-calling#multi-turn
+//   Content roles          : https://aistudio.google.com/api-reference/caching#Content
 
 import { GoogleGenAI, Type } from "@google/genai";
 
@@ -47,7 +47,7 @@ export default async function run(): Promise<LoopResult> {
   // --- Turn 1: user question ------------------------------------------------
   const userPrompt = "What's the weather in Tokyo?";
   const first = await ai.models.generateContent({
-    model: "gemini-2.5-flash-lite",
+    model: "gemini-3.5-flash-lite",
     contents: userPrompt,
     config: { tools, maxOutputTokens: 256 },
   });
@@ -63,10 +63,12 @@ export default async function run(): Promise<LoopResult> {
 
   // --- Turn 2: feed the tool result back -----------------------------------
   const second = await ai.models.generateContent({
-    model: "gemini-2.5-flash-lite",
+    model: "gemini-3.5-flash-lite",
     contents: [
       { role: "user", parts: [{ text: userPrompt }] },
-      { role: "model", parts: [{ functionCall: { name: call.name, args: call.args } }] },
+      // Gemini 3 requires thought signatures on replayed function calls: echo the
+      // model's own content back verbatim.
+      first.candidates![0]!.content!,
       {
         role: "user",
         parts: [{ functionResponse: { name: call.name, response: toolResult } }],

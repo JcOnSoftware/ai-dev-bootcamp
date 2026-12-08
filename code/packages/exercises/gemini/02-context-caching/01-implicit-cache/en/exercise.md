@@ -8,22 +8,22 @@ Gemini's **implicit caching** detects this automatically. When two requests shar
 
 Two rules for implicit caching to work:
 
-1. **The prefix must be large enough** (~1024+ tokens for `gemini-2.5-flash`; pricing pages have the minimum for each model).
+1. **The prefix must be large enough** (~4096+ tokens for Gemini 3 models; the caching docs list the minimum for each model).
 2. **The prefix must be BYTE-IDENTICAL** across requests. Changing one character at the start invalidates the whole cache. Put variable content at the END, stable content at the START.
 
 No cache API, no cleanup, no cost to enable. You just... structure your prompts well.
 
 ## Docs & references
 
-1. [Context caching overview](https://ai.google.dev/gemini-api/docs/caching) — implicit vs explicit, when each applies
-2. [Implicit caching notes](https://ai.google.dev/gemini-api/docs/caching#implicit-caching) — prefix rules, minimum sizes, discount rates
-3. [`UsageMetadata.cachedContentTokenCount`](https://ai.google.dev/api/generate-content#UsageMetadata) — where the cache hit shows up
+1. [Context caching overview](https://aistudio.google.com/docs/caching) — implicit vs explicit, when each applies
+2. [Implicit caching notes](https://aistudio.google.com/docs/caching#implicit-caching) — prefix rules, minimum sizes, discount rates
+3. [`UsageMetadata.cachedContentTokenCount`](https://aistudio.google.com/api-reference/generate-content#UsageMetadata) — where the cache hit shows up
 
 ## Your task
 
 1. The `longDoc` constant in `starter.ts` is a ~4000-character prefix (enough to clear the minimum token threshold). You can reuse it as-is.
 2. Write a helper that makes a `generateContent` call where:
-   - `model`: `"gemini-2.5-flash"`
+   - `model`: `"gemini-3.5-flash-lite"`
    - `contents`: `` `${longDoc}\n\nQuestion: ${question}` `` (prefix first, question last)
    - `config.maxOutputTokens`: `64`
 3. Call the helper TWICE with different questions — for example:

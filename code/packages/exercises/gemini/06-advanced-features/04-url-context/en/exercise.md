@@ -20,15 +20,15 @@ Unlike `googleSearch`, `urlContext` answers stay focused on the URL you name. It
 
 ## Docs & references
 
-1. [URL context guide](https://ai.google.dev/gemini-api/docs/url-context) — supported URL schemes, size limits
-2. [Built-in tools](https://ai.google.dev/gemini-api/docs/function-calling#built-in-tools) — googleSearch / codeExecution / urlContext
-3. [Grounding metadata](https://ai.google.dev/api/generate-content#GroundingMetadata) — same metadata shape as googleSearch when urlContext hits
+1. [URL context guide](https://aistudio.google.com/docs/url-context) — supported URL schemes, size limits
+2. [Built-in tools](https://aistudio.google.com/docs/function-calling#built-in-tools) — googleSearch / codeExecution / urlContext
+3. [Grounding metadata](https://aistudio.google.com/api-reference/generate-content#GroundingMetadata) — same metadata shape as googleSearch when urlContext hits
 
 ## Your task
 
 1. Call `generateContent` with:
-   - `model`: `"gemini-2.5-flash"`
-   - `contents`: `"Using https://ai.google.dev/ as a reference, what does Google describe as Gemini's focus? Quote one short phrase."`
+   - `model`: `"gemini-3.5-flash-lite"`
+   - `contents`: `"Using https://github.com/googleapis/js-genai as a reference, which Google AI models and APIs does this SDK let you call? Quote one short phrase."`
    - `config.tools`: `[{ urlContext: {} }]`
    - `config.maxOutputTokens`: `400`
 2. Read `response.text`.

@@ -1,6 +1,6 @@
 // Docs:
-//   Function calling guide : https://ai.google.dev/gemini-api/docs/function-calling
-//   Multi-turn loop        : https://ai.google.dev/gemini-api/docs/function-calling#multi-turn
+//   Function calling guide : https://aistudio.google.com/docs/function-calling
+//   Multi-turn loop        : https://aistudio.google.com/docs/function-calling#multi-turn
 
 import { GoogleGenAI, Type } from "@google/genai";
 import type { Content } from "@google/genai";
@@ -42,7 +42,7 @@ const MULTIPLY_DECL = {
  *     while (turnCount < MAX_TURNS) {
  *       turnCount += 1;
  *       const response = await ai.models.generateContent({
- *         model: "gemini-2.5-flash",
+ *         model: "gemini-3.5-flash-lite",
  *         contents,
  *         config: { tools: [{ functionDeclarations: [MULTIPLY_DECL] }], maxOutputTokens: 256 },
  *       });
@@ -51,8 +51,9 @@ const MULTIPLY_DECL = {
  *         return { turnCount, toolCalls, answer: response.text ?? "" };
  *       }
  *       // Model wants tools. Execute each, append call + result to contents.
- *       const modelParts = fc.map((c) => ({ functionCall: { name: c.name, args: c.args } }));
- *       contents.push({ role: "model", parts: modelParts });
+ *       // Gemini 3: push the model's own content back verbatim (it carries the
+ *       // thought signatures the next turn requires) — don't rebuild the parts.
+ *       contents.push(response.candidates![0]!.content!);
  *       const userParts = fc.map((c) => ({
  *         functionResponse: { name: c.name, response: multiply(c.args as { a: number; b: number }) },
  *       }));

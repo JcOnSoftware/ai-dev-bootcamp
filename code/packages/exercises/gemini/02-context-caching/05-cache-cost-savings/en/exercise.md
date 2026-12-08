@@ -4,26 +4,28 @@
 
 You've built up to this: the whole point of explicit caching is **cost at scale**. You've seen how to create a cache (02), use it (03), and keep it alive (04). Now you quantify what it's actually saving.
 
-For `gemini-2.5-flash` (paid tier, 2026-04):
+For `gemini-3.5-flash-lite` (paid tier, 2026-12):
 
 | Token type | Rate (per 1M tokens) |
 |---|---|
 | Standard input | **$0.30** |
-| Cache read | **$0.075** (25% of input — so 75% discount) |
+| Cache read | **$0.03** (10% of input — so 90% discount) |
 | Output | $2.50 |
 
 For a single call the formula is:
 
 - **Without cache**: `(cachedTokens + freshInputTokens) × $0.30/M + outputTokens × $2.50/M`
-- **With cache**: `cachedTokens × $0.075/M + freshInputTokens × $0.30/M + outputTokens × $2.50/M`
+- **With cache**: `cachedTokens × $0.03/M + freshInputTokens × $0.30/M + outputTokens × $2.50/M`
 
 Per-call savings are small — usually fractions of a cent — because a bootcamp-sized cache is only ~5k tokens. But if you multiply by 100k calls a day (a busy support chatbot, an indexing pipeline, an analytics agent), the savings become real money. That's what you're going to measure here.
 
+> **SDK v3 note:** `@google/genai` v3 defaults to the stable `v1` API, which does not serve `caches`. Create your client with `new GoogleGenAI({ apiKey, apiVersion: "v1beta" })` (the solution does this).
+
 ## Docs & references
 
-1. [Gemini pricing page](https://ai.google.dev/pricing) — up-to-date input / cache-read / output rates per model
-2. [Explicit caching guide](https://ai.google.dev/gemini-api/docs/caching#explicit-caching) — when caching is worth the storage cost
-3. [`UsageMetadata`](https://ai.google.dev/api/generate-content#UsageMetadata) — `cachedContentTokenCount`, `promptTokenCount`, `candidatesTokenCount`
+1. [Gemini pricing page](https://aistudio.google.com/docs/pricing) — up-to-date input / cache-read / output rates per model
+2. [Explicit caching guide](https://aistudio.google.com/docs/caching#explicit-caching) — when caching is worth the storage cost
+3. [`UsageMetadata`](https://aistudio.google.com/api-reference/generate-content#UsageMetadata) — `cachedContentTokenCount`, `promptTokenCount`, `candidatesTokenCount`
 
 ## Your task
 

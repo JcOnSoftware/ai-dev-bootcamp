@@ -10,15 +10,15 @@ Para este ejercicio, solo probás que las calls paralelas pasan. El "execute + f
 
 ## Docs & referencias
 
-1. [Parallel function calling](https://ai.google.dev/gemini-api/docs/function-calling#parallel) — cómo Gemini decide emitir varias calls
-2. [`GenerateContentResponse.functionCalls`](https://ai.google.dev/api/generate-content#GenerateContentResponse) — el array de conveniencia del SDK
-3. [Guía de function calling](https://ai.google.dev/gemini-api/docs/function-calling) — el workflow completo
+1. [Parallel function calling](https://aistudio.google.com/docs/function-calling#parallel) — cómo Gemini decide emitir varias calls
+2. [`GenerateContentResponse.functionCalls`](https://aistudio.google.com/api-reference/generate-content#GenerateContentResponse) — el array de conveniencia del SDK
+3. [Guía de function calling](https://aistudio.google.com/docs/function-calling) — el workflow completo
 
 ## Tu tarea
 
 1. Declará `get_weather(location)` igual al ejercicio 01.
 2. Llamá `generateContent`:
-   - `model`: `"gemini-2.5-flash-lite"`
+   - `model`: `"gemini-3.5-flash-lite"`
    - `contents`: `"What's the weather in Tokyo, Buenos Aires, and Berlin?"`
    - `config.tools`: `[{ functionDeclarations: [weatherDecl] }]`
    - `config.maxOutputTokens`: `256`

@@ -104,7 +104,7 @@ Every exercise has these files at its root plus one `exercise.md` per declared l
 - Harness dispatcher (`harness.ts`) reads `AIDEV_PROVIDER` env and routes to the correct sub-harness:
   - **Anthropic**: `harness-anthropic.ts` patches `Messages.prototype.create/stream` → captures `CapturedCallAnthropic`
   - **OpenAI**: `harness-openai.ts` patches `Completions.prototype.create` + streaming proxy → captures `CapturedCallOpenAI`
-  - **Gemini**: `harness-gemini.ts` patches `Models.prototype.*Internal` (`generateContentInternal`, `generateContentStreamInternal`, `embedContentInternal`) → captures `CapturedCallGemini`. **Gotcha**: Gemini public methods (`generateContent`, etc.) are instance-level bindings — patching the prototype for those names has no effect. Patch the `*Internal` variants that the public wrappers delegate to.
+  - **Gemini**: `harness-gemini.ts` patches `Models.prototype.*Internal` (`generateContentInternal`, `generateContentStreamInternal`, `embedContentInternal`) → captures `CapturedCallGemini`. **Gotcha**: Gemini public methods (`generateContent`, etc.) are instance-level bindings — patching the prototype for those names has no effect. Patch the `*Internal` variants that the public wrappers delegate to. Verified still valid on `@google/genai` 3.8.0 (2026-12). **SDK v3 gotcha**: it defaults to the stable `v1` API, which does not serve `caches` (404) — explicit-cache exercises instantiate `new GoogleGenAI({ apiKey, apiVersion: "v1beta" })`.
 - Tests assert on **structure** (model used, tools, params, shape) — NOT on literal LLM text (non-deterministic).
 - `resolveExerciseFile(import.meta.url)` + `AIDEV_TARGET=starter|solution` switches target without file swaps.
 
@@ -160,6 +160,7 @@ Tests and exercise code read `process.env.*` directly. They don't care which of 
 - **CLI**: full command set — init (provider/key/locale/editor + reset/update), list, open (--solution, --editor), next (--editor), verify, progress, run (--stream-live).
 - **Multi-editor**: `--editor` flag, `AIDEV_EDITOR` env, editor selection in `aidev init`. 7 curated editors + custom fallback. Resolution order: `--editor` → `AIDEV_EDITOR` → `$VISUAL` → `$EDITOR` → `config.editor` → `"code"`.
 - **Repo**: PUBLIC. Branch protection active (PR + CI required, 0 approvals for solo dev).
+- **Gemini models (2026-12)**: default `gemini-3.5-flash-lite` ($0.30/$2.50 per 1M; thinks at `minimal` by default); `gemini-3.6-flash` only in 02-model-selection. `gemini-2.5-*` is retired/deprecated. Embeddings stay on `gemini-embedding-001` — `gemini-embedding-2` collapses an array of `contents` into ONE embedding (not a drop-in for batching). Gemini 3 thinking is controlled with `thinkingLevel` (`thinkingBudget: 0` is rejected by 3.5-flash-lite).
 - **Gemini paid-tier reminder**: track 02 explicit-cache exercises + track 06 grounding / code-execution / url-context require a billing-enabled Gemini key. Track 01 and most of the others run on free tier.
 - **Next**:
   - Gemini Live API — optional future track (audio-to-audio over WebSocket; needs harness extension to capture Session-level calls)

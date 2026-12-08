@@ -36,9 +36,9 @@ Question: <query del user>
 
 ## Docs & referencias
 
-1. [Overview del patrón RAG](https://ai.google.dev/gemini-api/docs/embeddings#retrieval-augmented-generation) — la secuencia canónica embed+retrieve+generate
-2. [Prompting strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies) — cómo estructurar prompts grounded
-3. [Guía de embeddings](https://ai.google.dev/gemini-api/docs/embeddings) — recap de los ejercicios 01-04
+1. [Overview del patrón RAG](https://aistudio.google.com/docs/embeddings#retrieval-augmented-generation) — la secuencia canónica embed+retrieve+generate
+2. [Prompting strategies](https://aistudio.google.com/docs/prompting-strategies) — cómo estructurar prompts grounded
+3. [Guía de embeddings](https://aistudio.google.com/docs/embeddings) — recap de los ejercicios 01-04
 
 ## Tu tarea
 
@@ -46,7 +46,7 @@ Question: <query del user>
 2. Embedeá el query `"What disease is linked to broken mitochondria?"` con `RETRIEVAL_QUERY`.
 3. Scoreá cada chunk contra el query, agarrá **top 2**.
 4. Construí el prompt stuffeado descrito arriba.
-5. Llamá `ai.models.generateContent({ model: "gemini-2.5-flash-lite", contents: prompt, config: { maxOutputTokens: 200 } })`.
+5. Llamá `ai.models.generateContent({ model: "gemini-3.5-flash-lite", contents: prompt, config: { maxOutputTokens: 200 } })`.
 6. Retorná:
    ```ts
    {
