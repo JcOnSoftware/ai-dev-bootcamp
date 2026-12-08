@@ -16,7 +16,7 @@ El loop es idéntico. Solo cambia de dónde viene la ejecución de la tool.
 ## Docs y referencias
 
 - MCP quickstart (cliente): https://modelcontextprotocol.io/quickstart/client
-- Claude Messages API: https://docs.claude.com/en/api/messages
+- Claude Messages API: https://platform.claude.com/docs/en/api/messages
 - Arquitectura MCP: https://modelcontextprotocol.io/docs/concepts/architecture
 
 ## Tu tarea

@@ -1,7 +1,7 @@
 // Docs:
-//   Prompt caching guide: https://docs.claude.com/en/docs/build-with-claude/prompt-caching
-//   Cache pricing details: https://docs.claude.com/en/docs/build-with-claude/prompt-caching#pricing
-//   Messages API reference: https://docs.claude.com/en/api/messages
+//   Prompt caching guide: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+//   Cache pricing details: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing
+//   Messages API reference: https://platform.claude.com/docs/en/api/messages
 
 import Anthropic from "@anthropic-ai/sdk";
 import { estimateCost, type Usage } from "../../../../cli/src/cost.ts";
@@ -29,7 +29,7 @@ export interface CacheStats {
   effective_cost_usd: number;
 }
 
-const DEFAULT_MODEL = "claude-haiku-4-5-20251001";
+const DEFAULT_MODEL = "claude-haiku-5-5";
 
 /**
  * Compute cache statistics and effective cost for a single API usage object.
@@ -89,6 +89,8 @@ export default async function run(): Promise<CacheStats> {
   await client.messages.create({
     model: DEFAULT_MODEL,
     max_tokens: 256,
+    output_config: { effort: "low" },
+    thinking: { type: "disabled" },
     system: [systemBlock],
     messages: [{ role: "user", content: userMessage }],
   });
@@ -97,6 +99,8 @@ export default async function run(): Promise<CacheStats> {
   const response2 = await client.messages.create({
     model: DEFAULT_MODEL,
     max_tokens: 256,
+    output_config: { effort: "low" },
+    thinking: { type: "disabled" },
     system: [systemBlock],
     messages: [{ role: "user", content: userMessage }],
   });

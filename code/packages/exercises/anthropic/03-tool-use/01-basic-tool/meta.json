@@ -2,8 +2,8 @@
   "id": "01-basic-tool",
   "track": "03-tool-use",
   "title": "Basic Tool Use",
-  "version": "1.0.0",
-  "valid_until": "2026-10-15",
+  "version": "1.1.0",
+  "valid_until": "2027-06-30",
   "concepts": [
     "tool-definition",
     "tool_use-stop-reason",

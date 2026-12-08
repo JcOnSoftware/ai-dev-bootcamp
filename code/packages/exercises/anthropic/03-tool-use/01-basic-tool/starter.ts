@@ -1,6 +1,6 @@
 // Docs:
-//   Tool use overview:     https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview
-//   Implement tool use:    https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use
+//   Tool use overview:     https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+//   Implement tool use:    https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
 
 import Anthropic from "@anthropic-ai/sdk";
 
@@ -43,7 +43,7 @@ export function executeGetWeather(_input: {
  *
  * Steps:
  * 1. Create an Anthropic client.
- * 2. Call messages.create with model "claude-haiku-4-5-20251001",
+ * 2. Call messages.create with model "claude-haiku-5-5",
  *    tools: [GET_WEATHER_TOOL], and a user message asking about the weather.
  * 3. Return the response.
  *

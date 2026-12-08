@@ -23,7 +23,7 @@ describe("01-agent-loop", () => {
   });
 
   test("first call includes search_docs and read_chunk tools", () => {
-    const toolNames = result.calls[0]!.request.tools?.map((t) => t.name) ?? [];
+    const toolNames = result.calls[0]!.request.tools?.map((t) => ("name" in t ? t.name : t.type)) ?? [];
     expect(toolNames).toContain("search_docs");
     expect(toolNames).toContain("read_chunk");
   });

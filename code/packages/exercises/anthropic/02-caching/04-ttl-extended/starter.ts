@@ -1,7 +1,7 @@
 // Docs:
-//   Prompt caching guide: https://docs.claude.com/en/docs/build-with-claude/prompt-caching
-//   Extended TTL (1h): https://docs.claude.com/en/docs/build-with-claude/prompt-caching#extended-cache-ttl
-//   Cache pricing: https://docs.claude.com/en/docs/build-with-claude/prompt-caching#pricing
+//   Prompt caching guide: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+//   Extended TTL (1h): https://platform.claude.com/docs/en/build-with-claude/prompt-caching#1-hour-cache-duration
+//   Cache pricing: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing
 
 import Anthropic from "@anthropic-ai/sdk";
 import { LONG_SYSTEM_PROMPT } from "../fixtures/long-system-prompt.ts";

@@ -18,14 +18,14 @@ This renaming is the "seam" between the two protocols. In this exercise you impl
 ## Docs and references
 
 - MCP quickstart (client): https://modelcontextprotocol.io/quickstart/client
-- Claude Messages API: https://docs.claude.com/en/api/messages
+- Claude Messages API: https://platform.claude.com/docs/en/api/messages
 - MCP architecture: https://modelcontextprotocol.io/docs/concepts/architecture
 
 ## Your task
 
 1. Implement `mcpToolsToAnthropicFormat(mcpTools)` — pure function, no side effects.
 2. Implement `askClaudeWithMcpTools(question)` — setup MCP client, convert tools, bridge loop, cleanup.
-3. Use model `claude-haiku-4-5-20251001` (exact — tests verify this).
+3. Use model `claude-haiku-5-5` (exact — tests verify this).
 
 ## How to verify
 
@@ -51,7 +51,7 @@ In production you can use the Anthropic SDK's high-level helper:
 
 ```typescript
 const result = await client.beta.messages.toolRunner({
-  model: "claude-haiku-4-5-20251001",
+  model: "claude-haiku-5-5",
   max_tokens: 1024,
   tools: anthropicTools,
   messages: [{ role: "user", content: question }],

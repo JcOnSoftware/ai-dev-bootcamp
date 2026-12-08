@@ -14,10 +14,12 @@ The technique: ask the LLM to respond in structured JSON with `answer` and `cita
 
 ## Docs & references
 
-- XML tags in prompts: <https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags>
+- XML tags in prompts: <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#structure-prompts-with-xml-tags>
 - Voyage AI Embeddings API: <https://docs.voyageai.com/reference/embeddings>
-- Anthropic Messages API: <https://docs.claude.com/en/api/messages>
+- Anthropic Messages API: <https://platform.claude.com/docs/en/api/messages>
 - Estimated cost: ~$0.001 per run (Haiku + Voyage free tier)
+
+> **Note on thinking and effort.** Claude Haiku 5.5 uses adaptive thinking by default, and thinking tokens count against `max_tokens`. With a small `max_tokens` the model can spend the whole budget thinking and return no `text` block at all. Reasoning is not the point of this exercise, so pass `output_config: { effort: "low" }` on every call (and keep reading text by `.type`, not `content[0]`).
 
 ## Your task
 
@@ -32,7 +34,7 @@ Implement three things in `starter.ts`:
    - Build the index from `DOCS_CHUNKS`
    - Retrieve the top-3 chunks
    - Build a system prompt that instructs Claude to respond in JSON: `{"answer":"...","citations":["chunk-id"]}`
-   - Call `claude-haiku-4-5-20251001`
+   - Call `claude-haiku-5-5`
    - Parse the response with `parseJsonResponse`
    - Validate that cited IDs exist in the retrieved chunks
    - Return `{ answer, citations, retrieved }`

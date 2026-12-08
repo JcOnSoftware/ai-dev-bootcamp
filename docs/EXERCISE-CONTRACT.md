@@ -38,7 +38,7 @@ Each `<locale>/exercise.md` MUST contain all 6 sections in this exact order. Mis
 
 1. **`# Exercise <NN> — <title>`** — H1 title matching `meta.json` `title`.
 2. **`## Concept`** (es: `## Concepto`) — What the learner needs to understand BEFORE touching code. 2-4 short paragraphs. No code required here.
-3. **`## Docs & references`** (es: `## Docs & referencias`) — Official links only, numbered, with a one-line summary of what each link answers. URLs must resolve (canonical, not redirects). No third-party blog posts or YouTube videos in v1.
+3. **`## Docs & references`** (es: `## Docs & referencias`) — Official links only, numbered, with a one-line summary of what each link answers. URLs must resolve (canonical, not redirects). Anthropic docs live at `platform.claude.com/docs/...`; the old `docs.claude.com` and `docs.anthropic.com` hosts redirect. No third-party blog posts or YouTube videos in v1.
 4. **`## Tu tarea`** (en: `## Your task`) — Step-by-step of what the learner must implement in `starter.ts`.
 5. **`## Cómo verificar`** (en: `## How to verify`) — The `aidev verify <id>` command + a bullet list of what the tests check.
 6. **`## Concepto extra (opcional)`** (en: `## Extra concept (optional)`) — Optional deepening. Nothing the tests rely on.

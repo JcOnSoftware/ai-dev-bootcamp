@@ -29,7 +29,7 @@ Processing the tool result (the "loop") comes in the next exercise.
 
 1. Define the `get_weather` tool using the JSON schema already in `starter.ts`.
 2. Create an Anthropic client and call `messages.create` with:
-   - model: `claude-haiku-4-5-20251001`
+   - model: `claude-haiku-5-5`
    - tools: `[GET_WEATHER_TOOL]`
    - a user message asking about the weather in some city
 3. Return the response directly (no tool result processing yet).
@@ -62,5 +62,5 @@ The tests verify:
 
 ## Resources
 
-- [Tool use — Overview](https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview)
-- [Tool use — Implementation](https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use)
+- [Tool use — Overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [Tool use — Implementation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)

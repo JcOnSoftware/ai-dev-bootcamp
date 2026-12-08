@@ -2,8 +2,8 @@
   "id": "01-embeddings-basics",
   "track": "04-rag",
   "title": "Embeddings Basics",
-  "version": "1.0.0",
-  "valid_until": "2026-10-15",
+  "version": "1.1.0",
+  "valid_until": "2027-06-30",
   "concepts": [
     "embeddings",
     "cosine-similarity",

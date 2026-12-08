@@ -14,9 +14,11 @@ Using all three simultaneously maximizes savings in multi-turn conversations whe
 
 ## Docs & references
 
-- Prompt caching guide: https://docs.claude.com/en/docs/build-with-claude/prompt-caching
-- Cache breakpoints and limits: https://docs.claude.com/en/docs/build-with-claude/prompt-caching#cache-limitations-and-considerations
-- Tool use guide: https://docs.claude.com/en/docs/build-with-claude/tool-use
+- Prompt caching guide: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+- Cache breakpoints and limits: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#cache-limitations
+- Tool use guide: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+
+> **Note on thinking and effort.** Claude Haiku 5.5 uses adaptive thinking by default, and thinking tokens count against `max_tokens`. With a small `max_tokens` the model can spend the whole budget thinking and return no `text` block at all. Reasoning is not the point of this exercise, so pass `output_config: { effort: "low" }` on every call (and keep reading text by `.type`, not `content[0]`).
 
 ## Your task
 

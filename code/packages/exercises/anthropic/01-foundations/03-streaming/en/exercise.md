@@ -36,13 +36,15 @@ Both return an iterable with `.finalMessage()` — the method that gives you the
 ## Docs & references
 
 1. **Streaming messages** — official guide with events, examples, patterns:
-   → https://docs.claude.com/en/docs/build-with-claude/streaming
+   → https://platform.claude.com/docs/en/build-with-claude/streaming
 2. **SDK README (TypeScript)** — "Streaming responses" section:
    → https://github.com/anthropics/anthropic-sdk-typescript
 3. **Messages API reference** — `stream: true` parameter:
-   → https://docs.claude.com/en/api/messages
+   → https://platform.claude.com/docs/en/api/messages
 
 > Tip: the stream's iterable implements `AsyncIterable<MessageStreamEvent>`. You can use `for await (const event of stream)` directly.
+
+> **Note on thinking and effort.** Claude Haiku 5.5 uses adaptive thinking by default, and thinking tokens count against `max_tokens`. With a small `max_tokens` the model can spend the whole budget thinking and return no `text` block at all. Reasoning is not the point of this exercise, so pass `output_config: { effort: "low" }` on every call (and keep reading text by `.type`, not `content[0]`).
 
 ## Your task
 

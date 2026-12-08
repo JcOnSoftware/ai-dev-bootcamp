@@ -1,7 +1,7 @@
 // Docs:
 //   Voyage AI embeddings:  https://docs.voyageai.com/reference/embeddings
-//   Anthropic Messages:    https://docs.claude.com/en/api/messages
-//   Model IDs:             https://docs.claude.com/en/docs/about-claude/models/overview
+//   Anthropic Messages:    https://platform.claude.com/docs/en/api/messages
+//   Model IDs:             https://platform.claude.com/docs/en/models/overview
 
 import Anthropic from "@anthropic-ai/sdk";
 import { DOCS_CHUNKS } from "../fixtures/docs-chunks.ts";
@@ -18,7 +18,7 @@ export interface IndexedChunk extends Chunk {
  * 1. Embed the query with Voyage AI (input_type: "query")
  * 2. Search the index for the topK most similar chunks
  * 3. Build a system prompt containing the retrieved chunk texts
- * 4. Call Claude Haiku (claude-haiku-4-5-20251001) with the constructed prompt
+ * 4. Call Claude Haiku (claude-haiku-5-5) with the constructed prompt
  * 5. Return the answer, retrieved chunks, and embedding token count
  *
  * @param query  The user question to answer

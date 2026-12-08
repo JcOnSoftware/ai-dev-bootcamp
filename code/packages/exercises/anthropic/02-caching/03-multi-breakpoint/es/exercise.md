@@ -14,9 +14,11 @@ Usar los tres en paralelo maximiza el ahorro en conversaciones multi-turn donde 
 
 ## Docs y referencias
 
-- Prompt caching guide: https://docs.claude.com/en/docs/build-with-claude/prompt-caching
-- Cache breakpoints y límites: https://docs.claude.com/en/docs/build-with-claude/prompt-caching#cache-limitations-and-considerations
-- Tool use guide: https://docs.claude.com/en/docs/build-with-claude/tool-use
+- Prompt caching guide: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+- Cache breakpoints y límites: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#cache-limitations
+- Tool use guide: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+
+> **Nota sobre thinking y effort.** Claude Haiku 5.5 usa adaptive thinking por defecto, y los tokens de razonamiento cuentan contra `max_tokens`. Con un `max_tokens` pequeño el modelo puede gastar todo el presupuesto razonando y no devolver ningún bloque `text`. Razonar no es el objetivo de este ejercicio, así que pasa `output_config: { effort: "low" }` en cada llamada (y lee el texto por `.type`, no con `content[0]`).
 
 ## Tu tarea
 

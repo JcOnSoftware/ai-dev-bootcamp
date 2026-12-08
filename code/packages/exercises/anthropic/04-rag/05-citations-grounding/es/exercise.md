@@ -14,10 +14,12 @@ La técnica: pedile al LLM que responda en JSON estructurado con `answer` y `cit
 
 ## Docs y referencias
 
-- XML tags en prompts: <https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags>
+- XML tags en prompts: <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#structure-prompts-with-xml-tags>
 - Voyage AI Embeddings API: <https://docs.voyageai.com/reference/embeddings>
-- Anthropic Messages API: <https://docs.claude.com/en/api/messages>
+- Anthropic Messages API: <https://platform.claude.com/docs/en/api/messages>
 - Costo estimado: ~$0.001 por run (Haiku + Voyage free tier)
+
+> **Nota sobre thinking y effort.** Claude Haiku 5.5 usa adaptive thinking por defecto, y los tokens de razonamiento cuentan contra `max_tokens`. Con un `max_tokens` pequeño el modelo puede gastar todo el presupuesto razonando y no devolver ningún bloque `text`. Razonar no es el objetivo de este ejercicio, así que pasa `output_config: { effort: "low" }` en cada llamada (y lee el texto por `.type`, no con `content[0]`).
 
 ## Tu tarea
 
@@ -32,7 +34,7 @@ Implementá tres cosas en `starter.ts`:
    - Construí el índice desde `DOCS_CHUNKS`
    - Buscá los top-3 chunks
    - Construí un system prompt que instruya a Claude a responder en JSON: `{"answer":"...","citations":["chunk-id"]}`
-   - Llamá a `claude-haiku-4-5-20251001`
+   - Llamá a `claude-haiku-5-5`
    - Parseá la respuesta con `parseJsonResponse`
    - Validá que los IDs citados existan en los chunks recuperados
    - Retorná `{ answer, citations, retrieved }`

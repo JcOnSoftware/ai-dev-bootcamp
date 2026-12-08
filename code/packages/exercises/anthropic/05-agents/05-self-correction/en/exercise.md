@@ -43,6 +43,6 @@ AIDEV_TARGET=solution bun test packages/exercises/05-agents/05-self-correction
 
 ## Resources
 
-- [Agents overview](https://docs.claude.com/en/docs/agents-and-tools/overview)
-- [Tool results and errors](https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use)
-- [Tool use overview](https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview)
+- [Agents overview](https://platform.claude.com/docs/en/agents-and-tools/overview)
+- [Tool results and errors](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)
+- [Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)

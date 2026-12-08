@@ -48,6 +48,6 @@ AIDEV_TARGET=solution bun test packages/exercises/05-agents/03-state-management
 
 ## Resources
 
-- [Agents overview](https://docs.claude.com/en/docs/agents-and-tools/overview)
-- [Implement tool use](https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use)
-- [Messages API reference](https://docs.claude.com/en/api/messages)
+- [Agents overview](https://platform.claude.com/docs/en/agents-and-tools/overview)
+- [Implement tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)
+- [Messages API reference](https://platform.claude.com/docs/en/api/messages)
