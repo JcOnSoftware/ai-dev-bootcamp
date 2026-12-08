@@ -24,9 +24,11 @@ Result: with just **2 reads** within the hour, the extended TTL is already cheap
 
 ## Docs & references
 
-- Prompt caching guide: https://docs.claude.com/en/docs/build-with-claude/prompt-caching
-- Extended TTL: https://docs.claude.com/en/docs/build-with-claude/prompt-caching#extended-cache-ttl
-- Cache pricing: https://docs.claude.com/en/docs/build-with-claude/prompt-caching#pricing
+- Prompt caching guide: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+- Extended TTL: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#1-hour-cache-duration
+- Cache pricing: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing
+
+> **Note on thinking and effort.** Claude Haiku 5.5 uses adaptive thinking by default, and thinking tokens count against `max_tokens`. With a small `max_tokens` the model can spend the whole budget thinking and return no `text` block at all. Reasoning is not the point of this exercise, so pass `output_config: { effort: "low" }` and `thinking: { type: "disabled" }` on every call (effort `low` alone is not enough here: with a long system prompt the model still chose to think and used the entire budget; `disabled` is accepted on Haiku 5.5 at effort `high` or below) (and keep reading text by `.type`, not `content[0]`).
 
 ## Your task
 

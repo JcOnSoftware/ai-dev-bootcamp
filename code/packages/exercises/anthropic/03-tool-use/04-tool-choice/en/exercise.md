@@ -24,6 +24,8 @@ so you can see each mode's behavior side by side.
 
 ---
 
+> **Heads-up: forced tool choice is model-dependent.** `tool_choice: { type: "any" }` and `{ type: "tool", name }` work on Claude Haiku 5.5, which this exercise uses. Newer large models (for example Claude Sonnet 5.5 and Claude Opus 5.5) reject them with a 400. If you port this code to one of those models, use `tool_choice: { type: "auto" }` and make the tool call reliable another way: a clear `system` prompt, `strict: true` on the tool definition so inputs always match the schema, or structured outputs (`output_config: { format: ... }`) when all you need is JSON.
+
 ## Your task
 
 Implement `run()` that makes 4 **sequential** (not parallel) calls with the same prompt
@@ -82,5 +84,5 @@ Instead, **"no `tool_use` blocks in the response"** is the real semantic meaning
 
 ## Resources
 
-- [Tool use — Overview](https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview)
-- [Tool use — Implementation](https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use)
+- [Tool use — Overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [Tool use — Implementation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)

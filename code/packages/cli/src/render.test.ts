@@ -29,7 +29,7 @@ function makeMessage(text: string): FakeMessage {
     type: "message",
     role: "assistant",
     content: [{ type: "text", text }],
-    model: "claude-haiku-4-5",
+    model: "claude-haiku-5-5",
     stop_reason: "end_turn",
     stop_sequence: null,
     usage: { input_tokens: 10, output_tokens: 20 },
@@ -37,7 +37,7 @@ function makeMessage(text: string): FakeMessage {
 }
 
 // Helper to create a minimal CapturedCall (cast to CapturedCall since FakeMessage is structurally compatible)
-function makeCall(text: string, model = "claude-haiku-4-5"): CapturedCall {
+function makeCall(text: string, model = "claude-haiku-5-5"): CapturedCall {
   return {
     request: { model, messages: [{ role: "user", content: "hi" }], max_tokens: 100 },
     response: makeMessage(text) as unknown as CapturedCall["response"],
@@ -209,7 +209,7 @@ describe("renderSummary", () => {
     const result = makeResult([call], makeMessage("hello"));
     const summary = renderSummary(result, fakeExercise, { full: false, target: "starter" });
     expect(summary).toContain("Model:");
-    expect(summary).toContain("claude-haiku-4-5");
+    expect(summary).toContain("claude-haiku-5-5");
   });
 
   it("includes tokens line with input and output counts", () => {

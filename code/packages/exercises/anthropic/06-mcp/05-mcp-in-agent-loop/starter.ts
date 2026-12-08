@@ -1,6 +1,6 @@
 // Docs:
 //   MCP quickstart (client): https://modelcontextprotocol.io/quickstart/client
-//   Claude Messages API:     https://docs.claude.com/en/api/messages
+//   Claude Messages API:     https://platform.claude.com/docs/en/api/messages
 //   MCP architecture:        https://modelcontextprotocol.io/docs/concepts/architecture
 
 import Anthropic from "@anthropic-ai/sdk";

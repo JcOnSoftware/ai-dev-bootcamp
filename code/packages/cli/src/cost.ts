@@ -21,7 +21,7 @@ export interface Usage {
   /** Tokens read from cache on this request. SDK may return null. */
   cache_read_input_tokens?: number | null;
   /** Granular breakdown by cache tier — only present on newer SDK responses. */
-  cache_creation?: CacheCreation;
+  cache_creation?: CacheCreation | null;
 }
 
 interface ModelFamily {
@@ -30,12 +30,17 @@ interface ModelFamily {
   input: number;
   /** Output price in USD per 1,000,000 tokens. */
   output: number;
+  /** Cache-read multiplier relative to `input`. Defaults to 0.1 when omitted. */
+  cacheRead?: number;
 }
 
 export const MODEL_PRICES: { lastUpdated: string; families: ModelFamily[] } = {
   lastUpdated: "2026-12",
   families: [
-    // Anthropic
+    // Anthropic — version-aware entries first, generic family fallbacks last.
+    { match: /haiku-5-5/i,                input: 0.10,  output: 0.50  },
+    { match: /sonnet-5-5/i,               input: 2.0,   output: 10.0,  cacheRead: 0.05 },
+    { match: /opus-5-5/i,                 input: 4.0,   output: 20.0,  cacheRead: 0.05 },
     { match: /haiku/i,                    input: 1.0,   output: 5.0   },
     { match: /sonnet/i,                   input: 3.0,   output: 15.0  },
     { match: /opus/i,                     input: 15.0,  output: 75.0  },
@@ -88,8 +93,8 @@ export function normalizeGeminiUsage(u: GeminiUsageMetadata | undefined | null):
 /**
  * Cache pricing multipliers relative to the standard input price.
  *
- * Source: https://docs.claude.com/en/docs/build-with-claude/prompt-caching
- *   - cache read:         0.10× input price
+ * Source: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+ *   - cache read:         0.10× input price (0.05× on Sonnet 5.5 / Opus 5.5 — see `cacheRead` per family)
  *   - cache write (5min): 1.25× input price  (default ephemeral TTL)
  *   - cache write (1h):   2.00× input price
  */
@@ -140,7 +145,7 @@ export function estimateCost(model: string, usage: Usage): string | null {
 
   const cost =
     (regularInput / 1_000_000) * inputPrice +
-    (cacheRead / 1_000_000) * inputPrice * CACHE_MULTIPLIERS.read +
+    (cacheRead / 1_000_000) * inputPrice * (hit.cacheRead ?? CACHE_MULTIPLIERS.read) +
     (write5m / 1_000_000) * inputPrice * CACHE_MULTIPLIERS.write5m +
     (write1h / 1_000_000) * inputPrice * CACHE_MULTIPLIERS.write1h +
     (usage.output_tokens / 1_000_000) * hit.output;

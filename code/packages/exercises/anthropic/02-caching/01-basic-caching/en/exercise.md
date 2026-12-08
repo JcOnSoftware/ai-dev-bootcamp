@@ -4,7 +4,7 @@
 
 Claude's **prompt caching** lets you "pin" part of the context in the API so it doesn't need to be transmitted or processed on every request. Instead of paying the full input price per call, the second request that includes the same cached block pays only **0.1× the input price** — a 90 % saving.
 
-For caching to activate, the system block must exceed the minimum threshold of **4,096 tokens** on Haiku 4.5. This exercise uses a ~4,300-token technical document that already clears that threshold.
+For caching to activate, the system block must exceed the model's minimum cacheable prefix: **512 tokens** on Haiku 5.5 and Sonnet 5.5 (it was 4,096 on Haiku 4.5, so check the docs per model — shorter prefixes silently don't cache). This exercise uses a ~4,300-token technical document that clears either threshold.
 
 Basic flow:
 - Call 1: `cache_creation_input_tokens > 0` (cache is written for the first time)
@@ -14,15 +14,17 @@ The default cache TTL is **5 minutes** (ephemeral mode).
 
 ## Docs & references
 
-- Main guide: https://docs.claude.com/en/docs/build-with-claude/prompt-caching
-- Messages API reference: https://docs.claude.com/en/api/messages
+- Main guide: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+- Messages API reference: https://platform.claude.com/docs/en/api/messages
+
+> **Note on thinking and effort.** Claude Haiku 5.5 uses adaptive thinking by default, and thinking tokens count against `max_tokens`. With a small `max_tokens` the model can spend the whole budget thinking and return no `text` block at all. Reasoning is not the point of this exercise, so pass `output_config: { effort: "low" }` and `thinking: { type: "disabled" }` on every call (effort `low` alone is not enough here: with a long system prompt the model still chose to think and used the entire budget; `disabled` is accepted on Haiku 5.5 at effort `high` or below) (and keep reading text by `.type`, not `content[0]`).
 
 ## Your task
 
 1. Import `LONG_SYSTEM_PROMPT` from `../fixtures/long-system-prompt.ts`.
 2. Build a system block with `type: "text"`, `text: LONG_SYSTEM_PROMPT`, and `cache_control: { type: "ephemeral" }`.
 3. Make **two sequential calls** to `client.messages.create` using the same system block.
-4. Use model `claude-haiku-4-5-20251001` and `max_tokens: 256`.
+4. Use model `claude-haiku-5-5` and `max_tokens: 256`.
 5. Return both responses from `run()`.
 
 ## How to verify

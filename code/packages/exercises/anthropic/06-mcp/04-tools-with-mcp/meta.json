@@ -2,8 +2,8 @@
   "id": "04-tools-with-mcp",
   "track": "06-mcp",
   "title": "Tools with MCP",
-  "version": "1.0.0",
-  "valid_until": "2026-10-15",
+  "version": "1.1.0",
+  "valid_until": "2027-06-30",
   "concepts": [
     "mcp-claude-bridge",
     "tool-format-conversion",
@@ -18,6 +18,6 @@
     "es",
     "en"
   ],
-  "model_cost_hint": "~$0.005 (Haiku 4.5, 1-2 tool calls)",
+  "model_cost_hint": "~$0.005 (Haiku 5.5, 1-2 tool calls)",
   "provider": "anthropic"
 }

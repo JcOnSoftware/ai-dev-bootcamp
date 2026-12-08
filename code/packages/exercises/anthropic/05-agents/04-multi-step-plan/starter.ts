@@ -1,7 +1,7 @@
 // Docs:
-//   Agents overview:        https://docs.claude.com/en/docs/agents-and-tools/overview
-//   Prompt engineering:     https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview
-//   Tool use overview:      https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview
+//   Agents overview:        https://platform.claude.com/docs/en/agents-and-tools/overview
+//   Prompt engineering:     https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+//   Tool use overview:      https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
 
 import Anthropic from "@anthropic-ai/sdk";
 import { AGENT_TOOLS, executeTool } from "../fixtures/research-tools.ts";

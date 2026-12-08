@@ -1,7 +1,7 @@
 // Docs:
-//   XML tags in prompts:   https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags
+//   XML tags in prompts:   https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#structure-prompts-with-xml-tags
 //   Voyage AI embeddings:  https://docs.voyageai.com/reference/embeddings
-//   Anthropic Messages:    https://docs.claude.com/en/api/messages
+//   Anthropic Messages:    https://platform.claude.com/docs/en/api/messages
 
 import Anthropic from "@anthropic-ai/sdk";
 import { DOCS_CHUNKS } from "../fixtures/docs-chunks.ts";

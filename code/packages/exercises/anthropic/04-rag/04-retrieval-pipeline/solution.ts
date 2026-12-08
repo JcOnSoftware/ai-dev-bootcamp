@@ -1,7 +1,7 @@
 // Docs:
 //   Voyage AI embeddings:  https://docs.voyageai.com/reference/embeddings
-//   Anthropic Messages:    https://docs.claude.com/en/api/messages
-//   Model IDs:             https://docs.claude.com/en/docs/about-claude/models/overview
+//   Anthropic Messages:    https://platform.claude.com/docs/en/api/messages
+//   Model IDs:             https://platform.claude.com/docs/en/models/overview
 
 import Anthropic from "@anthropic-ai/sdk";
 import { DOCS_CHUNKS } from "../fixtures/docs-chunks.ts";
@@ -106,7 +106,7 @@ export async function retrieveAndGenerate(
 
   // Step 4: call Claude Haiku (harness captures this call)
   const response = await anthropic.messages.create({
-    model: "claude-haiku-4-5-20251001",
+    model: "claude-haiku-5-5",
     max_tokens: 512,
     system: systemPrompt,
     messages: [{ role: "user", content: query }],

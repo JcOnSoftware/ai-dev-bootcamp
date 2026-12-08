@@ -13,7 +13,7 @@ License: MIT.
 
 - **Runtime**: Bun 1.3+
 - **Language**: TypeScript 5.9 (strict, `noUncheckedIndexedAccess`, `verbatimModuleSyntax`, `allowImportingTsExtensions`)
-- **AI SDKs**: `@anthropic-ai/sdk ^0.40` + `openai ^7.71` + `@google/genai ^1.48` (tri provider)
+- **AI SDKs**: `@anthropic-ai/sdk ^1.18` + `openai ^7.71` + `@google/genai ^1.48` (tri provider)
 - **CLI**: `commander` + `@clack/prompts` + `picocolors`
   - `@clack/prompts` used in `aidev init` for provider, API key, locale, and editor selection.
 - **Provider**: singleton at `packages/cli/src/provider/`. Mirrors i18n pattern. Resolved in `preAction` hook via `initProvider(provider)`.
@@ -94,8 +94,9 @@ Every exercise has these files at its root plus one `exercise.md` per declared l
 
 **`locales` field** (required in `meta.json`): non-empty array of `"es" | "en"`. At minimum `["es"]`. Must match the locale subdirs present on disk.
 
-**Canonical doc URLs**: `docs.claude.com/...` — NOT `docs.anthropic.com` (301-redirects).
-**Default model in solutions**: Haiku for Anthropic, gpt-6-luna for OpenAI (cost discipline — each provider's bootcamp under ~$0.10).
+**Canonical doc URLs**: `platform.claude.com/docs/...` — NOT `docs.claude.com` or `docs.anthropic.com` (both redirect; `docs.claude.com` moved to `platform.claude.com/docs` in late 2026).
+**Default model in solutions**: `claude-haiku-5-5` for Anthropic (dateless ID — never append a date), gpt-6-luna for OpenAI (cost discipline — each provider's bootcamp under ~$0.10).
+**Anthropic Haiku 5.5 gotchas**: adaptive thinking is ON by default and thinking tokens count against `max_tokens` — solutions with small `max_tokens` pass `output_config: { effort: "low" }`, and tests find text blocks by `.type` (never `content[0]`). `temperature`/`top_p`/`top_k` return 400 (SDK 1.x removed them from the types). Forced `tool_choice` (`any`/`tool`) still works on Haiku 5.5 but is rejected by Sonnet 5.5 / Opus 5.5.
 **OpenAI reasoning gotcha**: `gpt-6-luna` is a reasoning model. Solutions pass `reasoning_effort: "none"` on every call (lowest supported value; also required for function calling on Chat Completions) so reasoning tokens don't eat `max_completion_tokens`. `temperature`/`top_p` are only accepted with `reasoning_effort: "none"`.
 
 ## Harness contract

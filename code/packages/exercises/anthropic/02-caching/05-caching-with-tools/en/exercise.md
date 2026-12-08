@@ -16,9 +16,11 @@ The message history grows with each turn, but the system and tools remain the sa
 
 ## Docs & references
 
-- Prompt caching guide: https://docs.claude.com/en/docs/build-with-claude/prompt-caching
-- Tool use guide: https://docs.claude.com/en/docs/build-with-claude/tool-use
-- Multi-turn with tool results: https://docs.claude.com/en/docs/build-with-claude/tool-use#handling-tool-use-and-tool-results
+- Prompt caching guide: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+- Tool use guide: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+- Multi-turn with tool results: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview#how-tool-use-works
+
+> **Heads-up: forced tool choice is model-dependent.** `tool_choice: { type: "any" }` and `{ type: "tool", name }` work on Claude Haiku 5.5, which this exercise uses. Newer large models (for example Claude Sonnet 5.5 and Claude Opus 5.5) reject them with a 400. If you port this code to one of those models, use `tool_choice: { type: "auto" }` and make the tool call reliable another way: a clear `system` prompt, `strict: true` on the tool definition so inputs always match the schema, or structured outputs (`output_config: { format: ... }`) when all you need is JSON.
 
 ## Your task
 

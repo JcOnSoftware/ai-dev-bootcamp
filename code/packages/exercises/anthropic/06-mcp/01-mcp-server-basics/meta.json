@@ -2,8 +2,8 @@
   "id": "01-mcp-server-basics",
   "track": "06-mcp",
   "title": "MCP Server Basics",
-  "version": "1.0.0",
-  "valid_until": "2026-10-15",
+  "version": "1.1.0",
+  "valid_until": "2027-06-30",
   "concepts": [
     "mcp-protocol",
     "mcp-server",

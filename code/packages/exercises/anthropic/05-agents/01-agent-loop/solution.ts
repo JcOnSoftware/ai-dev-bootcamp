@@ -1,7 +1,7 @@
 // Docs:
-//   Agents overview:        https://docs.claude.com/en/docs/agents-and-tools/overview
-//   Tool use overview:      https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview
-//   Implement tool use:     https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use
+//   Agents overview:        https://platform.claude.com/docs/en/agents-and-tools/overview
+//   Tool use overview:      https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+//   Implement tool use:     https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
 
 import Anthropic from "@anthropic-ai/sdk";
 import { AGENT_TOOLS, executeTool } from "../fixtures/research-tools.ts";
@@ -32,7 +32,7 @@ export async function runAgentLoop(
     iterations++;
 
     response = await client.messages.create({
-      model: "claude-haiku-4-5-20251001",
+      model: "claude-haiku-5-5",
       max_tokens: 1024,
       tools: [...AGENT_TOOLS],
       messages,

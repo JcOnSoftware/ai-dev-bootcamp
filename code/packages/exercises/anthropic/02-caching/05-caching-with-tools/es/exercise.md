@@ -16,9 +16,11 @@ El historial de mensajes crece con cada vuelta, pero el sistema y las tools sigu
 
 ## Docs y referencias
 
-- Prompt caching guide: https://docs.claude.com/en/docs/build-with-claude/prompt-caching
-- Tool use guide: https://docs.claude.com/en/docs/build-with-claude/tool-use
-- Multi-turn con tool results: https://docs.claude.com/en/docs/build-with-claude/tool-use#handling-tool-use-and-tool-results
+- Prompt caching guide: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+- Tool use guide: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+- Multi-turn con tool results: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview#how-tool-use-works
+
+> **Ojo: la elección forzada de herramienta depende del modelo.** `tool_choice: { type: "any" }` y `{ type: "tool", name }` funcionan en Claude Haiku 5.5, que es el que usa este ejercicio. Los modelos grandes más nuevos (por ejemplo Claude Sonnet 5.5 y Claude Opus 5.5) los rechazan con un 400. Si portas este código a uno de ellos, usa `tool_choice: { type: "auto" }` y logra que la llamada a la herramienta sea confiable de otra forma: un prompt `system` claro, `strict: true` en la definición de la herramienta para que los inputs siempre cumplan el schema, o structured outputs (`output_config: { format: ... }`) cuando solo necesitas JSON.
 
 ## Tu tarea
 

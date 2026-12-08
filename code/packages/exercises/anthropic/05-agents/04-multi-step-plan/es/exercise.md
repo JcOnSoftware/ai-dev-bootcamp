@@ -48,6 +48,6 @@ AIDEV_TARGET=solution bun test packages/exercises/05-agents/04-multi-step-plan
 
 ## Recursos
 
-- [Agents overview](https://docs.claude.com/en/docs/agents-and-tools/overview)
-- [Prompt engineering overview](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview)
-- [Tool use overview](https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview)
+- [Agents overview](https://platform.claude.com/docs/en/agents-and-tools/overview)
+- [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
+- [Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)

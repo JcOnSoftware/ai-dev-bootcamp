@@ -1,7 +1,7 @@
 // Docs:
-//   Agents overview:        https://docs.claude.com/en/docs/agents-and-tools/overview
-//   Tool use overview:      https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview
-//   Tool results:           https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use
+//   Agents overview:        https://platform.claude.com/docs/en/agents-and-tools/overview
+//   Tool use overview:      https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+//   Tool results:           https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
 
 import Anthropic from "@anthropic-ai/sdk";
 import { AGENT_TOOLS, executeTool } from "../fixtures/research-tools.ts";

@@ -2,8 +2,8 @@
   "id": "05-citations-grounding",
   "track": "04-rag",
   "title": "Citations & Grounding",
-  "version": "1.0.0",
-  "valid_until": "2026-10-15",
+  "version": "1.1.0",
+  "valid_until": "2027-06-30",
   "concepts": [
     "citations",
     "grounding",

@@ -1,7 +1,7 @@
 // Docs:
-//   Prompt caching guide: https://docs.claude.com/en/docs/build-with-claude/prompt-caching
-//   Messages API reference: https://docs.claude.com/en/api/messages
-//   cache_control parameter: https://docs.claude.com/en/docs/build-with-claude/prompt-caching#how-to-implement-prompt-caching
+//   Prompt caching guide: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+//   Messages API reference: https://platform.claude.com/docs/en/api/messages
+//   cache_control parameter: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#explicit-cache-breakpoints
 
 import Anthropic from "@anthropic-ai/sdk";
 import { LONG_SYSTEM_PROMPT } from "../fixtures/long-system-prompt.ts";
@@ -12,8 +12,8 @@ const client = new Anthropic();
  * Solution: Two sequential API calls sharing a cached system prompt.
  *
  * The LONG_SYSTEM_PROMPT (~22k chars, >4096 tokens) is marked with
- * cache_control: { type: "ephemeral" }. Haiku 4.5 requires a minimum of
- * 4,096 tokens to activate prompt caching.
+ * cache_control: { type: "ephemeral" }. The prefix must reach the
+ * model minimum (512 tokens on Haiku 5.5; 4,096 on Haiku 4.5).
  *
  * Call 1: cache MISS (writes cache) → cache_creation_input_tokens > 0
  * Call 2: cache HIT (reads cache)   → cache_read_input_tokens > 0
@@ -32,16 +32,20 @@ export default async function run() {
 
   // Call 1: writes the cache (cache_creation_input_tokens > 0)
   const response1 = await client.messages.create({
-    model: "claude-haiku-4-5-20251001",
+    model: "claude-haiku-5-5",
     max_tokens: 256,
+    output_config: { effort: "low" },
+    thinking: { type: "disabled" },
     system: [systemBlock],
     messages: [{ role: "user", content: userMessage }],
   });
 
   // Call 2: reads from cache (cache_read_input_tokens > 0)
   const response2 = await client.messages.create({
-    model: "claude-haiku-4-5-20251001",
+    model: "claude-haiku-5-5",
     max_tokens: 256,
+    output_config: { effort: "low" },
+    thinking: { type: "disabled" },
     system: [systemBlock],
     messages: [{ role: "user", content: userMessage }],
   });

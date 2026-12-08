@@ -49,5 +49,5 @@ AIDEV_TARGET=solution bun test packages/exercises/05-agents/02-stop-conditions
 
 ## Resources
 
-- [Agents overview](https://docs.claude.com/en/docs/agents-and-tools/overview)
-- [Implement tool use](https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use)
+- [Agents overview](https://platform.claude.com/docs/en/agents-and-tools/overview)
+- [Implement tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)

@@ -3,9 +3,9 @@ import { runUserCode, resolveExerciseFile, type HarnessResult } from "@aidev/run
 
 const EXERCISE_FILE = resolveExerciseFile(import.meta.url);
 
-// Same rates the exercise documents (Haiku 4.5, as of 2026-04).
-const INPUT_USD_PER_MTOK = 1;
-const OUTPUT_USD_PER_MTOK = 5;
+// Same rates the exercise documents (Haiku 5.5, as of 2026-12).
+const INPUT_USD_PER_MTOK = 0.1;
+const OUTPUT_USD_PER_MTOK = 0.5;
 
 describe("04-tokens-cost", () => {
   let result: HarnessResult;

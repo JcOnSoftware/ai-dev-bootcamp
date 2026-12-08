@@ -1,6 +1,6 @@
 // Docs:
-//   Tool use overview:     https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview
-//   Implement tool use:    https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use
+//   Tool use overview:     https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+//   Implement tool use:    https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
 
 import Anthropic from "@anthropic-ai/sdk";
 

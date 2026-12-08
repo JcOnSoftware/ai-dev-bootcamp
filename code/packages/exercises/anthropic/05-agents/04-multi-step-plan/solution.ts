@@ -1,7 +1,7 @@
 // Docs:
-//   Agents overview:        https://docs.claude.com/en/docs/agents-and-tools/overview
-//   Prompt engineering:     https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview
-//   Tool use overview:      https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview
+//   Agents overview:        https://platform.claude.com/docs/en/agents-and-tools/overview
+//   Prompt engineering:     https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+//   Tool use overview:      https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
 
 import Anthropic from "@anthropic-ai/sdk";
 import { AGENT_TOOLS, executeTool } from "../fixtures/research-tools.ts";
@@ -39,7 +39,7 @@ export async function runMultiStepAgent(
     iterations++;
 
     const response = await client.messages.create({
-      model: "claude-haiku-4-5-20251001",
+      model: "claude-haiku-5-5",
       max_tokens: 1024,
       system: PLANNING_SYSTEM_PROMPT,
       tools: [...AGENT_TOOLS],

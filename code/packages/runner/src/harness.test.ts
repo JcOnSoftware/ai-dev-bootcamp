@@ -36,7 +36,7 @@ function makeFakeMessageStream(events: FakeStreamEvent[]) {
     type: "message" as const,
     role: "assistant" as const,
     content: [{ type: "text", text: "fake response" }],
-    model: "claude-haiku-4-5",
+    model: "claude-haiku-5-5",
     stop_reason: "end_turn",
     stop_sequence: null,
     usage: { input_tokens: 5, output_tokens: 10 },
@@ -115,7 +115,7 @@ export default async function run() {
   // client.messages.stream() is intercepted by the harness; the underlying
   // original method was replaced by the test to return __FAKE_STREAM__.
   const stream = client.messages.stream({
-    model: "claude-haiku-4-5",
+    model: "claude-haiku-5-5",
     max_tokens: 10,
     messages: [{ role: "user", content: "hi" }],
   });

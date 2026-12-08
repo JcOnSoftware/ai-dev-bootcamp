@@ -1,14 +1,14 @@
 // Docs:
-//   Prompt caching guide: https://docs.claude.com/en/docs/build-with-claude/prompt-caching
-//   Extended TTL (1h): https://docs.claude.com/en/docs/build-with-claude/prompt-caching#extended-cache-ttl
-//   Cache pricing: https://docs.claude.com/en/docs/build-with-claude/prompt-caching#pricing
+//   Prompt caching guide: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+//   Extended TTL (1h): https://platform.claude.com/docs/en/build-with-claude/prompt-caching#1-hour-cache-duration
+//   Cache pricing: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing
 
 import Anthropic from "@anthropic-ai/sdk";
 import { LONG_SYSTEM_PROMPT } from "../fixtures/long-system-prompt.ts";
 
 const client = new Anthropic();
 
-const MODEL = "claude-haiku-4-5-20251001";
+const MODEL = "claude-haiku-5-5";
 
 /**
  * Calculate the minimum number of cache reads needed for the 1-hour TTL
@@ -82,6 +82,8 @@ export default async function run() {
   const response1 = await client.messages.create({
     model: MODEL,
     max_tokens: 256,
+    output_config: { effort: "low" },
+    thinking: { type: "disabled" },
     system: [systemBlock],
     messages: [{ role: "user", content: userMessage }],
   });
@@ -92,6 +94,8 @@ export default async function run() {
   const response2 = await client.messages.create({
     model: MODEL,
     max_tokens: 256,
+    output_config: { effort: "low" },
+    thinking: { type: "disabled" },
     system: [systemBlock],
     messages: [{ role: "user", content: userMessage }],
   });

@@ -23,8 +23,8 @@ El concepto clave: **el LLM no sabe nada de tu base de conocimiento** hasta que 
 ## Docs y referencias
 
 - Voyage AI Embeddings API: <https://docs.voyageai.com/reference/embeddings>
-- Anthropic Messages API: <https://docs.claude.com/en/api/messages>
-- Model IDs: <https://docs.claude.com/en/docs/about-claude/models/overview>
+- Anthropic Messages API: <https://platform.claude.com/docs/en/api/messages>
+- Model IDs: <https://platform.claude.com/docs/en/models/overview>
 - Costo estimado: ~$0.001 por run (Haiku + Voyage free tier)
 
 ## Tu tarea
@@ -35,7 +35,7 @@ Implementá dos cosas en `starter.ts`:
    - Embebé la query con Voyage AI (input_type `"query"`)
    - Buscá los `topK` chunks más similares en el índice
    - Construí un system prompt con el texto de los chunks recuperados
-   - Llamá a `claude-haiku-4-5-20251001` con el system prompt y la query
+   - Llamá a `claude-haiku-5-5` con el system prompt y la query
    - Retorná `{ answer, retrieved, usage: { embedTokens } }`
 
 2. **`run()`**:

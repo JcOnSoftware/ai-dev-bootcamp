@@ -21,7 +21,7 @@ El **overlap** (solapamiento) entre chunks resuelve el problema de boundary: si 
 
 ## Docs y referencias
 
-- Long context tips: <https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/long-context-tips>
+- Long context tips: <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#long-context-prompting>
 - Regla general: 200-500 tokens por chunk, overlap del 10-20%
 
 ## Tu tarea

@@ -21,7 +21,7 @@ This exercise teaches three strategies:
 
 ## Docs & references
 
-- Long context tips: <https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/long-context-tips>
+- Long context tips: <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#long-context-prompting>
 - Rule of thumb: 200-500 tokens per chunk, 10-20% overlap
 
 ## Your task

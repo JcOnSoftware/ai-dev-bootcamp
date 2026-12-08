@@ -3,8 +3,8 @@ import { estimateCost, MODEL_PRICES, type Usage } from "./cost.ts";
 
 describe("estimateCost", () => {
   it("returns a numeric string for a known Haiku model", () => {
-    // claude-haiku-4-5 → haiku family match
-    const result = estimateCost("claude-haiku-4-5", {
+    // claude-haiku-5-5 → version-aware haiku match
+    const result = estimateCost("claude-haiku-5-5", {
       input_tokens: 1_000,
       output_tokens: 500,
     });
@@ -18,24 +18,24 @@ describe("estimateCost", () => {
   });
 
   it("returns a numeric string for a known Sonnet model", () => {
-    const result = estimateCost("claude-sonnet-4-5", {
+    const result = estimateCost("claude-sonnet-5-5", {
       input_tokens: 1_000,
       output_tokens: 500,
     });
     expect(result).not.toBeNull();
     // Sonnet costs more than Haiku for same tokens
-    const haiku = estimateCost("claude-haiku-4-5", { input_tokens: 1_000, output_tokens: 500 });
+    const haiku = estimateCost("claude-haiku-5-5", { input_tokens: 1_000, output_tokens: 500 });
     expect(parseFloat(result!.slice(2))).toBeGreaterThan(parseFloat(haiku!.slice(2)));
   });
 
   it("returns a numeric string for a known Opus model", () => {
-    const result = estimateCost("claude-opus-4-5", {
+    const result = estimateCost("claude-opus-5-5", {
       input_tokens: 1_000,
       output_tokens: 500,
     });
     expect(result).not.toBeNull();
     // Opus costs more than Sonnet for same tokens
-    const sonnet = estimateCost("claude-sonnet-4-5", { input_tokens: 1_000, output_tokens: 500 });
+    const sonnet = estimateCost("claude-sonnet-5-5", { input_tokens: 1_000, output_tokens: 500 });
     expect(parseFloat(result!.slice(2))).toBeGreaterThan(parseFloat(sonnet!.slice(2)));
   });
 
@@ -53,6 +53,45 @@ describe("estimateCost", () => {
       output_tokens: 1_000_000,
     });
     expect(result).toBe("~$1.4500");
+  });
+
+  it("prices claude-haiku-5-5 at $0.10 input / $0.50 output per 1M tokens", () => {
+    const result = estimateCost("claude-haiku-5-5", {
+      input_tokens: 1_000_000,
+      output_tokens: 1_000_000,
+    });
+    expect(result).toBe("~$0.6000");
+  });
+
+  it("prices claude-haiku-4-5 (legacy) at $1 input / $5 output per 1M tokens", () => {
+    const result = estimateCost("claude-haiku-4-5", {
+      input_tokens: 1_000_000,
+      output_tokens: 1_000_000,
+    });
+    expect(result).toBe("~$6.0000");
+  });
+
+  it("prices claude-sonnet-5-5 at $2 input / $10 output per 1M tokens", () => {
+    const result = estimateCost("claude-sonnet-5-5", {
+      input_tokens: 1_000_000,
+      output_tokens: 1_000_000,
+    });
+    expect(result).toBe("~$12.0000");
+  });
+
+  it("prices claude-opus-5-5 at $4 input / $20 output per 1M tokens", () => {
+    const result = estimateCost("claude-opus-5-5", {
+      input_tokens: 1_000_000,
+      output_tokens: 1_000_000,
+    });
+    expect(result).toBe("~$24.0000");
+  });
+
+  it("cache reads cost 0.05x input on Sonnet 5.5 and Opus 5.5, 0.1x on Haiku 5.5", () => {
+    const read = { input_tokens: 0, output_tokens: 0, cache_read_input_tokens: 1_000_000 };
+    expect(estimateCost("claude-sonnet-5-5", read)).toBe("~$0.1000");
+    expect(estimateCost("claude-opus-5-5", read)).toBe("~$0.2000");
+    expect(estimateCost("claude-haiku-5-5", read)).toBe("~$0.0100");
   });
 
   it("returns null for an unknown model", () => {

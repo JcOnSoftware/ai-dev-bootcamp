@@ -1,14 +1,14 @@
 // Docs:
-//   Prompt caching guide: https://docs.claude.com/en/docs/build-with-claude/prompt-caching
-//   Tool use guide: https://docs.claude.com/en/docs/build-with-claude/tool-use
-//   Multi-turn conversations: https://docs.claude.com/en/docs/build-with-claude/tool-use#handling-tool-use-and-tool-results
+//   Prompt caching guide: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+//   Tool use guide: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+//   Multi-turn conversations: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview#how-tool-use-works
 
 import Anthropic from "@anthropic-ai/sdk";
 import { LONG_SYSTEM_PROMPT } from "../fixtures/long-system-prompt.ts";
 
 const client = new Anthropic();
 
-const MODEL = "claude-haiku-4-5-20251001";
+const MODEL = "claude-haiku-5-5";
 
 // ── Tool definitions ──────────────────────────────────────────────────────────
 // cache_control goes on the LAST tool (breakpoint 2).

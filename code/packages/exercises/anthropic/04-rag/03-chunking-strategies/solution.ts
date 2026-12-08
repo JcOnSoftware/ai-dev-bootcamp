@@ -1,5 +1,5 @@
 // Docs:
-//   Long context tips:  https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/long-context-tips
+//   Long context tips:  https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#long-context-prompting
 
 import { DOCS_CHUNKS } from "../fixtures/docs-chunks.ts";
 

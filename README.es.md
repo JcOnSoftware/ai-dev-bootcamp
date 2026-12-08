@@ -154,7 +154,7 @@ aidev next                  # saltá al siguiente ejercicio incompleto
 ## Costo
 
 Los ejercicios usan los modelos más baratos por default:
-- **Anthropic**: Claude Haiku — bootcamp completo bajo $0.10
+- **Anthropic**: Claude Haiku 5.5 — bootcamp completo bajo Claude Haiku — bootcamp completo bajo $0.10.10
 - **OpenAI**: gpt-6-luna — bootcamp completo bajo $0.10
 - **Google (Gemini)**: gemini-3.5-flash-lite — mismo tier ($0.30 in / $2.50 out por 1M tokens)
 - Embeddings de Voyage (Anthropic Track 04): free tier cubre todo ($0)

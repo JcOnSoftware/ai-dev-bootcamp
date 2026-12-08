@@ -36,13 +36,15 @@ Las dos devuelven un objeto iterable con `.finalMessage()` — el método que te
 ## Docs & references
 
 1. **Streaming messages** — guía oficial con eventos, ejemplos, patrones:
-   → https://docs.claude.com/en/docs/build-with-claude/streaming
+   → https://platform.claude.com/docs/en/build-with-claude/streaming
 2. **SDK README (TypeScript)** — sección "Streaming responses":
    → https://github.com/anthropics/anthropic-sdk-typescript
 3. **Messages API reference** — `stream: true` parameter:
-   → https://docs.claude.com/en/api/messages
+   → https://platform.claude.com/docs/en/api/messages
 
 > Tip: el iterable del stream implementa `AsyncIterable<MessageStreamEvent>`. Podés usar `for await (const event of stream)` directamente.
+
+> **Nota sobre thinking y effort.** Claude Haiku 5.5 usa adaptive thinking por defecto, y los tokens de razonamiento cuentan contra `max_tokens`. Con un `max_tokens` pequeño el modelo puede gastar todo el presupuesto razonando y no devolver ningún bloque `text`. Razonar no es el objetivo de este ejercicio, así que pasa `output_config: { effort: "low" }` en cada llamada (y lee el texto por `.type`, no con `content[0]`).
 
 ## Tu tarea
 

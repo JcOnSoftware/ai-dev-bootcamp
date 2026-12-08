@@ -10,8 +10,8 @@
  * exercise.md. It follows the track-level fixture convention.
  *
  * Source docs:
- *   https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview
- *   https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use
+ *   https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+ *   https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
  */
 
 import type Anthropic from "@anthropic-ai/sdk";
