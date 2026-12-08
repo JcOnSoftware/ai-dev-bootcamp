@@ -1,14 +1,14 @@
 // Docs:
-//   Prompt caching guide: https://docs.claude.com/en/docs/build-with-claude/prompt-caching
-//   Cache breakpoints: https://docs.claude.com/en/docs/build-with-claude/prompt-caching#cache-limitations-and-considerations
-//   Tool use guide: https://docs.claude.com/en/docs/build-with-claude/tool-use
+//   Prompt caching guide: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+//   Cache breakpoints: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#cache-limitations
+//   Tool use guide: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
 
 import Anthropic from "@anthropic-ai/sdk";
 import { LONG_SYSTEM_PROMPT } from "../fixtures/long-system-prompt.ts";
 
 const client = new Anthropic();
 
-const MODEL = "claude-haiku-4-5-20251001";
+const MODEL = "claude-haiku-5-5";
 
 // ── Tool definitions ──────────────────────────────────────────────────────────
 // Two tools. cache_control goes on the LAST tool (breakpoint 2).
@@ -70,6 +70,7 @@ export default async function run() {
   const response1 = await client.messages.create({
     model: MODEL,
     max_tokens: 512,
+    output_config: { effort: "low" },
     system: [systemBlock],
     tools: tools as Anthropic.Tool[],
     messages: [{ role: "user", content: userQuestion }],
@@ -109,6 +110,7 @@ export default async function run() {
   const response2 = await client.messages.create({
     model: MODEL,
     max_tokens: 512,
+    output_config: { effort: "low" },
     system: [systemBlock],
     tools: tools as Anthropic.Tool[],
     messages: [

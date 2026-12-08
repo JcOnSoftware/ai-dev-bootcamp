@@ -1,7 +1,7 @@
 // Docs:
-//   Prompt caching guide: https://docs.claude.com/en/docs/build-with-claude/prompt-caching
-//   Cache pricing details: https://docs.claude.com/en/docs/build-with-claude/prompt-caching#pricing
-//   Messages API reference: https://docs.claude.com/en/api/messages
+//   Prompt caching guide: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+//   Cache pricing details: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing
+//   Messages API reference: https://platform.claude.com/docs/en/api/messages
 
 import Anthropic from "@anthropic-ai/sdk";
 import { estimateCost, type Usage } from "../../../../cli/src/cost.ts";
@@ -33,7 +33,7 @@ export interface CacheStats {
  * Compute cache statistics and effective cost for a single API usage object.
  *
  * @param usage - The usage object from a cached API response.
- * @param model - Model id (e.g. "claude-haiku-4-5-20251001"); used by
+ * @param model - Model id (e.g. "claude-haiku-5-5"); used by
  *                estimateCost to look up input/output pricing.
  * @returns CacheStats with savings percentage and effective USD cost.
  *

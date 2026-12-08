@@ -17,9 +17,9 @@ Lee estos en orden — son oficiales, están siempre actualizados:
 1. **SDK README (TypeScript)** — cómo instanciar el cliente (`new Anthropic()`) y el primer ejemplo funcional:
    → https://github.com/anthropics/anthropic-sdk-typescript
 2. **Messages API reference** — todos los parámetros de `client.messages.create` (`model`, `max_tokens`, `messages`, `system`, etc.):
-   → https://docs.claude.com/en/api/messages
-3. **Models overview** — tabla de IDs de modelos (Opus 4.6, Sonnet 4.6, Haiku 4.5), precios y tradeoffs:
-   → https://docs.claude.com/en/docs/about-claude/models/overview
+   → https://platform.claude.com/docs/en/api/messages
+3. **Models overview** — tabla de IDs de modelos (Opus 5.5, Sonnet 5.5, Haiku 5.5), precios y tradeoffs:
+   → https://platform.claude.com/docs/en/models/overview
 
 > Tip: el SDK también trae tipos TS. En tu editor, hacé hover sobre `messages.create` para ver la firma completa sin salir de VS Code.
 

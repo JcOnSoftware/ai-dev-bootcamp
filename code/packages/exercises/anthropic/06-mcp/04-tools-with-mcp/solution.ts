@@ -1,6 +1,6 @@
 // Docs:
 //   MCP quickstart (client): https://modelcontextprotocol.io/quickstart/client
-//   Claude Messages API:     https://docs.claude.com/en/api/messages
+//   Claude Messages API:     https://platform.claude.com/docs/en/api/messages
 //   MCP architecture:        https://modelcontextprotocol.io/docs/concepts/architecture
 
 import Anthropic from "@anthropic-ai/sdk";
@@ -11,7 +11,7 @@ import { createResearchServer } from "../fixtures/research-server.ts";
 
 const anthropic = new Anthropic();
 
-const MODEL = "claude-haiku-4-5-20251001";
+const MODEL = "claude-haiku-5-5";
 
 /**
  * Convert MCP tool definitions to the format the Anthropic API expects.

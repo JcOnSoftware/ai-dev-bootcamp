@@ -2,8 +2,8 @@
   "id": "05-mcp-in-agent-loop",
   "track": "06-mcp",
   "title": "MCP in Agent Loop",
-  "version": "1.0.0",
-  "valid_until": "2026-10-15",
+  "version": "1.1.0",
+  "valid_until": "2027-06-30",
   "concepts": [
     "mcp-agent",
     "full-loop",
@@ -18,6 +18,6 @@
     "es",
     "en"
   ],
-  "model_cost_hint": "~$0.008 (Haiku 4.5, multi-iteration)",
+  "model_cost_hint": "~$0.008 (Haiku 5.5, multi-iteration)",
   "provider": "anthropic"
 }

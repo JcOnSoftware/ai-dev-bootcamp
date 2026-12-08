@@ -4,7 +4,7 @@
 
 El **prompt caching** de Claude te permite "fijar" parte del contexto en la API para no transmitirlo ni procesarlo en cada llamada. En lugar de pagar el precio completo de entrada en cada request, la segunda llamada que incluya el mismo bloque cacheado paga solo un **0.1× del precio de entrada** — un ahorro del 90 %.
 
-Para que el caché se active, el bloque de sistema debe superar el umbral mínimo de **4,096 tokens** en Haiku 4.5. Este ejercicio usa un documento técnico de ~4,300 tokens que ya supera ese umbral.
+Para que el caché se active, el bloque de sistema debe superar el prefijo mínimo cacheable del modelo: **512 tokens** en Haiku 5.5 y Sonnet 5.5 (eran 4,096 en Haiku 4.5, así que revisa la documentación por modelo: los prefijos más cortos simplemente no se cachean, sin error). Este ejercicio usa un documento técnico de ~4,300 tokens que supera ambos umbrales.
 
 Flujo básico:
 - Llamada 1: `cache_creation_input_tokens > 0` (el caché se escribe por primera vez)
@@ -14,15 +14,17 @@ El TTL por defecto del caché es **5 minutos** (modo ephemeral).
 
 ## Docs y referencias
 
-- Guía principal: https://docs.claude.com/en/docs/build-with-claude/prompt-caching
-- Referencia de la API Messages: https://docs.claude.com/en/api/messages
+- Guía principal: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+- Referencia de la API Messages: https://platform.claude.com/docs/en/api/messages
+
+> **Nota sobre thinking y effort.** Claude Haiku 5.5 usa adaptive thinking por defecto, y los tokens de razonamiento cuentan contra `max_tokens`. Con un `max_tokens` pequeño el modelo puede gastar todo el presupuesto razonando y no devolver ningún bloque `text`. Razonar no es el objetivo de este ejercicio, así que pasa `output_config: { effort: "low" }` y `thinking: { type: "disabled" }` en cada llamada (el effort `low` por sí solo no basta aquí: con un system prompt largo el modelo igual decidió razonar y consumió todo el presupuesto; `disabled` se acepta en Haiku 5.5 con effort `high` o menor) (y lee el texto por `.type`, no con `content[0]`).
 
 ## Tu tarea
 
 1. Importá `LONG_SYSTEM_PROMPT` desde `../fixtures/long-system-prompt.ts`.
 2. Creá un bloque de sistema con `type: "text"`, `text: LONG_SYSTEM_PROMPT`, y `cache_control: { type: "ephemeral" }`.
 3. Hacé **dos llamadas secuenciales** a `client.messages.create` con ese mismo bloque de sistema.
-4. Usá el modelo `claude-haiku-4-5-20251001` y `max_tokens: 256`.
+4. Usá el modelo `claude-haiku-5-5` y `max_tokens: 256`.
 5. Retorná ambas respuestas desde `run()`.
 
 ## Cómo verificar

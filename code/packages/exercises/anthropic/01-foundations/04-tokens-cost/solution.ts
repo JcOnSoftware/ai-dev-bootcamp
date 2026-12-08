@@ -6,15 +6,16 @@ export interface TokensCostResult {
   costUsd: number;
 }
 
-const HAIKU_INPUT_PER_MTOK_USD = 1;
-const HAIKU_OUTPUT_PER_MTOK_USD = 5;
+const HAIKU_INPUT_PER_MTOK_USD = 0.1;
+const HAIKU_OUTPUT_PER_MTOK_USD = 0.5;
 
 export default async function run(): Promise<TokensCostResult> {
   const client = new Anthropic();
 
   const response = await client.messages.create({
-    model: "claude-haiku-4-5-20251001",
+    model: "claude-haiku-5-5",
     max_tokens: 256,
+    output_config: { effort: "low" },
     messages: [
       {
         role: "user",

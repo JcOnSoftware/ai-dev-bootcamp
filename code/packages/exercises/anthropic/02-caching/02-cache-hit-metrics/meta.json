@@ -2,8 +2,8 @@
   "id": "02-cache-hit-metrics",
   "track": "02-caching",
   "title": "Cache Hit Metrics",
-  "version": "1.1.0",
-  "valid_until": "2026-10-15",
+  "version": "1.2.0",
+  "valid_until": "2027-06-30",
   "concepts": [
     "cache-hit",
     "cache-metrics",

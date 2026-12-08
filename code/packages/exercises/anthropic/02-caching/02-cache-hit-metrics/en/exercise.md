@@ -4,22 +4,24 @@
 
 When Anthropic's cache is active, the `usage` object in each response includes fields that let you calculate exactly how much you saved:
 
-- `cache_read_input_tokens` → tokens read from cache (price: **0.1× input**)
+- `cache_read_input_tokens` → tokens read from cache (price: **0.1× input** on Haiku 5.5; **0.05×** on Sonnet 5.5 and Opus 5.5)
 - `cache_creation_input_tokens` → tokens written to cache (price: **1.25× input**)
 - `input_tokens` → regular (non-cached) input tokens (price: **1.0× input**)
 
 With these three values you can calculate the **savings percentage** by comparing the effective cost against the hypothetical cost without caching (all tokens at the regular price).
 
-Example with Haiku ($1.00/1M input tokens):
-- 5,000 tokens read from cache: $0.0005 (0.1×)
-- If they were regular tokens: $0.005 (1.0×)
+Example with Haiku 5.5 ($0.10/1M input tokens):
+- 5,000 tokens read from cache: $0.00005 (0.1×)
+- If they were regular tokens: $0.0005 (1.0×)
 - Savings: 90%
 
 ## Docs & references
 
-- Prompt caching guide: https://docs.claude.com/en/docs/build-with-claude/prompt-caching
-- Cache pricing: https://docs.claude.com/en/docs/build-with-claude/prompt-caching#pricing
-- Messages API reference: https://docs.claude.com/en/api/messages
+- Prompt caching guide: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+- Cache pricing: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing
+- Messages API reference: https://platform.claude.com/docs/en/api/messages
+
+> **Note on thinking and effort.** Claude Haiku 5.5 uses adaptive thinking by default, and thinking tokens count against `max_tokens`. With a small `max_tokens` the model can spend the whole budget thinking and return no `text` block at all. Reasoning is not the point of this exercise, so pass `output_config: { effort: "low" }` and `thinking: { type: "disabled" }` on every call (effort `low` alone is not enough here: with a long system prompt the model still chose to think and used the entire budget; `disabled` is accepted on Haiku 5.5 at effort `high` or below) (and keep reading text by `.type`, not `content[0]`).
 
 ## Your task
 
@@ -58,7 +60,7 @@ The tests verify:
 ```
 savings_pct > 80% → system prompt is well-sized for the TTL
 savings_pct < 20% → cache is not being leveraged; check:
-  - Does the system prompt exceed the 4,096-token threshold?
+  - Does the system prompt exceed the model's minimum cacheable prefix (512 tokens on Haiku 5.5)?
   - Are calls arriving more than 5 minutes apart?
   - Does message order invalidate the cached prefix?
 ```

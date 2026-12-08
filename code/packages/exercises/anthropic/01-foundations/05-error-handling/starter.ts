@@ -1,7 +1,7 @@
 // Docs:
 //   SDK error handling : https://github.com/anthropics/anthropic-sdk-typescript#handling-errors
-//   Rate limits        : https://docs.claude.com/en/api/rate-limits
-//   API ref            : https://docs.claude.com/en/api/messages
+//   Rate limits        : https://platform.claude.com/docs/en/api/rate-limits
+//   API ref            : https://platform.claude.com/docs/en/api/messages
 
 import Anthropic from "@anthropic-ai/sdk";
 import type { Message } from "@anthropic-ai/sdk/resources/messages/messages";
@@ -37,7 +37,7 @@ export async function withRetry<T>(
  *
  *   1. Instancia un cliente Anthropic.
  *   2. Usá `withRetry` para envolver una llamada a Claude Haiku
- *      (`claude-haiku-4-5-20251001`, max_tokens ≤ 200, un user message
+ *      (`claude-haiku-5-5`, max_tokens ≤ 200, un user message
  *      corto pidiendo un saludo).
  *   3. Retorná el Message resultante.
  */

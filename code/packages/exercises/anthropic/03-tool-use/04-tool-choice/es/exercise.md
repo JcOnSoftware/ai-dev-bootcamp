@@ -24,6 +24,8 @@ Este ejercicio hace 4 llamadas secuenciales con el mismo prompt pero diferente
 
 ---
 
+> **Ojo: la elección forzada de herramienta depende del modelo.** `tool_choice: { type: "any" }` y `{ type: "tool", name }` funcionan en Claude Haiku 5.5, que es el que usa este ejercicio. Los modelos grandes más nuevos (por ejemplo Claude Sonnet 5.5 y Claude Opus 5.5) los rechazan con un 400. Si portas este código a uno de ellos, usa `tool_choice: { type: "auto" }` y logra que la llamada a la herramienta sea confiable de otra forma: un prompt `system` claro, `strict: true` en la definición de la herramienta para que los inputs siempre cumplan el schema, o structured outputs (`output_config: { format: ... }`) cuando solo necesitas JSON.
+
 ## Tu tarea
 
 Implementá `run()` que haga 4 llamadas **secuenciales** (no en paralelo) con el
@@ -82,5 +84,5 @@ En cambio, **"no hay bloques `tool_use` en el response"** es el criterio semánt
 
 ## Recursos
 
-- [Tool use — Overview](https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview)
-- [Tool use — Implementación](https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use)
+- [Tool use — Overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [Tool use — Implementación](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)

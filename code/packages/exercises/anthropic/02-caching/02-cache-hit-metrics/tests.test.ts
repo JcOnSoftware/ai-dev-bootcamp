@@ -24,8 +24,8 @@ describe("02-cache-hit-metrics", () => {
 
   describe("cacheStats helper", () => {
     let cacheStats: (usage: CacheUsage, model: string) => CacheStats;
-    const HAIKU = "claude-haiku-4-5-20251001";
-    const SONNET = "claude-sonnet-4-5";
+    const HAIKU = "claude-haiku-5-5";
+    const SONNET = "claude-sonnet-5-5";
 
     beforeAll(async () => {
       // Import the exercise module to grab the named cacheStats export.

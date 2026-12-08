@@ -10,8 +10,8 @@
  * 02-caching/fixtures/long-system-prompt.ts).
  *
  * Source docs:
- *   https://docs.claude.com/en/docs/build-with-claude/prompt-caching
- *   https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview
+ *   https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+ *   https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
  */
 
 export interface Chunk {
@@ -33,7 +33,7 @@ export const DOCS_CHUNKS: Chunk[] = [
     metadata: {
       source: "prompt-caching-docs",
       topic: "prompt-caching-overview",
-      url: "https://docs.claude.com/en/docs/build-with-claude/prompt-caching",
+      url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
     },
   },
 
@@ -43,7 +43,7 @@ export const DOCS_CHUNKS: Chunk[] = [
     metadata: {
       source: "prompt-caching-docs",
       topic: "cache-control",
-      url: "https://docs.claude.com/en/docs/build-with-claude/prompt-caching",
+      url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
     },
   },
 
@@ -53,7 +53,7 @@ export const DOCS_CHUNKS: Chunk[] = [
     metadata: {
       source: "prompt-caching-docs",
       topic: "cache-ttl",
-      url: "https://docs.claude.com/en/docs/build-with-claude/prompt-caching",
+      url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
     },
   },
 
@@ -63,7 +63,7 @@ export const DOCS_CHUNKS: Chunk[] = [
     metadata: {
       source: "prompt-caching-docs",
       topic: "cache-pricing",
-      url: "https://docs.claude.com/en/docs/build-with-claude/prompt-caching",
+      url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
     },
   },
 
@@ -73,7 +73,7 @@ export const DOCS_CHUNKS: Chunk[] = [
     metadata: {
       source: "prompt-caching-docs",
       topic: "cache-keys",
-      url: "https://docs.claude.com/en/docs/build-with-claude/prompt-caching",
+      url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
     },
   },
 
@@ -83,7 +83,7 @@ export const DOCS_CHUNKS: Chunk[] = [
     metadata: {
       source: "prompt-caching-docs",
       topic: "cache-multiple-breakpoints",
-      url: "https://docs.claude.com/en/docs/build-with-claude/prompt-caching",
+      url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
     },
   },
 
@@ -93,7 +93,7 @@ export const DOCS_CHUNKS: Chunk[] = [
     metadata: {
       source: "prompt-caching-docs",
       topic: "cache-usage-tracking",
-      url: "https://docs.claude.com/en/docs/build-with-claude/prompt-caching",
+      url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
     },
   },
 
@@ -105,7 +105,7 @@ export const DOCS_CHUNKS: Chunk[] = [
     metadata: {
       source: "tool-use-docs",
       topic: "tool-use-overview",
-      url: "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview",
+      url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
     },
   },
 
@@ -115,7 +115,7 @@ export const DOCS_CHUNKS: Chunk[] = [
     metadata: {
       source: "tool-use-docs",
       topic: "tool-definition",
-      url: "https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use",
+      url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
     },
   },
 
@@ -125,7 +125,7 @@ export const DOCS_CHUNKS: Chunk[] = [
     metadata: {
       source: "tool-use-docs",
       topic: "tool-loop",
-      url: "https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use",
+      url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
     },
   },
 
@@ -135,7 +135,7 @@ export const DOCS_CHUNKS: Chunk[] = [
     metadata: {
       source: "tool-use-docs",
       topic: "tool-input-schema",
-      url: "https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use",
+      url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
     },
   },
 
@@ -145,7 +145,7 @@ export const DOCS_CHUNKS: Chunk[] = [
     metadata: {
       source: "tool-use-docs",
       topic: "parallel-tools",
-      url: "https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use",
+      url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
     },
   },
 
@@ -155,7 +155,7 @@ export const DOCS_CHUNKS: Chunk[] = [
     metadata: {
       source: "tool-use-docs",
       topic: "tool-description-quality",
-      url: "https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use",
+      url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
     },
   },
 
@@ -165,7 +165,7 @@ export const DOCS_CHUNKS: Chunk[] = [
     metadata: {
       source: "tool-use-docs",
       topic: "tool-result",
-      url: "https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use",
+      url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
     },
   },
 
@@ -175,7 +175,7 @@ export const DOCS_CHUNKS: Chunk[] = [
     metadata: {
       source: "tool-use-docs",
       topic: "tools-with-caching",
-      url: "https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use",
+      url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
     },
   },
 ];

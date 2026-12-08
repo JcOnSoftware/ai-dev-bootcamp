@@ -1,6 +1,6 @@
 // Docs:
-//   Tool use overview:     https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview
-//   Implement tool use:    https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use
+//   Tool use overview:     https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+//   Implement tool use:    https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
 
 import Anthropic from "@anthropic-ai/sdk";
 
@@ -64,7 +64,7 @@ export default async function run() {
 
   // ── Turn 1: prompt Claude to call get_weather for multiple cities ─────────
   const response1 = await client.messages.create({
-    model: "claude-haiku-4-5-20251001",
+    model: "claude-haiku-5-5",
     max_tokens: 512,
     tools: [GET_WEATHER_TOOL],
     tool_choice: { type: "any" },
@@ -92,7 +92,7 @@ export default async function run() {
 
   // ── Turn 2: provide ALL tool results in one message ───────────────────────
   const response2 = await client.messages.create({
-    model: "claude-haiku-4-5-20251001",
+    model: "claude-haiku-5-5",
     max_tokens: 512,
     tools: [GET_WEATHER_TOOL],
     messages: [

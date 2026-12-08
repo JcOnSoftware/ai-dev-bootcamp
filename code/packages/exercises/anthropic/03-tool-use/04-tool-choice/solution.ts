@@ -1,6 +1,6 @@
 // Docs:
-//   Tool use overview:     https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview
-//   Tool choice:           https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use
+//   Tool use overview:     https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+//   Tool choice:           https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
 
 import Anthropic from "@anthropic-ai/sdk";
 
@@ -41,7 +41,7 @@ export const CALCULATE_TOOL: Anthropic.Tool = {
 const tools = [GET_WEATHER_TOOL, CALCULATE_TOOL];
 const userMessage = "What is 12 times 15?";
 const messages: Anthropic.MessageParam[] = [{ role: "user", content: userMessage }];
-const model = "claude-haiku-4-5-20251001";
+const model = "claude-haiku-5-5";
 
 /**
  * Solution: 4 back-to-back calls with different tool_choice values.

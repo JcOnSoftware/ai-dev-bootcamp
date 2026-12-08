@@ -70,5 +70,5 @@ preventing arbitrary strings and making `switch`-based dispatch straightforward.
 
 ## Resources
 
-- [Tool use — Overview](https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview)
-- [Tool use — Implementation](https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use)
+- [Tool use — Overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [Tool use — Implementation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)

@@ -24,9 +24,11 @@ Resultado: con **2 lecturas** dentro de la hora, el TTL extendido ya es más bar
 
 ## Docs y referencias
 
-- Prompt caching guide: https://docs.claude.com/en/docs/build-with-claude/prompt-caching
-- Extended TTL: https://docs.claude.com/en/docs/build-with-claude/prompt-caching#extended-cache-ttl
-- Cache pricing: https://docs.claude.com/en/docs/build-with-claude/prompt-caching#pricing
+- Prompt caching guide: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+- Extended TTL: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#1-hour-cache-duration
+- Cache pricing: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing
+
+> **Nota sobre thinking y effort.** Claude Haiku 5.5 usa adaptive thinking por defecto, y los tokens de razonamiento cuentan contra `max_tokens`. Con un `max_tokens` pequeño el modelo puede gastar todo el presupuesto razonando y no devolver ningún bloque `text`. Razonar no es el objetivo de este ejercicio, así que pasa `output_config: { effort: "low" }` y `thinking: { type: "disabled" }` en cada llamada (el effort `low` por sí solo no basta aquí: con un system prompt largo el modelo igual decidió razonar y consumió todo el presupuesto; `disabled` se acepta en Haiku 5.5 con effort `high` o menor) (y lee el texto por `.type`, no con `content[0]`).
 
 ## Tu tarea
 

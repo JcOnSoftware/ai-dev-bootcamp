@@ -3,7 +3,8 @@
  *
  * LONG_SYSTEM_PROMPT is a ~4,300-token technical document about REST API design
  * best practices. It is intentionally above the Haiku 4.5 prompt-cache
- * threshold of 4,096 tokens so that exercises can observe real cache
+ * threshold of 4,096 tokens (the strictest minimum among current models; Haiku 5.5
+ * and Sonnet 5.5 need only 512) so that exercises can observe real cache
  * creation and cache read events.
  *
  * This file is NOT an exercise -- it has no meta.json, tests.test.ts, or

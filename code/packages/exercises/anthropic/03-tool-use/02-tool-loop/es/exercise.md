@@ -66,5 +66,5 @@ Los tests verifican:
 
 ## Recursos
 
-- [Tool use — Overview](https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview)
-- [Tool use — Implementación](https://docs.claude.com/en/docs/agents-and-tools/tool-use/implement-tool-use)
+- [Tool use — Overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [Tool use — Implementación](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)

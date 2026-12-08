@@ -1,46 +1,41 @@
-# Exercise 02 — Parameters: deterministic vs creative
+# Exercise 02 — Request parameters: length, stopping and effort
 
 ## Concept
 
-The parameters you pass to `messages.create` are not cosmetic — **they change the model's behavior** in ways you have to control depending on your use case.
+The parameters you pass to `messages.create` are not cosmetic — **they change how the model behaves and what you pay**. Four of them matter from day one:
 
-The three that matter from day one:
+1. **`max_tokens`** — a hard cap on output tokens. When the model hits it, it is cut mid-answer and `stop_reason` is `"max_tokens"`. Treat it as a defense against runaway cost, and **always check `stop_reason`**: a truncated answer looks like a normal one.
+2. **`stop_sequences`** — strings that make the model stop as soon as it would emit them. The match is NOT included in the output, `stop_reason` becomes `"stop_sequence"` and `response.stop_sequence` tells you which one fired. Useful for delimiters and structured formats.
+3. **`system`** — instructions about role, tone and format, kept apart from the user's message.
+4. **`output_config.effort`** (`"low" | "medium" | "high" | "xhigh" | "max"`) — how much work the model puts into the answer. Claude Haiku 5.5 uses **adaptive thinking by default** (default effort: `medium`), so it decides when to reason before answering. Lower effort means fewer thinking tokens, lower latency and lower cost; higher effort is for harder problems.
 
-1. **`temperature`** (0.0 to 1.0) — controls randomness of token sampling.
-   - `0` → **deterministic**. Same input, same (or nearly same) output. What you want for structured extraction, parsing, classification, or any task where the answer is "right or wrong".
-   - `0.7 - 1.0` → **creative**. Output varies between runs. What you want for brainstorming, marketing copy, content variations.
-   - `0.3 - 0.6` → gray zone. Avoid it until you know WHY.
+**Why no `temperature`, `top_p` or `top_k`?** Older tutorials (including the previous version of this exercise) used `temperature: 0` for "deterministic" and `0.9` for "creative". Current models and the current API version **reject these sampling parameters with a 400 error**, even at their default value. There is no replacement setting: you steer the output with the prompt, `system`, and `effort`, not by tuning the sampler. If you port old code, delete them.
 
-2. **`top_p`** (0.0 to 1.0) — alternative sampling (nucleus sampling). **Use ONE of the two**: temperature OR top_p, not both. The v1 convention is to use `temperature` — it's more intuitive.
-
-3. **`max_tokens`** — hard limit on output tokens. You used it in exercise 01, but here treat it as **defense against runaway cost**. A buggy loop could make the model generate thousands of tokens; `max_tokens` covers you.
-
-**The important point**: there is no universal "correct value". There's the correct value FOR YOUR USE CASE. The same model with temp=0 is an extraction machine; with temp=0.9 it's a brainstorm partner. Same code, different product.
+Thinking tokens are billed as output tokens and count against `max_tokens`. That is why a very small `max_tokens` combined with a high effort can leave you with no text at all. And response `content` can contain `thinking` blocks before the `text` block, so **find the text block by `.type`** instead of assuming `content[0]`.
 
 ## Docs & references
 
-1. **Messages API reference** — all params (`temperature`, `top_p`, `top_k`, `stop_sequences`, `system`, etc.):
-   → https://docs.claude.com/en/api/messages
-2. **SDK README (TypeScript)** — how to pass multiple params to the call:
+1. **Messages API reference** — `max_tokens`, `stop_sequences`, `system`, `stop_reason`:
+   → https://platform.claude.com/docs/en/api/messages
+2. **Effort** — what `output_config.effort` does and how it interacts with thinking:
+   → https://platform.claude.com/docs/en/build-with-claude/effort
+3. **SDK README (TypeScript)** — how to pass params to the call:
    → https://github.com/anthropics/anthropic-sdk-typescript
-3. **Models overview** — each model has its own `max_tokens` ceiling:
-   → https://docs.claude.com/en/docs/about-claude/models/overview
+4. **Models overview** — model IDs, max output and pricing:
+   → https://platform.claude.com/docs/en/models/overview
 
 > Tip: the SDK ships TS types. Hover over the object you pass to `messages.create` — you'll see every optional param typed.
 
 ## Your task
 
-Open `starter.ts`. There's a `run` function that must make **TWO calls** to Claude Haiku:
+Open `starter.ts`. The `run` function must make **FOUR calls** to `claude-haiku-5-5`:
 
-1. **Deterministic call**: `temperature: 0`. Message: ask the model to extract structured information (e.g. "extract the name and email from the following text: 'My name is Juan and my email is juan@example.com'").
+1. **`truncated`**: pass a `system` prompt and a small `max_tokens` (≤ 50) while asking for a long answer, so the model is cut off. Use `output_config: { effort: "low" }` so no tokens are spent on thinking.
+2. **`stopped`**: pass `stop_sequences: ["5"]` and ask the model to count from 1 to 10 with digits separated by commas. It should stop before the `5`.
+3. **`lowEffort`**: ask a small reasoning question (for example, the bat-and-ball problem) with `output_config: { effort: "low" }`.
+4. **`highEffort`**: ask the SAME question with `output_config: { effort: "high" }`. Use a roomy `max_tokens` (a few thousand) so thinking never starves the answer.
 
-2. **Creative call**: `temperature >= 0.7`. Message: ask for something that requires creativity (e.g. "Write 3 creative titles for an article about artificial intelligence").
-
-Both calls must:
-- Use a Haiku model (see "Model IDs" in docs).
-- Pass a reasonable `max_tokens` (≤ 300).
-
-Return an object `{ deterministic, creative }` with both responses.
+Do **not** send `temperature`, `top_p` or `top_k`. Return `{ truncated, stopped, lowEffort, highEffort }`.
 
 ## How to verify
 
@@ -50,21 +45,17 @@ aidev verify 02-params
 ```
 
 The tests check:
-- You made exactly TWO API calls.
-- At least one call has `temperature === 0` (deterministic).
-- At least one call has `temperature >= 0.7` (creative).
-- Both used a Claude Haiku model.
-- Both passed `max_tokens` between 1 and 500.
-- Each call has a `user` message with non-empty content.
-- Both responses came back with at least one text block.
+- You made exactly FOUR API calls, all with a Claude Haiku model.
+- None of them sends `temperature`, `top_p` or `top_k`.
+- One call has `max_tokens ≤ 50` and ended with `stop_reason: "max_tokens"`.
+- One call uses a `system` prompt.
+- One call uses `stop_sequences` and ended with `stop_reason: "stop_sequence"`.
+- One call uses effort `low` and another effort `high`.
+- Every call has a non-empty `user` message and reports token usage.
+- The effort calls returned a text block.
 
 ## Extra concept (optional)
 
-Once tests pass, try running the exercise **twice in a row** and compare the responses:
+Print `usage.output_tokens` and `usage.output_tokens_details.thinking_tokens` for `lowEffort` and `highEffort`. On an easy question the difference is small, because adaptive thinking only reasons when it decides it needs to. Try a harder question and compare cost and latency.
 
-- The `deterministic` should be equal or near-identical across runs.
-- The `creative` should vary.
-
-That's `temperature` in action. It's not magic — the model is literally sampling differently from the probability distribution.
-
-Bonus: look at the `usage` object of each call. Which one cost more? Why? (Hint: it's not the temperature.)
+Another experiment: set `max_tokens: 30` together with `effort: "high"` on a hard question. Look at `stop_reason` and at which block types came back.
