@@ -15,7 +15,7 @@ import type { ChatCompletion } from "openai/resources/chat/completions";
  *        - Call 1: tool_choice: "auto"     → model decides
  *        - Call 2: tool_choice: "required" → model MUST call a tool
  *        - Call 3: tool_choice: "none"     → model must NOT call any tool
- *      Use model "gpt-4.1-nano", max_completion_tokens: 256 for all three.
+ *      Use model "gpt-6-luna", reasoning_effort: "none", max_completion_tokens: 256 for all three.
  *   5. Return { autoResult, requiredResult, noneResult }.
  */
 export default async function run(): Promise<{

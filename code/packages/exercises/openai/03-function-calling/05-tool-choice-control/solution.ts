@@ -36,7 +36,8 @@ export default async function run(): Promise<{
 
   // Call 1: auto — model decides whether to call a tool
   const autoResult = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 256,
     messages,
     tools,
@@ -45,7 +46,8 @@ export default async function run(): Promise<{
 
   // Call 2: required — model MUST call a tool
   const requiredResult = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 256,
     messages,
     tools,
@@ -54,7 +56,8 @@ export default async function run(): Promise<{
 
   // Call 3: none — model must NOT call any tool
   const noneResult = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 256,
     messages,
     tools,

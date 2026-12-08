@@ -30,13 +30,15 @@ for await (const chunk of stream) {
 
 1. Abrí `starter.ts`.
 2. Creá un cliente OpenAI y llamá a `client.chat.completions.create` con:
-   - `model: "gpt-4.1-nano"`
+   - `model: "gpt-6-luna"`
    - `max_completion_tokens: 128`
    - `messages: [{ role: "user", content: "Count from 1 to 5, one number per line." }]`
    - `stream: true`
    - `stream_options: { include_usage: true }`
 3. Iterá sobre el stream con `for await` y recolectá los deltas de contenido no vacíos en un array `chunks: string[]`.
 4. Retorná `{ chunks, fullText: chunks.join("") }`.
+
+> **Nota — modelo de razonamiento:** `gpt-6-luna` es un modelo de razonamiento. Los tokens de razonamiento ocultos cuentan contra `max_completion_tokens`, así que con un tope pequeño la respuesta visible puede llegar vacía con `finish_reason: "length"`. Pasa `reasoning_effort: "none"` en cada llamada para obtener respuestas directas, baratas y rápidas.
 
 ## Cómo verificar
 

@@ -51,7 +51,8 @@ export default async function run(): Promise<{ results: GuardrailResult[] }> {
 
     // Call the API for non-blocked prompts
     const apiResponse = await client.chat.completions.create({
-      model: "gpt-4.1-nano",
+      model: "gpt-6-luna",
+      reasoning_effort: "none",
       max_completion_tokens: 150,
       messages: [{ role: "user", content: prompt }],
     });

@@ -155,7 +155,7 @@ aidev next                  # jump to your next incomplete exercise
 
 Exercises use the cheapest models by default:
 - **Anthropic**: Claude Haiku — full bootcamp well under $0.10
-- **OpenAI**: gpt-4.1-nano — full bootcamp well under $0.10
+- **OpenAI**: gpt-6-luna — full bootcamp well under $0.10
 - **Google (Gemini)**: gemini-2.5-flash-lite — same tier ($0.10 in / $0.40 out per 1M tokens)
 - Voyage embeddings (Anthropic Track 04): free tier covers learner usage ($0)
 - Every `aidev run` prints exact tokens and cost estimate

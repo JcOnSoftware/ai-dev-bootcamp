@@ -25,6 +25,8 @@ This pattern is essential in enterprise RAG applications where traceability matt
 5. Extract citations from the answer text using the regex `/\[Source \d+\]/g`.
 6. Return `{ answer, citations }` where `citations` is the array of matched strings.
 
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers.
+
 ## How to verify
 
 ```bash

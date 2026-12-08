@@ -17,7 +17,7 @@ interface Scores {
  * TODO:
  *   1. Create an OpenAI client.
  *   2. Make call 1 — the answer call:
- *        - model: "gpt-4.1-nano"
+ *        - model: "gpt-6-luna", reasoning_effort: "none"
  *        - max_completion_tokens: 300
  *        - messages: [
  *            { role: "system", content: "You are a helpful assistant. Answer concisely and accurately." },
@@ -25,7 +25,7 @@ interface Scores {
  *          ]
  *      Save the answer text: response.choices[0].message.content
  *   3. Make call 2 — the scorer call:
- *        - model: "gpt-4.1-nano"
+ *        - model: "gpt-6-luna", reasoning_effort: "none"
  *        - max_completion_tokens: 300
  *        - messages: [
  *            {

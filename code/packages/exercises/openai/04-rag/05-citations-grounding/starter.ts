@@ -11,7 +11,7 @@ import OpenAI from "openai";
  *   2. Embed all chunks + the QUERY in one embeddings call.
  *   3. Find top 2 relevant chunks.
  *   4. Call chat.completions.create() with:
- *        - model: "gpt-4.1-nano"
+ *        - model: "gpt-6-luna", reasoning_effort: "none"
  *        - max_completion_tokens: 300
  *        - system: "You are a helpful assistant. Answer using only the provided context.
  *                   Always cite your sources using [Source N] format where N is the source number."

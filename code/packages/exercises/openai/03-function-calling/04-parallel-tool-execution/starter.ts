@@ -21,7 +21,7 @@ function fakeGetWeather(location: string): { location: string; temperature: numb
  *   2. Define a single `get_weather(location: string)` tool.
  *   3. Start messages with: [{ role: "user", content: "What's the weather in Tokyo, London, and New York?" }]
  *   4. Make the FIRST API call with:
- *        - model: "gpt-4.1-nano", max_completion_tokens: 512
+ *        - model: "gpt-6-luna", reasoning_effort: "none", max_completion_tokens: 512
  *        - parallel_tool_calls: true
  *   5. Push the assistant message into messages.
  *   6. Execute ALL tool_calls (the model may request 3 at once). For each:

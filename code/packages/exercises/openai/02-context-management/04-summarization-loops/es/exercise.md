@@ -34,7 +34,9 @@ La ventaja sobre truncar es que no perdés información importante — la compri
    Guardá esto como `finalResponse`.
 7. Retorná `{ summary, finalResponse }`.
 
-Usá `model: "gpt-4.1-nano"`, `max_completion_tokens: 128` (y 64 para la llamada de resumen).
+Usá `model: "gpt-6-luna"`, `max_completion_tokens: 128` (y 64 para la llamada de resumen).
+
+> **Nota — modelo de razonamiento:** `gpt-6-luna` es un modelo de razonamiento. Los tokens de razonamiento ocultos cuentan contra `max_completion_tokens`, así que con un tope pequeño la respuesta visible puede llegar vacía con `finish_reason: "length"`. Pasa `reasoning_effort: "none"` en cada llamada para obtener respuestas directas, baratas y rápidas.
 
 ## Cómo verificar
 
@@ -47,7 +49,7 @@ Los tests verifican:
 - `summary` es un string no vacío
 - `summary` es razonablemente corto (< 500 caracteres) — es "una oración"
 - `finalResponse` tiene contenido
-- Todas las llamadas usan `gpt-4.1-nano`
+- Todas las llamadas usan `gpt-6-luna`
 
 ## Concepto extra (opcional)
 

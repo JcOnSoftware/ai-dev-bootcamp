@@ -39,6 +39,8 @@ User: "Find a laptop under $1000 in stock"
 8. When the loop ends: save the last assistant message content as `finalSummary`.
 9. Return `{ cartItems, totalSteps, finalSummary }`.
 
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers; Chat Completions only allows function calling with this model when `reasoning_effort` is `"none"`.
+
 ## How to verify
 
 ```bash

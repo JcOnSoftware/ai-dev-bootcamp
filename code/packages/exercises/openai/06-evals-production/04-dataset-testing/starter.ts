@@ -28,7 +28,7 @@ interface EvalResult {
  *          { prompt: "What is the capital of Brazil?", expectedContains: ["Brasilia", "Brasília"] },
  *        ]
  *   3. For each entry, call client.chat.completions.create:
- *        - model: "gpt-4.1-nano"
+ *        - model: "gpt-6-luna", reasoning_effort: "none"
  *        - max_completion_tokens: 100
  *        - messages: [{ role: "user", content: entry.prompt }]
  *   4. Extract the output text.

@@ -30,12 +30,14 @@ Using `Promise.all` to execute tools concurrently is the correct practice: if ea
 2. Create an OpenAI client.
 3. Define the `get_weather(location: string)` tool.
 4. Start messages with: `"What's the weather in Tokyo, London, and New York?"`
-5. Make the **first API call** with `model: "gpt-4.1-nano"`, `max_completion_tokens: 512`, and `parallel_tool_calls: true`.
+5. Make the **first API call** with `model: "gpt-6-luna"`, `max_completion_tokens: 512`, and `parallel_tool_calls: true`.
 6. Save all `tool_calls` from the response.
 7. Execute **ALL** of them concurrently with `Promise.all`, calling `fakeGetWeather` for each.
 8. Push a `role: "tool"` message per result.
 9. Make the **second API call** with the updated messages.
 10. Return `{ toolCallCount: toolCalls.length, response: finalResponse }`.
+
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers; Chat Completions only allows function calling with this model when `reasoning_effort` is `"none"`.
 
 ## How to verify
 

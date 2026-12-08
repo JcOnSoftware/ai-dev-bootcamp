@@ -34,7 +34,9 @@ The advantage over truncation is that you don't lose important information — y
    Save this as `finalResponse`.
 7. Return `{ summary, finalResponse }`.
 
-Use `model: "gpt-4.1-nano"`, `max_completion_tokens: 128` (and 64 for the summarization call).
+Use `model: "gpt-6-luna"`, `max_completion_tokens: 128` (and 64 for the summarization call).
+
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers.
 
 ## How to verify
 
@@ -47,7 +49,7 @@ Tests check:
 - `summary` is a non-empty string
 - `summary` is reasonably short (< 500 characters) — it's "one sentence"
 - `finalResponse` has content
-- All calls use `gpt-4.1-nano`
+- All calls use `gpt-6-luna`
 
 ## Extra concept (optional)
 

@@ -25,10 +25,12 @@ This pattern solves one of the most common problems with LLMs: **hallucination**
 3. Embed all chunks and the query in a single call to `client.embeddings.create()`.
 4. Compute cosine similarity between the query and each chunk. Pick the **top 2**.
 5. Call `client.chat.completions.create()` with:
-   - `model`: `"gpt-4.1-nano"`
+   - `model`: `"gpt-6-luna"`
    - `max_completion_tokens`: 256
    - `messages`: system with `"Answer using only the provided context."` + user with the query and chunks as context
 6. Return `{ query: QUERY, context: topChunks, answer }`.
+
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers.
 
 ## How to verify
 

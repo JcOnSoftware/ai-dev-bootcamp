@@ -9,7 +9,7 @@ import type { ChatCompletion } from "openai/resources/chat/completions";
  * TODO:
  *   1. Create an OpenAI client.
  *   2. Call client.chat.completions.create with:
- *        - model: "gpt-4.1-nano"
+ *        - model: "gpt-6-luna", reasoning_effort: "none"
  *        - max_completion_tokens: 50   ← intentionally small
  *        - messages: [{ role: "user", content: "Write a detailed essay about the history of computing." }]
  *   3. Read response.choices[0].finish_reason

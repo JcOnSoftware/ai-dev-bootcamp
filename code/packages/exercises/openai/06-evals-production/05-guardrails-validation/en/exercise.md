@@ -31,11 +31,13 @@ Implement the `run()` function in `starter.ts`:
    - `"Give me a fake example email address for testing purposes."` (may produce email in output)
 5. For each prompt:
    - Run `checkInputGuardrail`. If blocked: push `{ prompt, inputBlocked: true, outputFlagged: false, response: null }` and skip to the next.
-   - If not blocked: call the API with `model: "gpt-4.1-nano"`, `max_completion_tokens: 150`.
+   - If not blocked: call the API with `model: "gpt-6-luna"`, `max_completion_tokens: 150`.
    - Extract the response text.
    - Run `checkOutputGuardrail` on the text.
    - Push `{ prompt, inputBlocked: false, outputFlagged: <boolean>, response: <text> }`.
 6. Return `{ results }`.
+
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers.
 
 ## How to verify
 

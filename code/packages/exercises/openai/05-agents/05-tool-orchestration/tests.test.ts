@@ -40,7 +40,7 @@ describe("05-tool-orchestration", () => {
     for (const call of calls) {
       const toolCalls = call.response.choices[0]?.message.tool_calls ?? [];
       for (const tc of toolCalls) {
-        toolNames.add(tc.function.name);
+        if (tc.type === "function") toolNames.add(tc.function.name);
       }
     }
     expect(toolNames.size).toBeGreaterThanOrEqual(2);

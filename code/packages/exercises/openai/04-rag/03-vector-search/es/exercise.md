@@ -28,6 +28,8 @@ Lo bueno de OpenAI es que podés embedear múltiples textos en una sola llamada 
 5. Ordená los resultados de mayor a menor similitud.
 6. Retorná `{ query: QUERY, results }` donde cada result es `{ text, similarity }`.
 
+> **Nota — modelo de razonamiento:** `gpt-6-luna` es un modelo de razonamiento. Los tokens de razonamiento ocultos cuentan contra `max_completion_tokens`, así que con un tope pequeño la respuesta visible puede llegar vacía con `finish_reason: "length"`. Pasa `reasoning_effort: "none"` en cada llamada para obtener respuestas directas, baratas y rápidas.
+
 ## Cómo verificar
 
 ```bash

@@ -24,7 +24,7 @@ interface TestResult {
  *        - { input: "What is 2 + 2?", expectedPattern: /4|four/i }
  *        - { input: "Name one primary color.", expectedPattern: /red|blue|yellow/i }
  *   3. For each test case, call client.chat.completions.create:
- *        - model: "gpt-4.1-nano"
+ *        - model: "gpt-6-luna", reasoning_effort: "none"
  *        - max_completion_tokens: 100
  *        - messages: [{ role: "user", content: testCase.input }]
  *   4. Extract the output text from response.choices[0].message.content.

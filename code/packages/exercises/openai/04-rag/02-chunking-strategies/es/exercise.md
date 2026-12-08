@@ -29,6 +29,8 @@ Este ejercicio es **puro algoritmo** — no hay llamada a la API. Es fundamental
 3. Llamá a `chunkText(SAMPLE_TEXT, 200, 50)`.
 4. Retorná `{ chunks, chunkCount }` donde `chunkCount === chunks.length`.
 
+> **Nota — modelo de razonamiento:** `gpt-6-luna` es un modelo de razonamiento. Los tokens de razonamiento ocultos cuentan contra `max_completion_tokens`, así que con un tope pequeño la respuesta visible puede llegar vacía con `finish_reason: "length"`. Pasa `reasoning_effort: "none"` en cada llamada para obtener respuestas directas, baratas y rápidas.
+
 ## Cómo verificar
 
 ```bash

@@ -39,6 +39,22 @@ describe("estimateCost", () => {
     expect(parseFloat(result!.slice(2))).toBeGreaterThan(parseFloat(sonnet!.slice(2)));
   });
 
+  it("prices gpt-6-luna at $0.10 input / $0.50 output per 1M tokens", () => {
+    const result = estimateCost("gpt-6-luna", {
+      input_tokens: 1_000_000,
+      output_tokens: 1_000_000,
+    });
+    expect(result).toBe("~$0.6000");
+  });
+
+  it("prices gpt-5.4-nano at $0.20 input / $1.25 output per 1M tokens", () => {
+    const result = estimateCost("gpt-5.4-nano", {
+      input_tokens: 1_000_000,
+      output_tokens: 1_000_000,
+    });
+    expect(result).toBe("~$1.4500");
+  });
+
   it("returns null for an unknown model", () => {
     const result = estimateCost("gpt-9000-turbo", {
       input_tokens: 1_000,

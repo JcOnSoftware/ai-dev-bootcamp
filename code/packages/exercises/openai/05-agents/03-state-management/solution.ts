@@ -49,7 +49,8 @@ export default async function run(): Promise<{ notes: string[]; turnCount: numbe
 
   while (true) {
     const response = await client.chat.completions.create({
-      model: "gpt-4.1-nano",
+      model: "gpt-6-luna",
+      reasoning_effort: "none",
       max_completion_tokens: 512,
       messages,
       tools,
@@ -65,6 +66,7 @@ export default async function run(): Promise<{ notes: string[]; turnCount: numbe
     if (choice.finish_reason === "tool_calls" && choice.message.tool_calls) {
       turnCount++;
       for (const toolCall of choice.message.tool_calls) {
+        if (toolCall.type !== "function") continue;
         const args = JSON.parse(toolCall.function.arguments) as {
           action: "add_note" | "list_notes";
           text?: string;

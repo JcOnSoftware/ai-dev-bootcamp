@@ -23,7 +23,7 @@ function fakeGetWeather(_location: string): { temperature: number; condition: st
  *   2. Build a messages array starting with:
  *        [{ role: "user", content: "What's the weather in Buenos Aires?" }]
  *   3. Define a `get_weather` tool with parameter `location` (string, required).
- *   4. Make the FIRST API call with model "gpt-4.1-nano", max_completion_tokens: 512,
+ *   4. Make the FIRST API call with model "gpt-6-luna", reasoning_effort: "none", max_completion_tokens: 512,
  *      the messages array, and tools.
  *   5. Push the assistant message into the messages array.
  *   6. For each tool_call in assistantMessage.tool_calls:

@@ -22,17 +22,19 @@ Implement the `run()` function in `starter.ts`:
 
 1. Create an OpenAI client with `new OpenAI()`.
 2. **Call 1 — the answer**: ask the model to answer a technical question.
-   - `model`: `"gpt-4.1-nano"`, `max_completion_tokens`: `300`
+   - `model`: `"gpt-6-luna"`, `max_completion_tokens`: `300`
    - System: `"You are a helpful assistant. Answer concisely and accurately."`
    - User: `"What are the main benefits of TypeScript over JavaScript?"`
    - Save the text: `response.choices[0].message.content`
 3. **Call 2 — the scorer**: evaluate the answer on multiple dimensions.
-   - `model`: `"gpt-4.1-nano"`, `max_completion_tokens`: `300`
+   - `model`: `"gpt-6-luna"`, `max_completion_tokens`: `300`
    - System: `"You are an expert evaluator. Score the following answer on these criteria (1-5 each): relevance, accuracy, tone. Also provide an overall score and brief feedback."`
    - User: `"Question: What are the main benefits of TypeScript over JavaScript?\n\nAnswer: " + <text from call 1>`
    - `response_format: { type: "json_schema" }` with schema having `relevance`, `accuracy`, `tone`, `overall` (all `number`) and `feedback` (`string`), all required, `strict: true`.
 4. Parse the JSON from call 2.
 5. Return `{ answer: <text from call 1>, scores: <parsed object> }`.
+
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers.
 
 ## How to verify
 

@@ -24,8 +24,8 @@ describe("01-context-window-limits", () => {
     expect(calls).toHaveLength(1);
   });
 
-  test("uses gpt-4.1-nano", () => {
-    expect(lastCall?.request.model).toBe("gpt-4.1-nano");
+  test("uses gpt-6-luna", () => {
+    expect(lastCall?.request.model).toBe("gpt-6-luna");
   });
 
   test("sets max_completion_tokens to 50", () => {

@@ -35,6 +35,8 @@ if (b === 0) return { error: "Error: division by zero" };
    - Push the result into a `results` array.
 6. Return `{ results, hadError }`.
 
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers; Chat Completions only allows function calling with this model when `reasoning_effort` is `"none"`.
+
 ## How to verify
 
 ```bash

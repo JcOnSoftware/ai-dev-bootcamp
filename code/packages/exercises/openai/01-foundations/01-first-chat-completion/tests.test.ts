@@ -22,12 +22,12 @@ describe("01-first-chat-completion", () => {
     expect(calls).toHaveLength(1);
   });
 
-  test("uses a GPT model (gpt-4.1-nano preferred)", () => {
+  test("uses a GPT model (gpt-6-luna preferred)", () => {
     const model = lastCall?.request.model ?? "";
     expect(model).toMatch(/^gpt-/);
-    if (!model.includes("nano")) {
+    if (!model.includes("luna")) {
       console.warn(
-        `[hint] You used '${model}'. gpt-4.1-nano is cheapest for this exercise — try it next time.`,
+        `[hint] You used '${model}'. gpt-6-luna is cheapest for this exercise — try it next time.`,
       );
     }
   });

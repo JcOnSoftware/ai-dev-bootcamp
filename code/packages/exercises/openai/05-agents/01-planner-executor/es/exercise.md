@@ -27,12 +27,12 @@ while (true) {
 ## Tu tarea
 
 1. Abrí `starter.ts`.
-2. Creá un cliente OpenAI y un array `messages` con: `{ role: "user", content: "How many seconds are in 3.5 hours?" }`.
+2. Creá un cliente OpenAI y un array `messages` con: `{ role: "user", content: "How many seconds are in 3.5 hours? First use search_web to look up how many seconds are in one hour, then use calculate to do the math." }`.
 3. Definí dos tools:
    - `search_web(query: string)` — busca información en la web.
    - `calculate(expression: string)` — evalúa una expresión matemática.
 4. Implementá el agent loop con un `while (true)`:
-   - Llamá a la API con `model: "gpt-4.1-nano"`, `max_completion_tokens: 512`.
+   - Llamá a la API con `model: "gpt-6-luna"`, `max_completion_tokens: 512`.
    - Pushá el mensaje del asistente a `messages`.
    - Si `finish_reason === "stop"`: guardá el contenido como `finalAnswer` y salí del loop.
    - Si `finish_reason === "tool_calls"`:
@@ -40,6 +40,10 @@ while (true) {
      - Para cada tool call: ejecutá `fakeSearchWeb` o `fakeCalculate` según el nombre.
      - Pushá `{ role: "tool", tool_call_id, content: JSON.stringify(result) }` por cada resultado.
 5. Retorná `{ steps, finalAnswer }`.
+
+El prompt pide explícitamente usar las herramientas: un modelo moderno suele poder resolver esta aritmética directamente, y el ejercicio necesita al menos un viaje de ida y vuelta con una herramienta.
+
+> **Nota — modelo de razonamiento:** `gpt-6-luna` es un modelo de razonamiento. Los tokens de razonamiento ocultos cuentan contra `max_completion_tokens`, así que con un tope pequeño la respuesta visible puede llegar vacía con `finish_reason: "length"`. Pasa `reasoning_effort: "none"` en cada llamada para obtener respuestas directas, baratas y rápidas; Chat Completions solo permite function calling con este modelo cuando `reasoning_effort` es `"none"`.
 
 ## Cómo verificar
 

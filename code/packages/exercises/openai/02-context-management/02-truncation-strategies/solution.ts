@@ -40,7 +40,8 @@ export default async function run(): Promise<{
   const truncatedCount = truncatedMessages.length;
 
   const response = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 128,
     messages: truncatedMessages,
   });

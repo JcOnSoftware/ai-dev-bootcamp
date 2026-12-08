@@ -18,7 +18,8 @@ export default async function run(): Promise<{ answer: string; scores: Scores }>
 
   // Call 1: generate the answer we want to evaluate
   const answerResponse = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 300,
     messages: [
       {
@@ -36,7 +37,8 @@ export default async function run(): Promise<{ answer: string; scores: Scores }>
 
   // Call 2: multi-criteria scoring with structured output
   const scorerResponse = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 300,
     messages: [
       {

@@ -44,7 +44,8 @@ export default async function run(): Promise<ChatCompletion> {
 
   // First call — model requests tool
   const firstResponse = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 512,
     messages,
     tools,
@@ -56,6 +57,7 @@ export default async function run(): Promise<ChatCompletion> {
   // Execute each tool call and append results
   if (assistantMessage.tool_calls) {
     for (const toolCall of assistantMessage.tool_calls) {
+      if (toolCall.type !== "function") continue;
       const args = JSON.parse(toolCall.function.arguments) as { location: string };
       const result = fakeGetWeather(args.location);
 
@@ -69,7 +71,8 @@ export default async function run(): Promise<ChatCompletion> {
 
   // Second call — model produces final answer
   const finalResponse = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 512,
     messages,
     tools,

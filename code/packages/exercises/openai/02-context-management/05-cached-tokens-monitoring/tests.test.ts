@@ -38,10 +38,10 @@ describe("05-cached-tokens-monitoring", () => {
     }
   });
 
-  test("captured call(s) use gpt-4.1-nano", () => {
-    expect(calls[0]?.request.model).toBe("gpt-4.1-nano");
+  test("captured call(s) use gpt-6-luna", () => {
+    expect(calls[0]?.request.model).toBe("gpt-6-luna");
     if (calls.length >= 2) {
-      expect(calls[1]?.request.model).toBe("gpt-4.1-nano");
+      expect(calls[1]?.request.model).toBe("gpt-6-luna");
     }
   });
 

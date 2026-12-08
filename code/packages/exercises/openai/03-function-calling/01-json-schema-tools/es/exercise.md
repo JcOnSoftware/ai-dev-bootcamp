@@ -26,7 +26,7 @@ const toolCall = response.choices[0].message.tool_calls?.[0];
 1. Abrí `starter.ts`.
 2. Creá un cliente OpenAI.
 3. Llamá a `client.chat.completions.create` con:
-   - `model: "gpt-4.1-nano"`, `max_completion_tokens: 256`
+   - `model: "gpt-6-luna"`, `max_completion_tokens: 256`
    - `messages: [{ role: "user", content: "What's the weather in Tokyo?" }]`
    - `tools`: un array con una sola tool de tipo `"function"` llamada `get_weather`
      - `description`: `"Get the current weather for a location"`
@@ -34,6 +34,8 @@ const toolCall = response.choices[0].message.tool_calls?.[0];
        - `location` (string, requerido): ciudad y país
        - `unit` (string, enum `["celsius", "fahrenheit"]`): unidad de temperatura
 4. Retorná la respuesta directamente. **No ejecutes la tool todavía.**
+
+> **Nota — modelo de razonamiento:** `gpt-6-luna` es un modelo de razonamiento. Los tokens de razonamiento ocultos cuentan contra `max_completion_tokens`, así que con un tope pequeño la respuesta visible puede llegar vacía con `finish_reason: "length"`. Pasa `reasoning_effort: "none"` en cada llamada para obtener respuestas directas, baratas y rápidas.
 
 ## Cómo verificar
 

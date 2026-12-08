@@ -26,6 +26,8 @@ This operation is the foundation of any RAG system: first you generate embedding
    - `embeddings`: the `response.data` array (each item has `embedding`, `index`, `object`)
    - `dimensions`: the length of the first vector (`response.data[0].embedding.length`)
 
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers.
+
 ## How to verify
 
 ```bash

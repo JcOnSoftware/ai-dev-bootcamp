@@ -2,8 +2,8 @@
   "id": "03-output-scoring",
   "track": "06-evals-production",
   "title": "Multi-criteria output scoring",
-  "version": "1.0.0",
-  "valid_until": "2026-10-16",
+  "version": "1.1.0",
+  "valid_until": "2027-06-30",
   "concepts": [
     "multi-criteria",
     "structured-scoring",
@@ -13,7 +13,7 @@
   "requires": [
     "02-regression-testing"
   ],
-  "model_cost_hint": "~$0.0002 per verify run (2 calls, gpt-4.1-nano)",
+  "model_cost_hint": "~$0.0002 per verify run (2 calls, gpt-6-luna)",
   "locales": [
     "es",
     "en"

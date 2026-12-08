@@ -27,12 +27,12 @@ while (true) {
 ## Your task
 
 1. Open `starter.ts`.
-2. Create an OpenAI client and a `messages` array with: `{ role: "user", content: "How many seconds are in 3.5 hours?" }`.
+2. Create an OpenAI client and a `messages` array with: `{ role: "user", content: "How many seconds are in 3.5 hours? First use search_web to look up how many seconds are in one hour, then use calculate to do the math." }`.
 3. Define two tools:
    - `search_web(query: string)` — searches for information on the web.
    - `calculate(expression: string)` — evaluates a math expression.
 4. Implement the agent loop with `while (true)`:
-   - Call the API with `model: "gpt-4.1-nano"`, `max_completion_tokens: 512`.
+   - Call the API with `model: "gpt-6-luna"`, `max_completion_tokens: 512`.
    - Push the assistant message into `messages`.
    - If `finish_reason === "stop"`: save the content as `finalAnswer` and break.
    - If `finish_reason === "tool_calls"`:
@@ -40,6 +40,10 @@ while (true) {
      - For each tool call: run `fakeSearchWeb` or `fakeCalculate` based on the name.
      - Push `{ role: "tool", tool_call_id, content: JSON.stringify(result) }` for each result.
 5. Return `{ steps, finalAnswer }`.
+
+The prompt explicitly asks for tool use: a modern model can often answer this arithmetic directly, and the exercise needs at least one tool round-trip.
+
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers; Chat Completions only allows function calling with this model when `reasoning_effort` is `"none"`.
 
 ## How to verify
 

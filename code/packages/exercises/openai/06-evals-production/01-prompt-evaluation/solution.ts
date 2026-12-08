@@ -14,7 +14,8 @@ export default async function run(): Promise<{
 
   // Call 1: the subject — what we are evaluating
   const subjectResponse = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 300,
     messages: [
       { role: "user", content: "Explain recursion to a 5-year-old." },
@@ -25,7 +26,8 @@ export default async function run(): Promise<{
 
   // Call 2: the judge — grades the subject's output
   const judgeResponse = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 256,
     messages: [
       {

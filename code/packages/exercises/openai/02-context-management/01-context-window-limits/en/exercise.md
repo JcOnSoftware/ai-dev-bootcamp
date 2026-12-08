@@ -28,12 +28,14 @@ const finishReason = response.choices[0].finish_reason;
 
 1. Open `starter.ts`.
 2. Create an OpenAI client and call `client.chat.completions.create` with:
-   - `model: "gpt-4.1-nano"`
+   - `model: "gpt-6-luna"`
    - `max_completion_tokens: 50` — intentionally small to force truncation
    - A user message: `"Write a detailed essay about the history of computing."`
 3. Read `response.choices[0].finish_reason`.
 4. Compute `wasTruncated = (finishReason === "length")`.
 5. Return `{ response, finishReason, wasTruncated }`.
+
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers.
 
 ## How to verify
 
@@ -43,7 +45,7 @@ aidev verify 01-context-window-limits
 
 Tests check:
 - Exactly 1 API call is made
-- The request uses `gpt-4.1-nano`
+- The request uses `gpt-6-luna`
 - `max_completion_tokens` is `50`
 - `finishReason` is `"length"`
 - `wasTruncated` is `true`

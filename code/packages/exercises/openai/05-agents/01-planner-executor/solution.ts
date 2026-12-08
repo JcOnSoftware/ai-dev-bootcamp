@@ -19,7 +19,7 @@ export default async function run(): Promise<{ steps: number; finalAnswer: strin
   const client = new OpenAI();
 
   const messages: ChatCompletionMessageParam[] = [
-    { role: "user", content: "How many seconds are in 3.5 hours?" },
+    { role: "user", content: "How many seconds are in 3.5 hours? First use search_web to look up how many seconds are in one hour, then use calculate to do the math." },
   ];
 
   const tools: OpenAI.Chat.Completions.ChatCompletionTool[] = [
@@ -62,7 +62,8 @@ export default async function run(): Promise<{ steps: number; finalAnswer: strin
   // Agent loop: think -> act -> observe -> repeat
   while (true) {
     const response = await client.chat.completions.create({
-      model: "gpt-4.1-nano",
+      model: "gpt-6-luna",
+      reasoning_effort: "none",
       max_completion_tokens: 512,
       messages,
       tools,
@@ -79,6 +80,7 @@ export default async function run(): Promise<{ steps: number; finalAnswer: strin
     if (choice.finish_reason === "tool_calls" && choice.message.tool_calls) {
       steps++;
       for (const toolCall of choice.message.tool_calls) {
+        if (toolCall.type !== "function") continue;
         const name = toolCall.function.name;
         const args = JSON.parse(toolCall.function.arguments) as Record<string, string>;
 

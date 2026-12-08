@@ -9,11 +9,13 @@ La respuesta de OpenAI incluye un campo `usage` con:
 - `completion_tokens`: tokens generados por el modelo en la respuesta
 - `total_tokens`: la suma de ambos
 
-El costo real se calcula multiplicando esos conteos por la tarifa del modelo. Para `gpt-4.1-nano`:
+El costo real se calcula multiplicando esos conteos por la tarifa del modelo. Para `gpt-6-luna`:
 - Input: **$0.10 por 1,000,000 tokens**
-- Output: **$0.40 por 1,000,000 tokens**
+- Output: **$0.50 por 1,000,000 tokens**
 
-Formula: `(prompt_tokens * 0.10 + completion_tokens * 0.40) / 1_000_000`
+Formula: `(prompt_tokens * 0.10 + completion_tokens * 0.50) / 1_000_000`
+
+`gpt-6-luna` es un modelo de razonamiento, así que `completion_tokens` también incluye **tokens de razonamiento** ocultos (se reportan en `usage.completion_tokens_details.reasoning_tokens`). Se cobran como salida. Este ejercicio usa `reasoning_effort: "none"` para que ese conteo sea 0 y el costo refleje solo la respuesta visible.
 
 Entender el uso de tokens es esencial para estimar presupuestos, elegir modelos y optimizar prompts.
 
@@ -26,11 +28,11 @@ Entender el uso de tokens es esencial para estimar presupuestos, elegir modelos 
 ## Tu tarea
 
 1. Abrí `starter.ts`.
-2. Creá un cliente OpenAI y hacé una llamada con `gpt-4.1-nano` y `max_completion_tokens: 128`.
+2. Creá un cliente OpenAI y hacé una llamada con `gpt-6-luna` y `max_completion_tokens: 128`.
 3. Extraé el uso de tokens del campo `response.usage`.
 4. Calculá el costo en USD con esta fórmula:
    ```typescript
-   const cost = (usage.prompt_tokens * 0.10 + usage.completion_tokens * 0.40) / 1_000_000;
+   const cost = (usage.prompt_tokens * 0.10 + usage.completion_tokens * 0.50) / 1_000_000;
    ```
 5. Retorná `{ response, cost }`.
 
@@ -42,7 +44,7 @@ aidev verify 03-token-usage-cost
 
 Los tests verifican:
 - Se hace exactamente 1 llamada a la API
-- Se usa el modelo `gpt-4.1-nano`
+- Se usa el modelo `gpt-6-luna`
 - `prompt_tokens` es mayor que 0
 - `completion_tokens` es mayor que 0
 - Se retorna un objeto con `response` y `cost` donde `cost` es un número positivo

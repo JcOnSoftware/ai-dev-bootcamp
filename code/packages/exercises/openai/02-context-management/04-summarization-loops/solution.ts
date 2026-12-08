@@ -16,7 +16,8 @@ export default async function run(): Promise<{
   // Turn 1: establish some context
   messages.push({ role: "user", content: "I am building a TypeScript REST API using Express and PostgreSQL." });
   const r1 = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 128,
     messages: [...messages],
   });
@@ -25,7 +26,8 @@ export default async function run(): Promise<{
   // Turn 2: add more context
   messages.push({ role: "user", content: "I want to add authentication using JWT tokens." });
   const r2 = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 128,
     messages: [...messages],
   });
@@ -40,7 +42,8 @@ export default async function run(): Promise<{
     },
   ];
   const summaryResponse = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 64,
     messages: summaryMessages,
   });
@@ -48,7 +51,8 @@ export default async function run(): Promise<{
 
   // Start fresh with only the summary as context
   const finalResponse = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 128,
     messages: [
       {

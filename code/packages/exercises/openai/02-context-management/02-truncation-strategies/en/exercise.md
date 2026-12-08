@@ -26,8 +26,10 @@ This strategy is O(1) in complexity and requires no token counting — you simpl
 4. Compute `originalCount = 1 + 10 = 11` (system + history).
 5. Apply truncation: `const truncatedMessages = [systemMessage, ...history.slice(-6)]`.
 6. Compute `truncatedCount = truncatedMessages.length` (should be 7).
-7. Send the truncated messages with `model: "gpt-4.1-nano"` and `max_completion_tokens: 128`.
+7. Send the truncated messages with `model: "gpt-6-luna"` and `max_completion_tokens: 128`.
 8. Return `{ originalCount, truncatedCount, response }`.
+
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers.
 
 ## How to verify
 

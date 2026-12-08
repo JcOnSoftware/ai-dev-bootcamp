@@ -26,6 +26,8 @@ Esta operación es la base de todo sistema RAG: primero generás embeddings para
    - `embeddings`: el array `response.data` (cada ítem tiene `embedding`, `index`, `object`)
    - `dimensions`: la longitud del primer vector (`response.data[0].embedding.length`)
 
+> **Nota — modelo de razonamiento:** `gpt-6-luna` es un modelo de razonamiento. Los tokens de razonamiento ocultos cuentan contra `max_completion_tokens`, así que con un tope pequeño la respuesta visible puede llegar vacía con `finish_reason: "length"`. Pasa `reasoning_effort: "none"` en cada llamada para obtener respuestas directas, baratas y rápidas.
+
 ## Cómo verificar
 
 ```bash

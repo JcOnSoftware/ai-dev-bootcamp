@@ -6,7 +6,7 @@ const EXERCISE_FILE = resolveExerciseFile(import.meta.url);
 
 describe("02-model-selection", () => {
   let calls: CapturedCallOpenAI[];
-  let userReturn: { nano: unknown; mini: unknown } | undefined;
+  let userReturn: { luna: unknown; nano: unknown } | undefined;
 
   beforeAll(async () => {
     if (!process.env["OPENAI_API_KEY"]) {
@@ -15,17 +15,17 @@ describe("02-model-selection", () => {
     process.env["AIDEV_PROVIDER"] = "openai";
     const raw = await runUserCode(EXERCISE_FILE);
     calls = raw.calls as unknown as CapturedCallOpenAI[];
-    userReturn = raw.userReturn as { nano: unknown; mini: unknown } | undefined;
+    userReturn = raw.userReturn as { luna: unknown; nano: unknown } | undefined;
   }, 60_000);
 
   test("makes exactly two API calls", () => {
     expect(calls).toHaveLength(2);
   });
 
-  test("both models are present — nano and gpt-4o-mini", () => {
+  test("both models are present — gpt-6-luna and gpt-5.4-nano", () => {
     const models = calls.map((c) => c.request.model);
-    expect(models).toContain("gpt-4.1-nano");
-    expect(models).toContain("gpt-4o-mini");
+    expect(models).toContain("gpt-6-luna");
+    expect(models).toContain("gpt-5.4-nano");
   });
 
   test("both calls receive a response with content", () => {
@@ -44,9 +44,9 @@ describe("02-model-selection", () => {
     }
   });
 
-  test("returns { nano, mini } object", () => {
+  test("returns { luna, nano } object", () => {
     expect(userReturn).toBeDefined();
+    expect(userReturn).toHaveProperty("luna");
     expect(userReturn).toHaveProperty("nano");
-    expect(userReturn).toHaveProperty("mini");
   });
 });
