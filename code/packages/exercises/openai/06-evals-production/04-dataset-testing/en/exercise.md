@@ -28,7 +28,7 @@ Implement the `run()` function in `starter.ts`:
    - `{ prompt: "What is the capital of Australia?", expectedContains: ["Canberra"] }`
    - `{ prompt: "What is the capital of Brazil?", expectedContains: ["Brasilia", "Brasília"] }`
 3. Iterate the dataset with `for...of`. For each entry, call the API:
-   - `model`: `"gpt-4.1-nano"`, `max_completion_tokens`: `100`
+   - `model`: `"gpt-6-luna"`, `max_completion_tokens`: `100`
    - `messages`: `[{ role: "user", content: entry.prompt }]`
 4. Extract the output: `response.choices[0].message.content ?? ""`
 5. Check if at least one of the `expectedContains` values is in the output (case-insensitive): `entry.expectedContains.some(e => output.toLowerCase().includes(e.toLowerCase()))`.
@@ -38,6 +38,8 @@ Implement the `run()` function in `starter.ts`:
    - `failed`: count of results where `passed === false`
    - `accuracy`: `passed / totalTests`
 7. Return `{ totalTests, passed, failed, accuracy }`.
+
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers.
 
 ## How to verify
 
@@ -52,7 +54,7 @@ The tests check that:
 - `passed + failed === 5`.
 - `accuracy` is a number between 0 and 1.
 - At least 3 tests pass (the factual questions are simple).
-- The last call uses `model: "gpt-4.1-nano"`.
+- The last call uses `model: "gpt-6-luna"`.
 
 ## Extra concept (optional)
 

@@ -27,11 +27,13 @@ tool_choice: { type: "function", function: { name: "get_weather" } }
 2. Creá un cliente OpenAI.
 3. Definí la tool `get_weather(location: string)`.
 4. Usá siempre el mismo mensaje: `"What's the weather in Paris?"`
-5. Hacé **3 llamadas** con `model: "gpt-4.1-nano"`, `max_completion_tokens: 256`:
+5. Hacé **3 llamadas** con `model: "gpt-6-luna"`, `max_completion_tokens: 256`:
    - Llamada 1: `tool_choice: "auto"`
    - Llamada 2: `tool_choice: "required"`
    - Llamada 3: `tool_choice: "none"`
 6. Retorná `{ autoResult, requiredResult, noneResult }`.
+
+> **Nota — modelo de razonamiento:** `gpt-6-luna` es un modelo de razonamiento. Los tokens de razonamiento ocultos cuentan contra `max_completion_tokens`, así que con un tope pequeño la respuesta visible puede llegar vacía con `finish_reason: "length"`. Pasa `reasoning_effort: "none"` en cada llamada para obtener respuestas directas, baratas y rápidas; Chat Completions solo permite function calling con este modelo cuando `reasoning_effort` es `"none"`.
 
 ## Cómo verificar
 

@@ -2,8 +2,8 @@
   "id": "01-json-schema-tools",
   "track": "03-function-calling",
   "title": "Define a tool with JSON Schema",
-  "version": "1.0.0",
-  "valid_until": "2026-10-16",
+  "version": "1.1.0",
+  "valid_until": "2027-06-30",
   "concepts": [
     "tool-definition",
     "json-schema",

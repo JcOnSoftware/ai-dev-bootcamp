@@ -35,7 +35,7 @@ describe("03-multi-tool-routing", () => {
     for (const call of calls) {
       const toolCalls = call.response.choices[0]?.message.tool_calls ?? [];
       for (const tc of toolCalls) {
-        toolNames.add(tc.function.name);
+        if (tc.type === "function") toolNames.add(tc.function.name);
       }
       // Also check tool messages in subsequent calls
       for (const msg of call.request.messages) {

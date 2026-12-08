@@ -9,7 +9,7 @@ import OpenAI from "openai";
  * TODO:
  *   1. Create an OpenAI client.
  *   2. Call client.chat.completions.create with:
- *        - model: "gpt-4.1-nano"
+ *        - model: "gpt-6-luna", reasoning_effort: "none"
  *        - max_completion_tokens: 128
  *        - messages: [{ role: "user", content: "Count from 1 to 5, one number per line." }]
  *        - stream: true

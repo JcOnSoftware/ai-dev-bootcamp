@@ -277,10 +277,7 @@ function assembleFromChunks(
       finish_reason: (finishReason ?? "stop") as "stop" | "tool_calls" | "length" | "content_filter" | "function_call",
       logprobs: null,
     })),
-    usage: {
-      prompt_tokens: usage.prompt_tokens,
-      completion_tokens: usage.completion_tokens,
-      total_tokens: usage.total_tokens,
-    },
+    // Keep the full usage object so details like reasoning_tokens survive.
+    usage,
   };
 }

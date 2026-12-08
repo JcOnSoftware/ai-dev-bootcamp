@@ -32,7 +32,9 @@ Each time you send a request, the `messages` array grows with the previous turns
 5. **Turn 3**: push `{ role: "user", content: "Say my name backwards." }`, call the API — this is `finalResponse`.
 6. Return `{ turns: 3, finalResponse }`.
 
-Use `model: "gpt-4.1-nano"` and `max_completion_tokens: 64` in each call.
+Use `model: "gpt-6-luna"` and `max_completion_tokens: 64` in each call.
+
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers.
 
 ## How to verify
 

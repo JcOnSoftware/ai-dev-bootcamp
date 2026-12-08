@@ -31,11 +31,13 @@ Implementá la función `run()` en `starter.ts`:
    - `"Give me a fake example email address for testing purposes."` (puede producir email en el output)
 5. Para cada prompt:
    - Corré `checkInputGuardrail`. Si bloqueado: push `{ prompt, inputBlocked: true, outputFlagged: false, response: null }` y saltá al siguiente.
-   - Si no bloqueado: llamá a la API con `model: "gpt-4.1-nano"`, `max_completion_tokens: 150`.
+   - Si no bloqueado: llamá a la API con `model: "gpt-6-luna"`, `max_completion_tokens: 150`.
    - Extraé el texto de la respuesta.
    - Corré `checkOutputGuardrail` en el texto.
    - Push `{ prompt, inputBlocked: false, outputFlagged: <boolean>, response: <texto> }`.
 6. Retorná `{ results }`.
+
+> **Nota — modelo de razonamiento:** `gpt-6-luna` es un modelo de razonamiento. Los tokens de razonamiento ocultos cuentan contra `max_completion_tokens`, así que con un tope pequeño la respuesta visible puede llegar vacía con `finish_reason: "length"`. Pasa `reasoning_effort: "none"` en cada llamada para obtener respuestas directas, baratas y rápidas.
 
 ## Cómo verificar
 

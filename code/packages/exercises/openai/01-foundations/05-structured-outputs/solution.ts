@@ -10,7 +10,8 @@ export default async function run(): Promise<{ response: ChatCompletion; parsed:
   const client = new OpenAI();
 
   const response = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 256,
     messages: [
       { role: "system", content: "Extract structured data from the user message." },

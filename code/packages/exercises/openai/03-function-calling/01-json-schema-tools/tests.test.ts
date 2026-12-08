@@ -4,6 +4,10 @@ import type { CapturedCallOpenAI } from "@aidev/runner";
 
 const EXERCISE_FILE = resolveExerciseFile(import.meta.url);
 
+// SDK v7 widens tools/tool_calls to a union with custom tools; this exercise uses function tools.
+type FnTool = { function?: { name?: string; parameters?: unknown } };
+type FnCall = { function?: { name?: string } };
+
 describe("01-json-schema-tools", () => {
   let calls: CapturedCallOpenAI[];
   let lastCall: CapturedCallOpenAI | undefined;
@@ -34,13 +38,13 @@ describe("01-json-schema-tools", () => {
 
   test("first tool function name is 'get_weather'", () => {
     const tool = lastCall?.request.tools?.[0];
-    expect(tool?.function?.name).toBe("get_weather");
+    expect((tool as FnTool | undefined)?.function?.name).toBe("get_weather");
   });
 
   test("get_weather tool has a parameters object", () => {
     const tool = lastCall?.request.tools?.[0];
-    expect(typeof tool?.function?.parameters).toBe("object");
-    expect(tool?.function?.parameters).not.toBeNull();
+    expect(typeof (tool as FnTool | undefined)?.function?.parameters).toBe("object");
+    expect((tool as FnTool | undefined)?.function?.parameters).not.toBeNull();
   });
 
   test("response finish_reason is 'tool_calls'", () => {
@@ -55,6 +59,6 @@ describe("01-json-schema-tools", () => {
 
   test("tool call references the get_weather function", () => {
     const toolCall = lastCall?.response.choices[0]?.message.tool_calls?.[0];
-    expect(toolCall?.function?.name).toBe("get_weather");
+    expect((toolCall as FnCall | undefined)?.function?.name).toBe("get_weather");
   });
 });

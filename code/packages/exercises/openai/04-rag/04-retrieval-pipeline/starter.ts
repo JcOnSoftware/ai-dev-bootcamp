@@ -13,7 +13,7 @@ import OpenAI from "openai";
  *   4. Compute cosine similarity between the query embedding and each chunk embedding.
  *   5. Pick the top 2 most relevant chunks as context.
  *   6. Call client.chat.completions.create() with:
- *        - model: "gpt-4.1-nano"
+ *        - model: "gpt-6-luna", reasoning_effort: "none"
  *        - max_completion_tokens: 256
  *        - messages: [
  *            { role: "system", content: "Answer using only the provided context." },

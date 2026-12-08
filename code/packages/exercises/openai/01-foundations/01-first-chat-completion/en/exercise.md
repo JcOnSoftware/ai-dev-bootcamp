@@ -6,7 +6,7 @@ OpenAI's API is organized around **chat completions** — you send a list of mes
 
 The Node.js SDK (`openai`) reads `OPENAI_API_KEY` from the environment automatically. You create a client, call `client.chat.completions.create()` with the model, messages, and a token limit, and receive a `ChatCompletion` object with `choices`, `usage`, and `model`.
 
-The cheapest available model is `gpt-4.1-nano` — ideal for learning without spending. Each call in this exercise costs fractions of a cent.
+The cheapest available model is `gpt-6-luna` — ideal for learning without spending. Each call in this exercise costs fractions of a cent.
 
 ## Docs & references
 
@@ -18,10 +18,12 @@ The cheapest available model is `gpt-4.1-nano` — ideal for learning without sp
 
 1. Open `starter.ts` and create an OpenAI client instance.
 2. Call `client.chat.completions.create()` with:
-   - `model`: `"gpt-4.1-nano"` (cheapest option)
+   - `model`: `"gpt-6-luna"` (cheapest option)
    - `max_completion_tokens`: a number between 1 and 200
    - `messages`: an array with a single `"user"` role message
 3. Return the full response (the `ChatCompletion` object).
+
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers.
 
 ## How to verify
 

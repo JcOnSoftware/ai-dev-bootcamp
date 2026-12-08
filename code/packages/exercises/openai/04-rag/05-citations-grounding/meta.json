@@ -2,8 +2,8 @@
   "id": "05-citations-grounding",
   "track": "04-rag",
   "title": "Citations and Grounding",
-  "version": "1.0.0",
-  "valid_until": "2026-10-16",
+  "version": "1.1.0",
+  "valid_until": "2027-06-30",
   "concepts": [
     "citations",
     "grounding",
@@ -13,7 +13,7 @@
   "requires": [
     "04-retrieval-pipeline"
   ],
-  "model_cost_hint": "~$0.001 per verify run (text-embedding-3-small + gpt-4.1-nano)",
+  "model_cost_hint": "~$0.001 per verify run (text-embedding-3-small + gpt-6-luna)",
   "locales": [
     "es",
     "en"

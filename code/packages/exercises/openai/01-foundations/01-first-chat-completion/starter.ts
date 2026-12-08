@@ -10,7 +10,7 @@ import type { ChatCompletion } from "openai/resources/chat/completions";
  * TODO:
  *   1. Create an OpenAI client (it reads OPENAI_API_KEY from env automatically).
  *   2. Call client.chat.completions.create with:
- *        - model: "gpt-4.1-nano" (cheapest model, see "Model IDs" link above)
+ *        - model: "gpt-6-luna", reasoning_effort: "none" (cheapest model, see "Model IDs" link above)
  *        - max_completion_tokens: <= 200
  *        - messages: [{ role: "user", content: "say hello briefly in Spanish" }]
  *   3. Return the response.

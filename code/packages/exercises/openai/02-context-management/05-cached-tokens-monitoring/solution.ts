@@ -113,7 +113,8 @@ export default async function run(): Promise<{
 
   // First call with the long system prompt
   const response1 = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 32,
     messages: [
       { role: "system", content: LONG_SYSTEM_PROMPT },
@@ -123,7 +124,8 @@ export default async function run(): Promise<{
 
   // Second call with the exact same system prompt — OpenAI may serve it from cache
   const response2 = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 32,
     messages: [
       { role: "system", content: LONG_SYSTEM_PROMPT },

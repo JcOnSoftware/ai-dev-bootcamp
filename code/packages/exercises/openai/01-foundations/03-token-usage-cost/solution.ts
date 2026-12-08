@@ -10,7 +10,8 @@ export default async function run(): Promise<{ response: ChatCompletion; cost: n
   const client = new OpenAI();
 
   const response = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 128,
     messages: [
       {
@@ -21,8 +22,8 @@ export default async function run(): Promise<{ response: ChatCompletion; cost: n
   });
 
   const usage = response.usage!;
-  // gpt-4.1-nano pricing: $0.10/1M input tokens, $0.40/1M output tokens
-  const cost = (usage.prompt_tokens * 0.10 + usage.completion_tokens * 0.40) / 1_000_000;
+  // gpt-6-luna pricing: $0.10/1M input tokens, $0.50/1M output tokens
+  const cost = (usage.prompt_tokens * 0.10 + usage.completion_tokens * 0.50) / 1_000_000;
 
   return { response, cost };
 }

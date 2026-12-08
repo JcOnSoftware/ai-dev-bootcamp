@@ -32,7 +32,7 @@ Note: the `tool_call_id` in the result must exactly match the `id` of the tool_c
 1. Open `starter.ts`.
 2. Create an OpenAI client and a `messages` array with the user message.
 3. Define the `get_weather` tool with parameter `location` (string, required).
-4. Make the **first API call** with `model: "gpt-4.1-nano"`, `max_completion_tokens: 512`.
+4. Make the **first API call** with `model: "gpt-6-luna"`, `max_completion_tokens: 512`.
 5. Push the assistant message into the `messages` array.
 6. For each `toolCall` in `assistantMessage.tool_calls`:
    - Parse `toolCall.function.arguments` to get `location`.
@@ -40,6 +40,8 @@ Note: the `tool_call_id` in the result must exactly match the `id` of the tool_c
    - Push `{ role: "tool", tool_call_id: toolCall.id, content: JSON.stringify(result) }`.
 7. Make the **second API call** with the updated messages.
 8. Return the final response.
+
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers; Chat Completions only allows function calling with this model when `reasoning_effort` is `"none"`.
 
 ## How to verify
 

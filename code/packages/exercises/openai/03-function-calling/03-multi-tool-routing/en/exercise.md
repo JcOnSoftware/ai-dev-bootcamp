@@ -31,10 +31,12 @@ That's called **parallel tool calling** and it's the default behavior in OpenAI.
    - `calculate(expression: string)` — evaluate a math expression
    Each parameter must have a clear `description`.
 4. Start messages with: `"What time is it in Tokyo and what's 15 * 7?"`
-5. Make the **first API call** with `model: "gpt-4.1-nano"`, `max_completion_tokens: 512`.
+5. Make the **first API call** with `model: "gpt-6-luna"`, `max_completion_tokens: 512`.
 6. For each `tool_call` in the response, dispatch to the corresponding fake function and push a `role: "tool"` message.
 7. Make the **second API call** with the updated messages.
 8. Return the final response.
+
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers; Chat Completions only allows function calling with this model when `reasoning_effort` is `"none"`.
 
 ## How to verify
 

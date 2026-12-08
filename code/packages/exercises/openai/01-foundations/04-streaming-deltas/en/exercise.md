@@ -30,13 +30,15 @@ for await (const chunk of stream) {
 
 1. Open `starter.ts`.
 2. Create an OpenAI client and call `client.chat.completions.create` with:
-   - `model: "gpt-4.1-nano"`
+   - `model: "gpt-6-luna"`
    - `max_completion_tokens: 128`
    - `messages: [{ role: "user", content: "Count from 1 to 5, one number per line." }]`
    - `stream: true`
    - `stream_options: { include_usage: true }`
 3. Iterate over the stream with `for await` and collect non-empty content deltas into a `chunks: string[]` array.
 4. Return `{ chunks, fullText: chunks.join("") }`.
+
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers.
 
 ## How to verify
 

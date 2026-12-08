@@ -31,10 +31,12 @@ Eso se llama **parallel tool calling** y es el comportamiento por defecto en Ope
    - `calculate(expression: string)` — evalúa una expresión matemática
    Cada parámetro debe tener un `description` claro.
 4. Empezá los mensajes con: `"What time is it in Tokyo and what's 15 * 7?"`
-5. Hacé la **primera llamada** con `model: "gpt-4.1-nano"`, `max_completion_tokens: 512`.
+5. Hacé la **primera llamada** con `model: "gpt-6-luna"`, `max_completion_tokens: 512`.
 6. Para cada `tool_call` en la respuesta, despachá a la función fake correspondiente y agregá el resultado como mensaje `role: "tool"`.
 7. Hacé la **segunda llamada** con los mensajes actualizados.
 8. Retorná la respuesta final.
+
+> **Nota — modelo de razonamiento:** `gpt-6-luna` es un modelo de razonamiento. Los tokens de razonamiento ocultos cuentan contra `max_completion_tokens`, así que con un tope pequeño la respuesta visible puede llegar vacía con `finish_reason: "length"`. Pasa `reasoning_effort: "none"` en cada llamada para obtener respuestas directas, baratas y rápidas; Chat Completions solo permite function calling con este modelo cuando `reasoning_effort` es `"none"`.
 
 ## Cómo verificar
 

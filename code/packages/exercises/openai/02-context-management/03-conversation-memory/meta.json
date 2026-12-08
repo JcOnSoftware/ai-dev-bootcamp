@@ -2,8 +2,8 @@
   "id": "03-conversation-memory",
   "track": "02-context-management",
   "title": "Multi-turn conversation memory",
-  "version": "1.0.0",
-  "valid_until": "2026-10-16",
+  "version": "1.1.0",
+  "valid_until": "2027-06-30",
   "concepts": [
     "multi-turn",
     "conversation-state",

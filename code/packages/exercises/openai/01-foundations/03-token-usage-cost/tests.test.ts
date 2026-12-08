@@ -24,8 +24,8 @@ describe("03-token-usage-cost", () => {
     expect(calls).toHaveLength(1);
   });
 
-  test("uses gpt-4.1-nano", () => {
-    expect(lastCall?.request.model).toBe("gpt-4.1-nano");
+  test("uses gpt-6-luna", () => {
+    expect(lastCall?.request.model).toBe("gpt-6-luna");
   });
 
   test("reports prompt_tokens > 0", () => {

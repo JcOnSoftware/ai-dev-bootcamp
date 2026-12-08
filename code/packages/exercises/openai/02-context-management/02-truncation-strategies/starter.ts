@@ -13,7 +13,7 @@ import type { ChatCompletion, ChatCompletionMessageParam } from "openai/resource
  *   3. Apply truncation: keep systemMessage + last 6 messages from history (last 3 exchanges).
  *      Count truncatedCount = 7.
  *   4. Send the truncated message array to client.chat.completions.create:
- *        - model: "gpt-4.1-nano"
+ *        - model: "gpt-6-luna", reasoning_effort: "none"
  *        - max_completion_tokens: 128
  *   5. Return { originalCount, truncatedCount, response }
  *

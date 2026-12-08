@@ -26,8 +26,10 @@ Esta estrategia es O(1) en complejidad y no requiere contar tokens — simplemen
 4. Calculá `originalCount = 1 + 10 = 11` (sistema + historial).
 5. Aplicá truncación: `const truncatedMessages = [systemMessage, ...history.slice(-6)]`.
 6. Calculá `truncatedCount = truncatedMessages.length` (debería ser 7).
-7. Enviá los mensajes truncados con `model: "gpt-4.1-nano"` y `max_completion_tokens: 128`.
+7. Enviá los mensajes truncados con `model: "gpt-6-luna"` y `max_completion_tokens: 128`.
 8. Retorná `{ originalCount, truncatedCount, response }`.
+
+> **Nota — modelo de razonamiento:** `gpt-6-luna` es un modelo de razonamiento. Los tokens de razonamiento ocultos cuentan contra `max_completion_tokens`, así que con un tope pequeño la respuesta visible puede llegar vacía con `finish_reason: "length"`. Pasa `reasoning_effort: "none"` en cada llamada para obtener respuestas directas, baratas y rápidas.
 
 ## Cómo verificar
 

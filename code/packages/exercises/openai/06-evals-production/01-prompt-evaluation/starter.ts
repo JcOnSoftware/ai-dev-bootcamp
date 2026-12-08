@@ -9,14 +9,14 @@ import OpenAI from "openai";
  * TODO:
  *   1. Create an OpenAI client.
  *   2. Make call 1 — the "subject" call:
- *        - model: "gpt-4.1-nano"
+ *        - model: "gpt-6-luna", reasoning_effort: "none"
  *        - max_completion_tokens: 300
  *        - messages: [
  *            { role: "user", content: "Explain recursion to a 5-year-old." },
  *          ]
  *   3. Extract the text from call 1: response.choices[0].message.content
  *   4. Make call 2 — the "judge" call:
- *        - model: "gpt-4.1-nano"
+ *        - model: "gpt-6-luna", reasoning_effort: "none"
  *        - max_completion_tokens: 256
  *        - messages: [
  *            {

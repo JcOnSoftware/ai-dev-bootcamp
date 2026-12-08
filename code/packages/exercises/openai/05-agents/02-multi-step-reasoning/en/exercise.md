@@ -37,6 +37,8 @@ messages = [
 5. Execute each tool call with the matching fake function.
 6. Return `{ totalCalls, finalAnswer }` where `totalCalls` is the number of API calls made.
 
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers; Chat Completions only allows function calling with this model when `reasoning_effort` is `"none"`.
+
 ## How to verify
 
 ```bash

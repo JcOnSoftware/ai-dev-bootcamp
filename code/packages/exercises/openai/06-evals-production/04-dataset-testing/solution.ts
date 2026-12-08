@@ -36,7 +36,8 @@ export default async function run(): Promise<{
 
   for (const entry of dataset) {
     const response = await client.chat.completions.create({
-      model: "gpt-4.1-nano",
+      model: "gpt-6-luna",
+      reasoning_effort: "none",
       max_completion_tokens: 100,
       messages: [{ role: "user", content: entry.prompt }],
     });

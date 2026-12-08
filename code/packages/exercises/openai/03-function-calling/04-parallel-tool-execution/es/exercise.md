@@ -30,12 +30,14 @@ Usar `Promise.all` para ejecutar las tools en paralelo es la práctica correcta:
 2. Creá un cliente OpenAI.
 3. Definí la tool `get_weather(location: string)`.
 4. Empezá messages con: `"What's the weather in Tokyo, London, and New York?"`
-5. Hacé la **primera llamada** con `model: "gpt-4.1-nano"`, `max_completion_tokens: 512`, y `parallel_tool_calls: true`.
+5. Hacé la **primera llamada** con `model: "gpt-6-luna"`, `max_completion_tokens: 512`, y `parallel_tool_calls: true`.
 6. Guardá todos los `tool_calls` de la respuesta.
 7. Ejecutá **TODOS** en paralelo con `Promise.all`, llamando a `fakeGetWeather` para cada uno.
 8. Agregá un mensaje `role: "tool"` por cada resultado.
 9. Hacé la **segunda llamada** con los mensajes actualizados.
 10. Retorná `{ toolCallCount: toolCalls.length, response: finalResponse }`.
+
+> **Nota — modelo de razonamiento:** `gpt-6-luna` es un modelo de razonamiento. Los tokens de razonamiento ocultos cuentan contra `max_completion_tokens`, así que con un tope pequeño la respuesta visible puede llegar vacía con `finish_reason: "length"`. Pasa `reasoning_effort: "none"` en cada llamada para obtener respuestas directas, baratas y rápidas; Chat Completions solo permite function calling con este modelo cuando `reasoning_effort` es `"none"`.
 
 ## Cómo verificar
 

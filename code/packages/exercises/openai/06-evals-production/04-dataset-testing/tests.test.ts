@@ -54,7 +54,7 @@ describe("04-dataset-testing", () => {
     expect(userReturn!.passed).toBeGreaterThanOrEqual(3);
   });
 
-  test("last call uses gpt-4.1-nano", () => {
-    expect(lastCall?.request.model).toBe("gpt-4.1-nano");
+  test("last call uses gpt-6-luna", () => {
+    expect(lastCall?.request.model).toBe("gpt-6-luna");
   });
 });

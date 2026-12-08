@@ -2,8 +2,8 @@
   "id": "04-self-correction",
   "track": "05-agents",
   "title": "El agente detecta y maneja errores de herramientas",
-  "version": "1.0.0",
-  "valid_until": "2026-10-16",
+  "version": "1.1.0",
+  "valid_until": "2027-06-30",
   "concepts": [
     "error-handling",
     "self-correction",

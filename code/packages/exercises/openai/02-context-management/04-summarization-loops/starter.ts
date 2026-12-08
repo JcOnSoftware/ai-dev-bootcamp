@@ -20,7 +20,7 @@ import type { ChatCompletion, ChatCompletionMessageParam } from "openai/resource
  *      This is `finalResponse`.
  *   5. Return { summary, finalResponse }
  *
- *   Use model: "gpt-4.1-nano" and max_completion_tokens: 128 (64 for summary call).
+ *   Use model: "gpt-6-luna", reasoning_effort: "none" and max_completion_tokens: 128 (64 for summary call).
  */
 export default async function run(): Promise<{
   summary: string;

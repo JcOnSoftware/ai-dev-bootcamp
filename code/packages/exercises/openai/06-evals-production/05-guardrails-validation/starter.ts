@@ -35,7 +35,7 @@ interface GuardrailResult {
  *   5. For each prompt:
  *        a. Run checkInputGuardrail. If blocked, push { prompt, inputBlocked: true, outputFlagged: false, response: null } and skip the API call.
  *        b. If not blocked, call client.chat.completions.create:
- *             - model: "gpt-4.1-nano"
+ *             - model: "gpt-6-luna", reasoning_effort: "none"
  *             - max_completion_tokens: 150
  *             - messages: [{ role: "user", content: prompt }]
  *        c. Extract response text: response.choices[0].message.content ?? ""

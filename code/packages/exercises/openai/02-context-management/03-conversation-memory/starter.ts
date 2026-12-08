@@ -11,7 +11,7 @@ import type { ChatCompletion, ChatCompletionMessageParam } from "openai/resource
  *   2. Create an empty messages array: ChatCompletionMessageParam[]
  *   3. Turn 1:
  *      a. Push { role: "user", content: "My name is Ada." }
- *      b. Call client.chat.completions.create with model "gpt-4.1-nano",
+ *      b. Call client.chat.completions.create with model "gpt-6-luna", reasoning_effort: "none",
  *         max_completion_tokens: 64, and the current messages array.
  *      c. Push the assistant response into messages:
  *         { role: "assistant", content: response1.choices[0].message.content ?? "" }

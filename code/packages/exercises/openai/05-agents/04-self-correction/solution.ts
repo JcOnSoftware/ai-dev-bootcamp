@@ -47,7 +47,8 @@ export default async function run(): Promise<{
 
   while (true) {
     const response = await client.chat.completions.create({
-      model: "gpt-4.1-nano",
+      model: "gpt-6-luna",
+      reasoning_effort: "none",
       max_completion_tokens: 512,
       messages,
       tools,
@@ -62,6 +63,7 @@ export default async function run(): Promise<{
 
     if (choice.finish_reason === "tool_calls" && choice.message.tool_calls) {
       for (const toolCall of choice.message.tool_calls) {
+        if (toolCall.type !== "function") continue;
         const args = JSON.parse(toolCall.function.arguments) as { a: number; b: number };
         const divResult = fakeDivide(args.a, args.b);
 

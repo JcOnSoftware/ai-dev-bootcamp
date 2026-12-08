@@ -22,15 +22,17 @@ Implement the `run()` function in `starter.ts` following these steps:
 
 1. Create an OpenAI client with `new OpenAI()`.
 2. **Call 1 — the subject**: ask the model to explain recursion to a 5-year-old.
-   - `model`: `"gpt-4.1-nano"`, `max_completion_tokens`: `300`
+   - `model`: `"gpt-6-luna"`, `max_completion_tokens`: `300`
    - Save the response text: `response.choices[0].message.content`
 3. **Call 2 — the judge**: ask the same model to evaluate the previous response.
-   - `model`: `"gpt-4.1-nano"`, `max_completion_tokens`: `256`
+   - `model`: `"gpt-6-luna"`, `max_completion_tokens`: `256`
    - System message: `"Rate the following explanation on a scale of 1-5 for clarity and simplicity. Respond with JSON: {\"score\": <number 1-5>, \"reasoning\": <string>}"`
    - User message: the text from call 1
    - Use `response_format: { type: "json_schema" }` with a schema that has `score` (number) and `reasoning` (string), both required, `strict: true`.
 4. Parse the JSON from call 2 with `JSON.parse(...)`.
 5. Return `{ output, score, reasoning }`.
+
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers.
 
 ## How to verify
 

@@ -39,6 +39,8 @@ Usuario: "Find a laptop under $1000 in stock"
 8. Cuando el loop termine: guardá el contenido del último mensaje como `finalSummary`.
 9. Retorná `{ cartItems, totalSteps, finalSummary }`.
 
+> **Nota — modelo de razonamiento:** `gpt-6-luna` es un modelo de razonamiento. Los tokens de razonamiento ocultos cuentan contra `max_completion_tokens`, así que con un tope pequeño la respuesta visible puede llegar vacía con `finish_reason: "length"`. Pasa `reasoning_effort: "none"` en cada llamada para obtener respuestas directas, baratas y rápidas; Chat Completions solo permite function calling con este modelo cuando `reasoning_effort` es `"none"`.
+
 ## Cómo verificar
 
 ```bash

@@ -32,7 +32,9 @@ On the first request, `cached_tokens` is usually 0 (the cache is "warming up"). 
    ```
 6. Return `{ call1CachedTokens, call2CachedTokens, cacheImproved: call2CachedTokens > call1CachedTokens }`.
 
-Use `model: "gpt-4.1-nano"` and `max_completion_tokens: 32` for both calls.
+Use `model: "gpt-6-luna"` and `max_completion_tokens: 32` for both calls.
+
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers.
 
 ## How to verify
 
@@ -42,7 +44,7 @@ aidev verify 05-cached-tokens-monitoring
 
 Tests check:
 - Exactly 2 API calls
-- Both use `gpt-4.1-nano`
+- Both use `gpt-6-luna`
 - Both use the same system prompt (identical prefix)
 - `call1CachedTokens` is a number >= 0
 - `call2CachedTokens` is a number >= 0

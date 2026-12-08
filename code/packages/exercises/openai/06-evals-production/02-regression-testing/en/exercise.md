@@ -6,7 +6,7 @@ When you modify a prompt in production, how do you know you haven't broken anyth
 
 The idea comes from traditional software testing. A regression test verifies that something that worked before still works after a modification. In the LLM world, you can't compare exact text (output is non-deterministic), but you can verify **patterns**: if you ask for the capital of France, the answer must contain "Paris".
 
-This pattern is especially valuable when you upgrade the model (for example, from `gpt-4.1-nano` to a newer version) or when you adjust the system prompt. You run the tests before and after, and if the `passRate` drops significantly, you know the change broke something.
+This pattern is especially valuable when you upgrade the model (for example, from `gpt-6-luna` to a newer version) or when you adjust the system prompt. You run the tests before and after, and if the `passRate` drops significantly, you know the change broke something.
 
 The key is defining good `expectedPattern` values. They're too strict if they expect exact text; they're too loose if they accept anything. The goal is to capture the semantics of the correct answer with a regex that has few false negatives.
 
@@ -26,13 +26,15 @@ Implement the `run()` function in `starter.ts`:
    - `{ input: "What is 2 + 2?", expectedPattern: /4|four/i }`
    - `{ input: "Name one primary color.", expectedPattern: /red|blue|yellow/i }`
 3. Iterate over the test cases with `for...of`. For each, call `client.chat.completions.create`:
-   - `model`: `"gpt-4.1-nano"`, `max_completion_tokens`: `100`
+   - `model`: `"gpt-6-luna"`, `max_completion_tokens`: `100`
    - `messages`: `[{ role: "user", content: testCase.input }]`
 4. Extract the text: `response.choices[0].message.content ?? ""`
 5. Check if it matches the pattern: `testCase.expectedPattern.test(output)` → `passed` (boolean).
 6. Accumulate into `results`: `[{ input, output, passed }]`.
 7. Calculate `passRate` as `(number of passed) / results.length`.
 8. Return `{ results, passRate }`.
+
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers.
 
 ## How to verify
 
@@ -46,7 +48,7 @@ The tests check that:
 - The return value has `results` (array of 3 elements).
 - Each result has `input` (string), `output` (string), `passed` (boolean).
 - `passRate` is a number between 0 and 1.
-- The last call uses `model: "gpt-4.1-nano"`.
+- The last call uses `model: "gpt-6-luna"`.
 
 ## Extra concept (optional)
 

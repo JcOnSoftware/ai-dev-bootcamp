@@ -107,7 +107,7 @@ and suggest how the developer can verify it themselves.
  * TODO:
  *   1. Create an OpenAI client.
  *   2. Make the FIRST call using LONG_SYSTEM_PROMPT as the system message:
- *        - model: "gpt-4.1-nano"
+ *        - model: "gpt-6-luna", reasoning_effort: "none"
  *        - max_completion_tokens: 32
  *        - messages: [
  *            { role: "system", content: LONG_SYSTEM_PROMPT },

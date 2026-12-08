@@ -61,7 +61,8 @@ export default async function run(): Promise<{
   const contextText = topChunks.map((c, i) => `[Source ${i + 1}] ${c}`).join("\n\n");
 
   const chatResponse = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 256,
     messages: [
       { role: "system", content: "Answer using only the provided context." },

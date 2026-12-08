@@ -37,7 +37,7 @@ function fakeCalculate(expression: string): { result: number } {
  *   2. Define 3 tools: get_weather(location), get_time(timezone), calculate(expression).
  *      Each takes a single required string parameter with a descriptive `description`.
  *   3. Start messages with: [{ role: "user", content: "What time is it in Tokyo and what's 15 * 7?" }]
- *   4. Make the FIRST API call with model "gpt-4.1-nano", max_completion_tokens: 512.
+ *   4. Make the FIRST API call with model "gpt-6-luna", reasoning_effort: "none", max_completion_tokens: 512.
  *   5. Push the assistant message into messages.
  *   6. For each tool_call in assistantMessage.tool_calls:
  *        - Dispatch to fakeGetWeather / fakeGetTime / fakeCalculate based on the function name.

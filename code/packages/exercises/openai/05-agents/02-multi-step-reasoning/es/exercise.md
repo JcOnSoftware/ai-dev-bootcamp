@@ -37,6 +37,8 @@ messages = [
 5. Ejecutá cada tool call con la función fake correspondiente.
 6. Retorná `{ totalCalls, finalAnswer }` donde `totalCalls` es la cantidad de llamadas a la API realizadas.
 
+> **Nota — modelo de razonamiento:** `gpt-6-luna` es un modelo de razonamiento. Los tokens de razonamiento ocultos cuentan contra `max_completion_tokens`, así que con un tope pequeño la respuesta visible puede llegar vacía con `finish_reason: "length"`. Pasa `reasoning_effort: "none"` en cada llamada para obtener respuestas directas, baratas y rápidas; Chat Completions solo permite function calling con este modelo cuando `reasoning_effort` es `"none"`.
+
 ## Cómo verificar
 
 ```bash

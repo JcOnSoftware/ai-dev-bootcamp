@@ -28,11 +28,13 @@ Importante: `strict: true` requiere que todos los campos del schema estén en `r
 
 1. Abrí `starter.ts`.
 2. Creá un cliente OpenAI y llamá a `client.chat.completions.create` con:
-   - `model: "gpt-4.1-nano"`, `max_completion_tokens: 256`
+   - `model: "gpt-6-luna"`, `max_completion_tokens: 256`
    - Dos mensajes: uno de sistema (`"Extract structured data from the user message."`) y uno de usuario (`"My name is Ada Lovelace. I was born on December 10, 1815 in London."`)
    - `response_format` con `type: "json_schema"`, `json_schema.name: "person_info"`, `strict: true`, y un schema con propiedades `name`, `birth_date`, `birth_city` (todos strings), todos requeridos, `additionalProperties: false`
 3. Parseá el contenido con `JSON.parse(response.choices[0]!.message.content!)`.
 4. Retorná `{ response, parsed }`.
+
+> **Nota — modelo de razonamiento:** `gpt-6-luna` es un modelo de razonamiento. Los tokens de razonamiento ocultos cuentan contra `max_completion_tokens`, así que con un tope pequeño la respuesta visible puede llegar vacía con `finish_reason: "length"`. Pasa `reasoning_effort: "none"` en cada llamada para obtener respuestas directas, baratas y rápidas.
 
 ## Cómo verificar
 
@@ -65,7 +67,7 @@ const PersonInfo = z.object({
 });
 
 const completion = await client.beta.chat.completions.parse({
-  model: "gpt-4o-mini",
+  model: "gpt-6-luna",
   messages: [...],
   response_format: zodResponseFormat(PersonInfo, "person_info"),
 });

@@ -37,6 +37,8 @@ if (args.action === "add_note") {
 6. Increment `turnCount` each time you process tool calls.
 7. Return `{ notes, turnCount }`.
 
+> **Note — reasoning model:** `gpt-6-luna` is a reasoning model. Hidden reasoning tokens count against `max_completion_tokens`, so with a small cap the visible answer can come back empty with `finish_reason: "length"`. Pass `reasoning_effort: "none"` on every call to get direct, cheap and fast answers; Chat Completions only allows function calling with this model when `reasoning_effort` is `"none"`.
+
 ## How to verify
 
 ```bash

@@ -16,7 +16,8 @@ export default async function run(): Promise<{
   // Turn 1: introduce a name
   messages.push({ role: "user", content: "My name is Ada." });
   const response1 = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 64,
     messages: [...messages],
   });
@@ -28,7 +29,8 @@ export default async function run(): Promise<{
   // Turn 2: ask the model to recall the name
   messages.push({ role: "user", content: "What's my name?" });
   const response2 = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 64,
     messages: [...messages],
   });
@@ -40,7 +42,8 @@ export default async function run(): Promise<{
   // Turn 3: ask the model to use the name in a new way
   messages.push({ role: "user", content: "Say my name backwards." });
   const finalResponse = await client.chat.completions.create({
-    model: "gpt-4.1-nano",
+    model: "gpt-6-luna",
+    reasoning_effort: "none",
     max_completion_tokens: 64,
     messages: [...messages],
   });

@@ -43,9 +43,9 @@ describe("04-summarization-loops", () => {
     expect((content as string).length).toBeGreaterThan(0);
   });
 
-  test("all calls use gpt-4.1-nano", () => {
+  test("all calls use gpt-6-luna", () => {
     for (const call of calls) {
-      expect(call.request.model).toBe("gpt-4.1-nano");
+      expect(call.request.model).toBe("gpt-6-luna");
     }
   });
 });

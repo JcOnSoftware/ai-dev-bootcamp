@@ -22,15 +22,17 @@ Implementá la función `run()` en `starter.ts` siguiendo estos pasos:
 
 1. Creá un cliente OpenAI con `new OpenAI()`.
 2. **Llamada 1 — el sujeto**: pedile al modelo que explique la recursión a un nene de 5 años.
-   - `model`: `"gpt-4.1-nano"`, `max_completion_tokens`: `300`
+   - `model`: `"gpt-6-luna"`, `max_completion_tokens`: `300`
    - Guardá el texto de la respuesta: `response.choices[0].message.content`
 3. **Llamada 2 — el juez**: pedile al mismo modelo que evalúe la respuesta anterior.
-   - `model`: `"gpt-4.1-nano"`, `max_completion_tokens`: `256`
+   - `model`: `"gpt-6-luna"`, `max_completion_tokens`: `256`
    - System message: `"Rate the following explanation on a scale of 1-5 for clarity and simplicity. Respond with JSON: {\"score\": <number 1-5>, \"reasoning\": <string>}"`
    - User message: el texto de la llamada 1
    - Usá `response_format: { type: "json_schema" }` con un schema que tenga `score` (number) y `reasoning` (string), ambos requeridos, `strict: true`.
 4. Parseá el JSON de la llamada 2 con `JSON.parse(...)`.
 5. Retorná `{ output, score, reasoning }`.
+
+> **Nota — modelo de razonamiento:** `gpt-6-luna` es un modelo de razonamiento. Los tokens de razonamiento ocultos cuentan contra `max_completion_tokens`, así que con un tope pequeño la respuesta visible puede llegar vacía con `finish_reason: "length"`. Pasa `reasoning_effort: "none"` en cada llamada para obtener respuestas directas, baratas y rápidas.
 
 ## Cómo verificar
 

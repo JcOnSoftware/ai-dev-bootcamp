@@ -28,7 +28,7 @@ Implementá la función `run()` en `starter.ts`:
    - `{ prompt: "What is the capital of Australia?", expectedContains: ["Canberra"] }`
    - `{ prompt: "What is the capital of Brazil?", expectedContains: ["Brasilia", "Brasília"] }`
 3. Iterá el dataset con `for...of`. Para cada entrada, llamá a la API:
-   - `model`: `"gpt-4.1-nano"`, `max_completion_tokens`: `100`
+   - `model`: `"gpt-6-luna"`, `max_completion_tokens`: `100`
    - `messages`: `[{ role: "user", content: entry.prompt }]`
 4. Extraé el output: `response.choices[0].message.content ?? ""`
 5. Verificá si al menos uno de los `expectedContains` está incluido en el output (case-insensitive): `entry.expectedContains.some(e => output.toLowerCase().includes(e.toLowerCase()))`.
@@ -38,6 +38,8 @@ Implementá la función `run()` en `starter.ts`:
    - `failed`: cantidad de resultados con `passed === false`
    - `accuracy`: `passed / totalTests`
 7. Retorná `{ totalTests, passed, failed, accuracy }`.
+
+> **Nota — modelo de razonamiento:** `gpt-6-luna` es un modelo de razonamiento. Los tokens de razonamiento ocultos cuentan contra `max_completion_tokens`, así que con un tope pequeño la respuesta visible puede llegar vacía con `finish_reason: "length"`. Pasa `reasoning_effort: "none"` en cada llamada para obtener respuestas directas, baratas y rápidas.
 
 ## Cómo verificar
 
@@ -52,7 +54,7 @@ Los tests verifican que:
 - `passed + failed === 5`.
 - `accuracy` es un número entre 0 y 1.
 - Al menos 3 tests pasan (las preguntas factoriales son simples).
-- La última llamada usa `model: "gpt-4.1-nano"`.
+- La última llamada usa `model: "gpt-6-luna"`.
 
 ## Concepto extra (opcional)
 
